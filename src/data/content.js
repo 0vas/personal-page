@@ -59,8 +59,8 @@ export const BIO = [
   {
     index: "01",
     body: {
-      en: "I work as an SRE and FDE at Cobre. I strengthen observability across the platforms and turn reliability into SLOs and SLIs the teams can measure. I also develop, deploy and maintain AI solutions built for SRE, DevOps and platform engineering.",
-      es: "Trabajo como SRE y FDE en Cobre. Robustezco la observabilidad de las plataformas y convierto la confiabilidad en SLOs y SLIs que los equipos pueden medir. También desarrollo, despliego y mantengo soluciones de IA hechas para SRE, DevOps y platform engineering.",
+      en: "I work as an SRE and FDE at Cobre. I strengthen observability capabilities on the platforms — metrics, logs and traces — define SLIs and develop the SLOs that set reliability targets, and develop, deploy and maintain AI solutions for SRE, DevOps and platform engineering.",
+      es: "Trabajo como SRE y FDE en Cobre. Robustezco las capacidades de observabilidad en las plataformas — métricas, logs y trazas —, defino los SLIs y desarrollo los SLOs que fijan los objetivos de confiabilidad, y desarrollo, despliego y mantengo soluciones de IA para SRE, DevOps y platform engineering.",
     },
   },
   {
@@ -97,9 +97,9 @@ export const CAREER_DETAILS = {
     date: { en: "NOV 2026 — PRESENT", es: "NOV 2026 — PRESENTE" },
     status: { en: "ACTIVE", es: "ACTIVO" },
     notes: [
-      { en: "Strengthens observability across the platforms, so the people who run them can see what production is doing and act on it with confidence.", es: "Robustece la observabilidad de las plataformas, para que quienes las operan vean lo que pasa en producción y actúen con confianza." },
-      { en: "Frames and builds the SLOs and SLIs that turn reliability into a clear target the teams share.", es: "Plantea y construye los SLOs y SLIs que convierten la confiabilidad en un objetivo claro y compartido." },
-      { en: "Develops, deploys and maintains AI solutions made for the daily work of SRE, DevOps and platform engineering.", es: "Desarrolla, despliega y mantiene soluciones de IA hechas para el trabajo diario de SRE, DevOps y platform engineering." },
+      { en: "Strengthens observability capabilities on the platforms — metrics, logs and traces.", es: "Robustece las capacidades de observabilidad en las plataformas — métricas, logs y trazas." },
+      { en: "Defines SLIs and develops the SLOs that set reliability targets.", es: "Define los SLIs y desarrolla los SLOs que fijan los objetivos de confiabilidad." },
+      { en: "Develops, deploys and maintains AI solutions for SRE, DevOps and platform engineering.", es: "Desarrolla, despliega y mantiene soluciones de IA para SRE, DevOps y platform engineering." },
     ],
     keys: [
       { en: "Platform observability", es: "Observabilidad" },

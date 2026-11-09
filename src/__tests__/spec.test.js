@@ -227,10 +227,14 @@ describe("Profile", () => {
     expect(BIO[0].body.en).toMatch(/SRE and FDE at Cobre/);
     expect(BIO[0].body.es).toMatch(/SRE y FDE en Cobre/);
     expect(BIO[0].body.en).toMatch(/observability/);
-    expect(BIO[0].body.en).toMatch(/SLOs and SLIs/);
+    expect(BIO[0].body.en).toMatch(/metrics, logs and traces/);
+    expect(BIO[0].body.en).toMatch(/SLIs/);
+    expect(BIO[0].body.en).toMatch(/SLOs/);
     expect(BIO[0].body.en).toMatch(/AI solutions/);
     expect(BIO[0].body.es).toMatch(/observabilidad/);
-    expect(BIO[0].body.es).toMatch(/SLOs y SLIs/);
+    expect(BIO[0].body.es).toMatch(/métricas, logs y trazas/);
+    expect(BIO[0].body.es).toMatch(/SLIs/);
+    expect(BIO[0].body.es).toMatch(/SLOs/);
     expect(BIO[0].body.es).toMatch(/soluciones de IA/);
     expect(BIO[0].body.en).not.toMatch(/Credicorp/);
     expect(BIO[0].body.es).not.toMatch(/Credicorp/);
@@ -332,10 +336,14 @@ describe("Career", () => {
       es: CAREER_DETAILS.cobre.notes.map((note) => note.es).join(" "),
     };
     expect(cobreNotes.en).toMatch(/observability/);
-    expect(cobreNotes.en).toMatch(/SLOs and SLIs/);
+    expect(cobreNotes.en).toMatch(/metrics, logs and traces/);
+    expect(cobreNotes.en).toMatch(/SLIs/);
+    expect(cobreNotes.en).toMatch(/reliability targets/);
     expect(cobreNotes.en).toMatch(/AI solutions/);
     expect(cobreNotes.es).toMatch(/observabilidad/);
-    expect(cobreNotes.es).toMatch(/SLOs y SLIs/);
+    expect(cobreNotes.es).toMatch(/métricas, logs y trazas/);
+    expect(cobreNotes.es).toMatch(/SLIs/);
+    expect(cobreNotes.es).toMatch(/objetivos de confiabilidad/);
     expect(cobreNotes.es).toMatch(/soluciones de IA/);
     expect(CAREER_DETAILS.lead.status).toBeUndefined();
     expect(CAREER_DETAILS.lead.date.en).toBe("FEB 2026 — NOV 2026");
