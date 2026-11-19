@@ -11,6 +11,13 @@ this project uses loose [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Community is its own screen.** DevSecOps Space, the DevOps Institute and
+  the AI & Robotics Lab move out of Career. The screen also records Oscar as
+  founder of Platform Engineering Perú from SEP 2026, with the site
+  https://platformengineering.pe/en/.
+- **Platform Engineering Perú joins Projects.** The eighth repository opens
+  the live site and links
+  https://github.com/platform-engineering-peru/platform-engineering-web.
 - **Hyperion joins Projects:** `0vas/hyperion` is the seventh repository, with
   its own workflow blueprint. The open link goes to the live canvas at
   https://0vas.github.io/hyperion/.
@@ -32,7 +39,7 @@ this project uses loose [Semantic Versioning](https://semver.org/).
 - **Career opens on Cobre.** The current SRE and Forward Deployed Engineer
   role is first in professional experience, marked ACTIVE from NOV 2026, and
   expanded by default. The Credicorp platform lead stays closed at
-  FEB 2026 — NOV 2026. The supplied Cobre mark ships as a transparent
+  FEB 2026 — SEP 2026. The supplied Cobre mark ships as a transparent
   `orgs/cobre.png` and turns light in dark mode so it stays visible on the tile.
 - **Profile Core is a fanned hand of untitled story cards.** Four parts sit
   in an arc. The current part is upright in the center; a click brings the
@@ -45,13 +52,13 @@ this project uses loose [Semantic Versioning](https://semver.org/).
   languages. Reduced motion swaps instantly. The lede still says he works in
   English and Spanish, and Contact
   repeats `ENGLISH · SPANISH`. The Credicorp platform lead stays on the
-  timeline as FEB 2026 — NOV 2026, without an ACTIVE badge.
+  timeline as FEB 2026 — SEP 2026, without an ACTIVE badge.
 - **Certifications paints the finished atlas immediately.** The 62-cell wheel
   no longer plays an intro sweep or attaches an SVG shadow filter to every
   sector; the existing deck still supplies the lift, and drill and roll-up
   keep their expansion. Hover updates without a shadow tween, and the
   ambient glow pulses with opacity instead of a filter.
-- **Projects is a source sphere in the site palette:** the seven repositories
+- **Projects is a source sphere in the site palette:** the repositories
   sit on a Fibonacci ring as theme plates, each with its motif and a readable
   name, shown in full in a short band under the motif. "I Build in the Open" stays on that same center, in the
   page ink, and no longer fades out. It stays in front of the cards. The ring
@@ -74,6 +81,8 @@ this project uses loose [Semantic Versioning](https://semver.org/).
   viewport-locked without scroll.
 
 ### Fixed
+- **The Credicorp platform lead closes in September 2026.** The role dates
+  are FEB 2026 — SEP 2026, without an ACTIVE badge.
 - **Globe venue plates no longer cover the lock-on:** the active name plate
   clears the cyan reticle, and a stacked count such as the two GitHub
   broadcasts (`×2`) sits on the opposite side. “GLOBAL BROADCAST” keeps its

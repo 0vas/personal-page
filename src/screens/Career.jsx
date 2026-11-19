@@ -5,7 +5,7 @@ import { AssetIcon, Icon } from "../components/Icons.jsx";
 import { CAREER_GROUPS, CAREER_DETAILS, CAREER_KIND } from "../data/content.js";
 import { L, STRINGS } from "../i18n.js";
 
-function Role({ did, lang, open, setOpen }) {
+export function Role({ did, lang, open, setOpen }) {
   const d = CAREER_DETAILS[did];
   const isOpen = open === did;
   const active = !!d.status;
@@ -41,6 +41,11 @@ function Role({ did, lang, open, setOpen }) {
                 <ul className="tl-notes">
                   {d.notes.map((n, j) => <li key={j}>{L(n, lang)}</li>)}
                 </ul>
+                {d.site && (
+                  <a className="tl-site tlink" href={d.site} target="_blank" rel="noopener noreferrer">
+                    {d.site.replace(/^https?:\/\//, "")}
+                  </a>
+                )}
                 <div className="tl-keys">
                   {d.keys.map((k, j) => <em key={j}><span>{L(k, lang)}</span></em>)}
                 </div>

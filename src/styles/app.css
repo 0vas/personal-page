@@ -1284,6 +1284,7 @@ button.bio-plate { cursor: pointer; }
 .project-lead { margin-top: 10px; max-width: 46ch; color: var(--dim); font-size: 15px; line-height: 1.5; }
 .project-tech { margin-top: 12px; color: var(--accent); font-size: 10px; letter-spacing: .16em; }
 .project-open { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; min-height: 44px; padding-bottom: 2px; border-bottom: 1px solid var(--accent); font-size: 10px; letter-spacing: .18em; }
+.project-open + .project-open { margin-left: 18px; }
 .project-open:hover { border-bottom-color: transparent; }
 
 @keyframes blueprintEnter { from { opacity: 0; } to { opacity: 1; } }
@@ -2148,6 +2149,7 @@ button.bio-plate { cursor: pointer; }
   position: relative; padding: 5px 0 5px 22px; color: var(--dim); font-size: 14.5px; line-height: 1.7;
 }
 .tl-notes li::before { content: "▸"; position: absolute; left: 0; top: 5px; color: var(--accent); }
+.tl-site { display: inline-flex; margin-top: 14px; font-size: 12px; letter-spacing: 0.06em; }
 .tl-keys { margin-top: 14px; display: flex; gap: 9px; flex-wrap: wrap; }
 .tl-keys em {
   font-style: normal; font-size: 12px; color: var(--dim);
@@ -2460,7 +2462,7 @@ button.bio-plate { cursor: pointer; }
   .tl-chev { position: absolute; right: 14px; top: 18px; }
   .tl-detail-in { padding-left: 12px; padding-right: 4px; }
   .tl-detail-in > * { max-width: calc(100vw - 60px); }
-  .tl-notes li, .tl-keys { max-width: calc(100vw - 60px); }
+  .tl-notes li, .tl-keys, .tl-site { max-width: calc(100vw - 60px); }
 }
 
 @media (max-width: 460px) {

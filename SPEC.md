@@ -4,7 +4,7 @@ Design/content criteria, encoded as executable tests in `src/__tests__/`.
 Run `npm test` after every change; every box must stay green before shipping.
 
 ## Global
-- **G1** — 7 screens, in order: profile, career, speaking, projects, education, certifications, contact.
+- **G1** — 8 screens, in order: profile, career, community, speaking, projects, education, certifications, contact.
 - **G2** — Every screen has a label + title in **both** `en` and `es` (title may be empty for `profile`).
 - **G3** — Every UI string key present in `en` exists in `es` (no missing translations).
 - **G4** — Image-backed tabs load `public/assets/bg/<screen>` in a supported
@@ -134,9 +134,15 @@ Run `npm test` after every change; every box must stay green before shipping.
   (metrics, logs and traces), the SLIs and the SLOs that set reliability
   targets, and AI solutions developed, deployed and maintained for SRE,
   DevOps and platform engineering. The Credicorp platform lead stays second,
-  dated FEB 2026 — NOV 2026, with no `status`.
-- **C5** — Career is split into 3 sub-sections: `professional`, `complementary`
-  (dss, devopsinstitute, ailab), `academic` (nixvoid, gamedevs, acm); group names bilingual.
+  dated FEB 2026 — SEP 2026, with no `status`.
+- **C5** — Career is split into `professional` and `academic`
+  (nixvoid, gamedevs, acm). Group names are bilingual. The community roles
+  are not in these groups.
+- **CM1** — Community is the screen after Career. Newest first: founder of
+  Platform Engineering Perú (`platformpe`, SEP 2026 — PRESENT, ACTIVE, site
+  https://platformengineering.pe/en/), then DevSecOps Space, the DevOps
+  Institute and the AI & Robotics Lab. The founder entry is expanded by
+  default. None of these four appear in `CAREER_ORDER`.
 
 ## Speaking (no scroll)
 - **S1** — Exactly 11 talks (the owner's authoritative list). The two newest,
@@ -182,13 +188,15 @@ Run `npm test` after every change; every box must stay green before shipping.
   opposite side of that plate.
 
 ## Projects (source sphere)
-- **P1** — Exactly 7 GitHub projects. IDs, names and URLs are unique; every
+- **P1** — Exactly 8 projects. IDs, names and URLs are unique; every
   project has bilingual tag/description and short name, a language, technologies
-  and one unique visual mode. Hyperion (`hyperion`) is the seventh, with its own
-  workflow blueprint. Its open link goes to the live canvas at
-  https://0vas.github.io/hyperion/. Content is local and never waits for the
-  GitHub API.
-- **P2** — Projects is one Fibonacci ring of the seven repositories inside the
+  and one unique visual mode. Hyperion (`hyperion`) keeps its workflow blueprint
+  and opens https://0vas.github.io/hyperion/. Platform Engineering Perú
+  (`platform-engineering-web`) is the eighth, with its own platform blueprint.
+  Its open link goes to https://platformengineering.pe/en/ and its repository
+  link goes to https://github.com/platform-engineering-peru/platform-engineering-web.
+  Content is local and never waits for the GitHub API.
+- **P2** — Projects is one Fibonacci ring of the eight repositories inside the
   route's content well. The headline ("I Build in the Open" / "Construyo en
   abierto") is a sibling of the ring and shares its 0×0 origin: horizontal
   center is `margin-left: calc(var(--hw) / -2)`, vertical center is

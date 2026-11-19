@@ -6,11 +6,12 @@ import { dirname, resolve } from "node:path";
 import {
   TALKS, CERT_CATEGORIES, CERT_TOTAL, CAREER_ORDER, CAREER_GROUPS, CAREER_DETAILS,
   EDUCATION, PROFILE, BIO, ROLES, PROJECTS, LINKS, SKILLS, READOUTS,
+  COMMUNITY_ORDER,
 } from "../data/content.js";
 import { STRINGS } from "../i18n.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const SCREENS = ["profile", "career", "speaking", "projects", "education", "certifications", "contact"];
+const SCREENS = ["profile", "career", "community", "speaking", "projects", "education", "certifications", "contact"];
 
 const hexRgb = (hex) => {
   const value = hex.replace("#", "");
@@ -27,8 +28,8 @@ const contrast = (a, b) => {
 const hexToken = (css, name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,6})`))?.[1];
 
 describe("Global", () => {
-  it("G1 — 7 screens in order", () => {
-    expect(SCREENS).toHaveLength(7);
+  it("G1 — 8 screens in order", () => {
+    expect(SCREENS).toEqual(["profile", "career", "community", "speaking", "projects", "education", "certifications", "contact"]);
   });
   it("G2 — every screen has label + title in en and es", () => {
     for (const s of SCREENS) {
@@ -346,8 +347,8 @@ describe("Career", () => {
     expect(cobreNotes.es).toMatch(/objetivos de confiabilidad/);
     expect(cobreNotes.es).toMatch(/soluciones de IA/);
     expect(CAREER_DETAILS.lead.status).toBeUndefined();
-    expect(CAREER_DETAILS.lead.date.en).toBe("FEB 2026 — NOV 2026");
-    expect(CAREER_DETAILS.lead.date.es).toBe("FEB 2026 — NOV 2026");
+    expect(CAREER_DETAILS.lead.date.en).toBe("FEB 2026 — SEP 2026");
+    expect(CAREER_DETAILS.lead.date.es).toBe("FEB 2026 — SEP 2026");
     const career = readFileSync(resolve(ROOT, "src/screens/Career.jsx"), "utf8");
     expect(career).toContain('useState("cobre")');
     const pro = CAREER_GROUPS.find((g) => g.id === "professional");
@@ -357,13 +358,22 @@ describe("Career", () => {
     const css = readFileSync(resolve(ROOT, "src/styles/app.css"), "utf8");
     expect(css).toContain('[data-theme="dark"] .tl-logo img[src*="cobre"]');
   });
-  it("C5 — grouped into professional / complementary / academic sub-sections", () => {
-    expect(CAREER_GROUPS.map((g) => g.id)).toEqual(["professional", "complementary", "academic"]);
-    const comp = CAREER_GROUPS.find((g) => g.id === "complementary").dids;
+  it("C5 — career keeps professional and academic work; community is its own screen", () => {
+    expect(CAREER_GROUPS.map((g) => g.id)).toEqual(["professional", "academic"]);
     const acad = CAREER_GROUPS.find((g) => g.id === "academic").dids;
-    for (const d of ["dss", "devopsinstitute", "ailab"]) expect(comp, `complementary ${d}`).toContain(d);
     for (const d of ["nixvoid", "gamedevs", "acm"]) expect(acad, `academic ${d}`).toContain(d);
-    // every group name is bilingual
+    expect(COMMUNITY_ORDER).toEqual(["platformpe", "dss", "devopsinstitute", "ailab"]);
+    for (const did of COMMUNITY_ORDER) expect(CAREER_ORDER).not.toContain(did);
+    const founder = CAREER_DETAILS.platformpe;
+    expect(founder.title.en).toBe("Founder");
+    expect(founder.title.es).toBe("Fundador");
+    expect(founder.org).toBe("PLATFORM ENGINEERING PERÚ");
+    expect(founder.site).toBe("https://platformengineering.pe/en/");
+    expect(founder.date.en).toBe("SEP 2026 — PRESENT");
+    expect(founder.date.es).toBe("SEP 2026 — PRESENTE");
+    expect(founder.status.en).toBe("ACTIVE");
+    const community = readFileSync(resolve(ROOT, "src/screens/Community.jsx"), "utf8");
+    expect(community).toContain('useState("platformpe")');
     for (const g of CAREER_GROUPS) expect(g.name.en && g.name.es).toBeTruthy();
   });
   it("C2 — no education nodes in career", () => {
@@ -510,8 +520,8 @@ describe("Speaking", () => {
 });
 
 describe("Projects", () => {
-  it("P1/P2 — seven complete projects drive seven unique blueprint modes", () => {
-    expect(PROJECTS).toHaveLength(7);
+  it("P1/P2 — eight complete projects drive eight unique blueprint modes", () => {
+    expect(PROJECTS).toHaveLength(8);
     const hyperion = PROJECTS.find((project) => project.name === "hyperion");
     expect(hyperion).toMatchObject({
       id: "PRJ-07",
@@ -520,8 +530,19 @@ describe("Projects", () => {
     });
     expect(hyperion.desc.en).toMatch(/0vas\.github\.io\/hyperion/);
     expect(hyperion.desc.es).toMatch(/0vas\.github\.io\/hyperion/);
-    expect(STRINGS.en.stats.projects[1]).toBe("7");
-    expect(STRINGS.es.stats.projects[1]).toBe("7");
+    const platform = PROJECTS.find((project) => project.name === "platform-engineering-web");
+    expect(platform).toMatchObject({
+      id: "PRJ-08",
+      visual: "platform",
+      url: "https://platformengineering.pe/en/",
+      repo: "https://github.com/platform-engineering-peru/platform-engineering-web",
+    });
+    expect(platform.desc.en).toMatch(/platformengineering\.pe/);
+    expect(platform.desc.es).toMatch(/platformengineering\.pe/);
+    expect(STRINGS.en.stats.projects[1]).toBe("8");
+    expect(STRINGS.es.stats.projects[1]).toBe("8");
+    expect(STRINGS.en.projects.viewSite).toBe("OPEN SITE");
+    expect(STRINGS.es.projects.viewSite).toBe("ABRIR SITIO");
     for (const field of ["id", "name", "url"]) {
       expect(new Set(PROJECTS.map((project) => project[field])).size).toBe(PROJECTS.length);
     }
@@ -533,7 +554,8 @@ describe("Projects", () => {
       expect(project.shortName.en && project.shortName.es).toBeTruthy();
       expect(project.tech?.length).toBeGreaterThanOrEqual(2);
       expect(project.visual).toBeTruthy();
-      expect(["github.com", "0vas.github.io"]).toContain(new URL(project.url).hostname);
+      expect(["github.com", "0vas.github.io", "platformengineering.pe"]).toContain(new URL(project.url).hostname);
+      if (project.repo) expect(new URL(project.repo).hostname).toBe("github.com");
     }
   });
   it("P3/P4/P6 — the sphere keeps its title on the ring center and stays reduced-motion safe", () => {
@@ -552,6 +574,7 @@ describe("Projects", () => {
     expect(css).not.toMatch(/\.sphere-name strong\s*\{[^}]*line-clamp/s);
     expect(source).toContain("ProjectBlueprint");
     expect(source).toContain('type === "workflow"');
+    expect(source).toContain('type === "platform"');
     expect(source).toContain('role="dialog"');
     expect(source).toContain('aria-live="polite"');
     expect(source).toContain("aria-pressed={grid}");

@@ -22,7 +22,7 @@ Pass an output directory and port when needed:
 bash <skill-path>/scripts/capture-pages.sh .artifacts/visual-qa 4179
 ```
 
-The script builds the app, starts a temporary production server, and captures all seven routes at 1440×900 and 500×900 in both light and dark themes. It stops its own server on exit.
+The script builds the app, starts a temporary production server, and captures all eight routes at 1440×900 and 500×900 in both light and dark themes. It stops its own server on exit.
 
 ## Inspect
 

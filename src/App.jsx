@@ -7,15 +7,16 @@ import { LINKS } from "./data/content.js";
 import { STRINGS, detectLang } from "./i18n.js";
 import Profile from "./screens/Profile.jsx";
 import Career from "./screens/Career.jsx";
+import Community from "./screens/Community.jsx";
 import Speaking from "./screens/Speaking.jsx";
 import Projects from "./screens/Projects.jsx";
 import Education from "./screens/Education.jsx";
 import Certs from "./screens/Certs.jsx";
 import Contact from "./screens/Contact.jsx";
 
-const SCREEN_IDS = ["profile", "career", "speaking", "projects", "education", "certifications", "contact"];
+const SCREEN_IDS = ["profile", "career", "community", "speaking", "projects", "education", "certifications", "contact"];
 const ROUTE_ALIASES = { home: "profile" };
-const COMPONENTS = { profile: Profile, career: Career, speaking: Speaking, projects: Projects, education: Education, certifications: Certs, contact: Contact };
+const COMPONENTS = { profile: Profile, career: Career, community: Community, speaking: Speaking, projects: Projects, education: Education, certifications: Certs, contact: Contact };
 const BG_PREFETCH = [
   "/assets/bg/career.jpg", "/assets/bg/speaking.jpg", "/assets/bg/projects.svg",
   "/assets/bg/education.jpg", "/assets/bg/certifications.svg", "/assets/bg/contact.jpg",

@@ -72,7 +72,7 @@ src/
     EChart.jsx             # thin ECharts wrapper (SVG renderer, resize-aware)
     TourGlobe.jsx          # lazy orthographic map + exact venue interaction
     bits.jsx               # <Reveal>, useTyped, <Counter>, <Micro>
-  screens/                 # one file per screen (Profile, Career, Speaking, Projects, Education, Certs, Contact)
+  screens/                 # one file per screen (Profile, Career, Community, Speaking, Projects, Education, Certs, Contact)
   styles/
     theme.css              # design tokens (light + dark), resets
     app.css                # every component style + responsive/mobile rules
@@ -84,7 +84,7 @@ public/assets/             # drop-in images (see ASSETS.md); category marks may 
 
 ## 4. Screens (order is fixed)
 
-`profile · career · speaking · projects · education · certifications · contact`
+`profile · career · community · speaking · projects · education · certifications · contact`
 
 - **Profile** — hero (name OSCAR / LOBATON / SALAS), stable code-typed rotating
   roles, lightweight scan/glitch accents and a merged personal file. Its bio is
@@ -98,18 +98,23 @@ public/assets/             # drop-in images (see ASSETS.md); category marks may 
 - **Career** — **vertical timeline**, newest→oldest by start date (`CAREER_ORDER`),
   accordion; current `cobre` role expanded by default; org logo per role.
   Cobre is the current SRE and Forward Deployed Engineer role (ACTIVE, from
-  NOV 2026). The Credicorp platform-lead role is closed (no ACTIVE badge). Career =
-  professional roles ONLY (education never appears here).
+  NOV 2026). The Credicorp platform-lead role closed in SEP 2026 (no ACTIVE badge).
+  Career holds professional experience and academic activities. Degree records
+  stay on Education. Community roles live on their own screen.
+- **Community** — vertical timeline, newest→oldest. Founder of Platform
+  Engineering Perú is expanded by default and links to
+  https://platformengineering.pe/en/. DevSecOps Space, the DevOps Institute
+  and the AI & Robotics Lab moved here from Career.
 - **Speaking** — **no horizontal scroll**: a photo-dominant Mission Reel with a
   vertical roster and an exact-venue, draggable Natural Earth globe. Venue
   acquisition is cyan; SVG country marks and the 2026→2024 chronology remain.
   All talks stay **newest→oldest** and the section background stays visible.
-- **Projects** — a Fibonacci ring of the seven repositories. Each card is a
+- **Projects** — a Fibonacci ring of the eight repositories. Each card is a
   theme plate with its motif and a readable name. The headline shares the
   ring's center. Left alone the ring turns slowly, and drag turns the cards
   around the words. Every plate and the headline stay inside the stage. A short scroll of this
   screen dollies in, and a card opens its blueprint and repository link. A flat
-  grid is the same seven, read in rows.
+  grid is the same eight, read in rows.
 - **Education** — academic only (UNI, MIT Professional Education, Hanyang), each with a logo.
 - **Certifications** — one stable ECharts **radial-reference credential atlas**:
   centre star, broad named category band, deliberate gutter and thin 62-cell
@@ -227,15 +232,16 @@ These were settled through iteration; changing them needs the owner's OK.
 11. Reduced-motion skips the boot terminal and ambient effects, keeps the first
     Profile role static, resolves capability focus instantly and makes every
     content reveal immediately visible.
-12. Projects is a **source sphere**: the seven repositories sit on a Fibonacci
+12. Projects is a **source sphere**: the eight repositories sit on a Fibonacci
     ring and the headline stays on that ring's center (`margin-left: calc(var(--hw) / -2)`
     and `.inner { translateY(-50%) }`; the frame transform never recenters it).
     Left alone the ring turns slowly; drag takes over, this screen's 16% scroll
-    dollies in, and a card opens its blueprint plus the real repository link.
+    dollies in, and a card opens its blueprint plus the real link.
     Size the ring so every plate and the full headline stay inside the stage.
     Every plate keeps its short name in full, in `--ink` on `--panel-solid`, in
     both themes. Reduced motion holds the ring still. Hyperion still opens
-    https://0vas.github.io/hyperion/. A flat grid is the alternate reading.
+    https://0vas.github.io/hyperion/. Platform Engineering Perú opens
+    https://platformengineering.pe/en/ and also links its repository. A flat grid is the alternate reading.
     Do not reintroduce the rejected source topology, affinity graph, diamond
     cloud, telemetry dashboard, boxed specimen frame, watermark or marching border.
 13. Contact is the viewport-locked final scene: keep the restored direct-contact

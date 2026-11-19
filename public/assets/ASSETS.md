@@ -33,6 +33,7 @@ ideally 2000×1200+. Missing → clean violet gradient (no photo).
 
 - [x] `bg/home.jpg` — legacy file retained but unused; Profile uses code-native animation and has no `bg/profile.*`
 - [ ] `bg/career.jpg`
+- [ ] `bg/community.jpg`
 - [ ] `bg/speaking.jpg`
 - [x] `bg/projects.svg` — generated geometric repository/network artwork
 - [ ] `bg/education.jpg`
@@ -152,6 +153,7 @@ PNG of 256–512 px (or a clean SVG); the UI scales it into a compact radial mar
 
 **Career → Professional experience**
 - [x] `orgs/cobre.png`       (current SRE & Forward Deployed Engineer role; transparent mark, inverted in dark mode)
+- [ ] `orgs/platformengineering.jpg` (Platform Engineering Perú founder mark)
 - [ ] `orgs/credicorp.jpg`   (used for Platform Product Lead + Corporate Architect)
 - [ ] `orgs/pacifico.jpg`
 - [ ] `orgs/baufest.jpg`

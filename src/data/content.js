@@ -111,7 +111,7 @@ export const CAREER_DETAILS = {
     logo: "credicorp",
     title: { en: "Platform Product Lead", es: "Platform Product Lead" },
     org: "CREDICORP",
-    date: { en: "FEB 2026 — NOV 2026", es: "FEB 2026 — NOV 2026" },
+    date: { en: "FEB 2026 — SEP 2026", es: "FEB 2026 — SEP 2026" },
     notes: [
       { en: "Defined and led the platform strategy and roadmap — self-service capabilities and golden paths across the group.", es: "Definió y lideró la estrategia y el roadmap de plataformas — capacidades de autoservicio y golden paths para todo el grupo." },
       { en: "Led a team of expert platform engineers designing, standardizing and scaling shared platform capabilities.", es: "Lideró un equipo de ingenieros de plataforma expertos que diseñan, estandarizan y escalan capacidades compartidas." },
@@ -275,6 +275,22 @@ export const CAREER_DETAILS = {
     ],
     keys: [{ en: "Community leadership", es: "Liderazgo comunitario" }],
   },
+  platformpe: {
+    logo: "platformengineering",
+    title: { en: "Founder", es: "Fundador" },
+    org: "PLATFORM ENGINEERING PERÚ",
+    date: { en: "SEP 2026 — PRESENT", es: "SEP 2026 — PRESENTE" },
+    status: { en: "ACTIVE", es: "ACTIVO" },
+    site: "https://platformengineering.pe/en/",
+    notes: [
+      { en: "Founded Platform Engineering Perú and builds its public site.", es: "Fundó Platform Engineering Perú y construye su sitio público." },
+      { en: "Repository: platform-engineering-peru/platform-engineering-web.", es: "Repositorio: platform-engineering-peru/platform-engineering-web." },
+    ],
+    keys: [
+      { en: "Founder", es: "Fundador" },
+      { en: "Community site", es: "Sitio de la comunidad" },
+    ],
+  },
   dss: {
     logo: "devsecopsspace",
     title: { en: "Ambassador", es: "Embajador" },
@@ -298,11 +314,6 @@ export const CAREER_GROUPS = [
     dids: ["cobre", "lead", "architect", "pacifico", "baufest", "nocountry", "novatronic", "freelance"],
   },
   {
-    id: "complementary",
-    name: { en: "COMPLEMENTARY ACTIVITIES", es: "ACTIVIDADES COMPLEMENTARIAS" },
-    dids: ["dss", "devopsinstitute", "ailab"],
-  },
-  {
     id: "academic",
     name: { en: "ACADEMIC ACTIVITIES", es: "ACTIVIDADES ACADÉMICAS" },
     dids: ["nixvoid", "gamedevs", "acm"],
@@ -312,9 +323,13 @@ export const CAREER_GROUPS = [
 /* flat order (all roles), kept for convenience / tests */
 export const CAREER_ORDER = CAREER_GROUPS.flatMap((g) => g.dids);
 
+/* Community screen, newest → oldest by start date. */
+export const COMMUNITY_ORDER = ["platformpe", "dss", "devopsinstitute", "ailab"];
+
 /* short category tag per role, for the timeline */
 export const CAREER_KIND = {
   cobre: { en: "ENGINEERING", es: "INGENIERÍA" },
+  platformpe: { en: "COMMUNITY", es: "COMUNIDAD" },
   lead: { en: "CORPORATE", es: "CORPORATIVO" },
   architect: { en: "CORPORATE", es: "CORPORATIVO" },
   pacifico: { en: "CORPORATE", es: "CORPORATIVO" },
@@ -540,6 +555,17 @@ export const PROJECTS = [
       es: "Flujos guiados por una persona para cualquier herramienta de IA. El canvas en 0vas.github.io/hyperion convierte una conversación en un plan visible: evidencia, decisiones y cuándo el agente puede continuar.",
     },
     url: "https://0vas.github.io/hyperion/",
+  },
+  {
+    id: "PRJ-08", tag: { en: "COMMUNITY", es: "COMUNIDAD" }, lang: "ASTRO", langColor: "#ff5a03",
+    shortName: { en: "PLATFORM PE", es: "PLATFORM PE" }, visual: "platform", tech: ["ASTRO", "COMMUNITY", "WEB"],
+    name: "platform-engineering-web",
+    desc: {
+      en: "Public site of Platform Engineering Perú, the community Oscar founded. Built with Astro and published at platformengineering.pe.",
+      es: "Sitio público de Platform Engineering Perú, la comunidad que fundó Oscar. Hecho con Astro y publicado en platformengineering.pe.",
+    },
+    url: "https://platformengineering.pe/en/",
+    repo: "https://github.com/platform-engineering-peru/platform-engineering-web",
   },
 ];
 

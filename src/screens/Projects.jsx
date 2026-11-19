@@ -104,6 +104,27 @@ function BlueprintSwitch({ type, label }) {
     );
   }
 
+  if (type === "platform") {
+    return (
+      <BlueprintFrame label={label}>
+        <g className="blueprint-enter">
+          <rect className="blueprint-surface active" x="150" y="36" width="420" height="200" rx="4" />
+          <path className="blueprint-muted" d="M150 68H570" />
+          <circle className="blueprint-node" cx="174" cy="52" r="4" />
+          <circle className="blueprint-node" cx="190" cy="52" r="4" />
+          <circle className="blueprint-node" cx="206" cy="52" r="4" />
+          <circle className="blueprint-node" cx="360" cy="148" r="10" />
+          <circle className="blueprint-node" cx="250" cy="116" r="6" />
+          <circle className="blueprint-node" cx="470" cy="116" r="6" />
+          <circle className="blueprint-node" cx="280" cy="188" r="6" />
+          <circle className="blueprint-node" cx="440" cy="188" r="6" />
+          <path className="blueprint-signal" d="M250 116L360 148L470 116M280 188L360 148L440 188" />
+          <text x="150" y="260">PLATFORM ENGINEERING PERÚ</text>
+        </g>
+      </BlueprintFrame>
+    );
+  }
+
   if (type === "workflow") return <WorkflowBlueprint label={label} />;
 
   if (type === "sync") {
@@ -633,8 +654,13 @@ export default function Projects({ lang }) {
                   <p className="project-lead">{L(litProject.desc, lang)}</p>
                   <p className="project-tech mono">{litProject.tech.join(" · ")}</p>
                   <a className="project-open tlink" href={litProject.url} target="_blank" rel="noopener noreferrer">
-                    {S.view} <Icon id="ext" size={11} />
+                    {litProject.repo ? S.viewSite : S.view} <Icon id="ext" size={11} />
                   </a>
+                  {litProject.repo && (
+                    <a className="project-open tlink" href={litProject.repo} target="_blank" rel="noopener noreferrer">
+                      {S.viewRepo} <Icon id="ext" size={11} />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
