@@ -31,7 +31,7 @@ this project uses loose [Semantic Versioning](https://semver.org/).
   official broadcast frame ship with the entries, and the talk count is now 11.
 
 ### Changed
-- **slAIdes.** Speaking opens the presentation library in the current language. Projects links directly to the renamed `0vas/slAIdes` repository.
+- **slAIdes.** Speaking opens the presentation library at `slaides.0vas.com` in the current language. Projects links directly to the renamed `0vas/slAIdes` repository.
 - **Cobre now says what the work is.** The current role and the opening
   profile card state it directly: observability capabilities on the platforms
   (metrics, logs and traces), SLIs and the SLOs that set reliability targets,
@@ -95,9 +95,9 @@ First public release of the 0VAS personal page at https://0vas.com.
 
 ### Added
 - **"View slides" button in Speaking:** a bilingual VIEW SLIDES / VER SLIDES button in
-  the Speaking header opens the owner's slides subdomain `https://slides.0vas.com`
+  the Speaking header opens the owner's slides subdomain `https://slaides.0vas.com`
   (`LINKS.slides`) in a new tab. Styled as an outlined DBH parallelogram beside the
-  ambassador badge. (Requires the `slides.0vas.com` DNS/Pages setup — see README.)
+  ambassador badge. (Requires the `slaides.0vas.com` DNS/Pages setup — see README.)
 - **Official LinkedIn mark:** the owner's LinkedIn logo (`brands/linkedin.png`, blue
   circle + white “in”, transparent RGBA) now appears beside the LinkedIn links in
   Profile, Contact and the Certifications note, matching the Credly treatment. The

@@ -443,7 +443,7 @@ describe("Speaking", () => {
   });
   it("S10 — Speaking has a bilingual 'view slides' button to the slides subdomain", () => {
     const speaking = readFileSync(resolve(ROOT, "src/screens/Speaking.jsx"), "utf8");
-    expect(LINKS.slides).toBe("https://slides.0vas.com");
+    expect(LINKS.slides).toBe("https://slaides.0vas.com");
     expect(speaking).toContain("LINKS.slides");
     expect(speaking).toContain('className="slides-link"');
     expect(speaking).toContain('target="_blank"');

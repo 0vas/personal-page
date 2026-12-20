@@ -156,7 +156,7 @@ Run `npm test` after every change; every box must stay green before shipping.
 - **S4** — Every talk has: slug, code, year, flag, where, title, desc(en/es), (url optional).
 - **S5** — A "DevOps Institute — official ambassador" badge is shown (i18n key `speaking.ambassador`).
 - **S5b** — The Speaking header has a bilingual **OPEN slAIdes / VER slAIdes** button
-  (i18n key `speaking.viewSlides`) that opens `LINKS.slides` (`https://slides.0vas.com`,
+  (i18n key `speaking.viewSlides`) that opens `LINKS.slides` (`https://slaides.0vas.com`,
   with the active ?lang=en or ?lang=es) in a new tab. Projects links slAIdes to https://github.com/0vas/slAIdes. It sits beside the ambassador badge and
   matches the DBH parallelogram styling.
 - **S6** — Every talk has one or more geographic coordinates. Speaking renders
