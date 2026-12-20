@@ -538,13 +538,13 @@ export const PROJECTS = [
   },
   {
     id: "PRJ-06", tag: { en: "DOCS-AS-CODE", es: "DOCS COMO CÓDIGO" }, lang: "CSS", langColor: "#563d7c",
-    shortName: { en: "SLIDES BUILDER", es: "CONSTRUCTOR DE SLIDES" }, visual: "slides", tech: ["SLIDEV", "GENERATIVE AI", "CSS"],
-    name: "slides-builder",
+    shortName: { en: "slAIdes", es: "slAIdes" }, visual: "slides", tech: ["SLIDEV", "GENERATIVE AI", "CSS"],
+    name: "slAIdes",
     desc: {
-      en: "AI-assisted Slidev workspace template for building, validating and publishing presentation decks as code.",
-      es: "Plantilla de espacio de trabajo Slidev asistida por IA para construir, validar y publicar presentaciones como código.",
+      en: "Create decks with AI agents, organize Slidev and HTML presentations in GitHub, and present from any browser.",
+      es: "Crea decks con agentes de IA, organiza presentaciones Slidev y HTML en GitHub y presenta desde cualquier navegador.",
     },
-    url: "https://github.com/0vas/slides-builder",
+    url: "https://github.com/0vas/slides",
   },
   {
     id: "PRJ-07", tag: { en: "AGENT WORKFLOW", es: "FLUJO DE AGENTES" }, lang: "JAVASCRIPT", langColor: "#f1e05a",

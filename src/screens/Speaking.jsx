@@ -43,7 +43,7 @@ export default function Speaking({ lang }) {
           <span className="amb-text">{S.ambassador}</span>
           <Icon id="ext" size={11} className="amb-ext" />
         </a>
-        <a className="slides-link" href={LINKS.slides} target="_blank" rel="noopener noreferrer">
+        <a className="slides-link" href={`${LINKS.slides}/?lang=${lang}`} target="_blank" rel="noopener noreferrer">
           <Icon id="slides" size={14} />
           <span className="slides-text">{S.viewSlides}</span>
           <Icon id="ext" size={11} className="amb-ext" />

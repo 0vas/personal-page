@@ -448,8 +448,10 @@ describe("Speaking", () => {
     expect(speaking).toContain('className="slides-link"');
     expect(speaking).toContain('target="_blank"');
     expect(speaking).toContain("S.viewSlides");
-    expect(STRINGS.en.speaking.viewSlides).toBeTruthy();
-    expect(STRINGS.es.speaking.viewSlides).toBeTruthy();
+    expect(STRINGS.en.speaking.viewSlides).toBe("OPEN slAIdes");
+    expect(STRINGS.es.speaking.viewSlides).toBe("VER slAIdes");
+    expect(speaking).toContain("LINKS.slides}/?lang=${lang}");
+    expect(PROJECTS.find(p => p.name === "slAIdes")?.url).toBe("https://github.com/0vas/slides");
   });
   it("S6 — every talk is geocoded and Speaking uses the projected globe", () => {
     for (const talk of TALKS) {

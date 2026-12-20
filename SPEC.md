@@ -155,9 +155,9 @@ Run `npm test` after every change; every box must stay green before shipping.
 - **S3** — Talks render **newest → oldest** (data order preserved, not reversed).
 - **S4** — Every talk has: slug, code, year, flag, where, title, desc(en/es), (url optional).
 - **S5** — A "DevOps Institute — official ambassador" badge is shown (i18n key `speaking.ambassador`).
-- **S5b** — The Speaking header has a bilingual **VIEW SLIDES / VER SLIDES** button
+- **S5b** — The Speaking header has a bilingual **OPEN slAIdes / VER slAIdes** button
   (i18n key `speaking.viewSlides`) that opens `LINKS.slides` (`https://slides.0vas.com`,
-  the owner's slides subdomain) in a new tab. It sits beside the ambassador badge and
+  with the active ?lang=en or ?lang=es) in a new tab. Projects links slAIdes to https://github.com/0vas/slides. It sits beside the ambassador badge and
   matches the DBH parallelogram styling.
 - **S6** — Every talk has one or more geographic coordinates. Speaking renders
   an organic projected globe with locally bundled Natural Earth land geometry

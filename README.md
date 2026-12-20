@@ -69,15 +69,14 @@ Good SVG sources for issuer logos: the official brand pages, or [simple-icons](h
      | openssl x509 -noout -ext subjectAltName
    ```
 
-## Slides subdomain (`slides.0vas.com`)
+## slAIdes (`slides.0vas.com`)
 
-The Speaking screen's **VIEW SLIDES** button opens `https://slides.0vas.com`, which
-serves the separate **`0vas/slides`** repo (currently at `0vas.github.io/slides/`).
-A subdomain can point to a different repo than the apex — set it up once:
+**OPEN slAIdes / VER slAIdes** opens the [presentation library](https://slides.0vas.com/)
+in the visitor’s language. The Projects screen links to [0vas/slides](https://github.com/0vas/slides).
+The library deploys independently of this site.
 
-1. **In the `0vas/slides` repo** → Settings → Pages → **Custom domain** = `slides.0vas.com`
-   (this writes a `CNAME` file containing `slides.0vas.com`). Then enable **Enforce HTTPS**
-   once the certificate is provisioned.
+1. In `0vas/slides`, select GitHub Actions under Settings → Pages and set the custom
+   domain to `slides.0vas.com`. Enable HTTPS once the certificate is available.
 2. **DNS at GoDaddy** — add one record: `CNAME`, Name `slides`, Value `0vas.github.io`
    (TTL 1 hour). Do **not** touch the apex `A`/`www` records.
 3. **Base path:** if the slides were built for `/slides/` (project-page base), set the
