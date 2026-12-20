@@ -31,7 +31,7 @@ this project uses loose [Semantic Versioning](https://semver.org/).
   official broadcast frame ship with the entries, and the talk count is now 11.
 
 ### Changed
-- **slAIdes.** Speaking opens the presentation library in the current language. Projects links to the active repository because the previous URL returned 404.
+- **slAIdes.** Speaking opens the presentation library in the current language. Projects links directly to the renamed `0vas/slAIdes` repository.
 - **Cobre now says what the work is.** The current role and the opening
   profile card state it directly: observability capabilities on the platforms
   (metrics, logs and traces), SLIs and the SLOs that set reliability targets,

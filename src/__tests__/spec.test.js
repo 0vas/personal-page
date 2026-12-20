@@ -451,7 +451,7 @@ describe("Speaking", () => {
     expect(STRINGS.en.speaking.viewSlides).toBe("OPEN slAIdes");
     expect(STRINGS.es.speaking.viewSlides).toBe("VER slAIdes");
     expect(speaking).toContain("LINKS.slides}/?lang=${lang}");
-    expect(PROJECTS.find(p => p.name === "slAIdes")?.url).toBe("https://github.com/0vas/slides");
+    expect(PROJECTS.find(p => p.name === "slAIdes")?.url).toBe("https://github.com/0vas/slAIdes");
   });
   it("S6 — every talk is geocoded and Speaking uses the projected globe", () => {
     for (const talk of TALKS) {

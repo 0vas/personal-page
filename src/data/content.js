@@ -544,7 +544,7 @@ export const PROJECTS = [
       en: "Create decks with AI agents, organize Slidev and HTML presentations in GitHub, and present from any browser.",
       es: "Crea decks con agentes de IA, organiza presentaciones Slidev y HTML en GitHub y presenta desde cualquier navegador.",
     },
-    url: "https://github.com/0vas/slides",
+    url: "https://github.com/0vas/slAIdes",
   },
   {
     id: "PRJ-07", tag: { en: "AGENT WORKFLOW", es: "FLUJO DE AGENTES" }, lang: "JAVASCRIPT", langColor: "#f1e05a",

@@ -72,10 +72,10 @@ Good SVG sources for issuer logos: the official brand pages, or [simple-icons](h
 ## slAIdes (`slides.0vas.com`)
 
 **OPEN slAIdes / VER slAIdes** opens the [presentation library](https://slides.0vas.com/)
-in the visitor’s language. The Projects screen links to [0vas/slides](https://github.com/0vas/slides).
+in the visitor’s language. The Projects screen links to [0vas/slAIdes](https://github.com/0vas/slAIdes).
 The library deploys independently of this site.
 
-1. In `0vas/slides`, select GitHub Actions under Settings → Pages and set the custom
+1. In `0vas/slAIdes`, select GitHub Actions under Settings → Pages and set the custom
    domain to `slides.0vas.com`. Enable HTTPS once the certificate is available.
 2. **DNS at GoDaddy** — add one record: `CNAME`, Name `slides`, Value `0vas.github.io`
    (TTL 1 hour). Do **not** touch the apex `A`/`www` records.
