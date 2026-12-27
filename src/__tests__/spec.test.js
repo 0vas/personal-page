@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import {
-  TALKS, CERT_CATEGORIES, CERT_TOTAL, CAREER_ORDER, CAREER_GROUPS, CAREER_DETAILS,
+  FEATURED_DECK, TALKS, CERT_CATEGORIES, CERT_TOTAL, CAREER_ORDER, CAREER_GROUPS, CAREER_DETAILS,
   EDUCATION, PROFILE, BIO, ROLES, PROJECTS, LINKS, SKILLS, READOUTS,
   COMMUNITY_ORDER,
 } from "../data/content.js";
@@ -452,6 +452,14 @@ describe("Speaking", () => {
     expect(STRINGS.es.speaking.viewSlides).toBe("VER slAIdes");
     expect(speaking).toContain("LINKS.slides}/?lang=${lang}");
     expect(PROJECTS.find(p => p.name === "slAIdes")?.url).toBe("https://github.com/0vas/slAIdes");
+  });
+  it("S5c — featured deck links directly and keeps a local cover", () => {
+    expect(FEATURED_DECK.url).toBe("https://slaides.0vas.com/gobierno-de-plataforma/");
+    expect(existsSync(resolve(ROOT, "public" + FEATURED_DECK.cover))).toBe(true);
+    const screen = readFileSync(resolve(ROOT, "src/screens/Speaking.jsx"), "utf8");
+    expect(screen).toContain("href={FEATURED_DECK.url}");
+    expect(screen).toContain("src={FEATURED_DECK.cover}");
+    for (const lang of ["es", "en"]) expect(FEATURED_DECK.title[lang]).toBeTruthy();
   });
   it("S6 — every talk is geocoded and Speaking uses the projected globe", () => {
     for (const talk of TALKS) {
