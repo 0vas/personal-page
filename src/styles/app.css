@@ -2470,27 +2470,3 @@ button.bio-plate { cursor: pointer; }
   .contact-meta { gap: 14px; }
   .settings-panel { width: min(250px, calc(100vw - 32px)); }
 }
-
-/* The featured deck is independent of the conference selected on the globe. */
-.tour-command .tour-meta { margin-top: 6px; justify-self: start; letter-spacing: .08em; }
-.featured-talk {
-  display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 320px;
-  justify-self: end; text-decoration: none; color: var(--ink); font-weight: 650;
-  line-height: 1.25; font-size: 14px;
-}
-.featured-talk img { width: min(38%, 112px); height: auto; border-radius: 5px; }
-.featured-talk small {
-  display: block; color: var(--accent); font-size: 10px; letter-spacing: .09em;
-  text-transform: uppercase; margin-bottom: 4px;
-}
-.featured-talk:hover, .featured-talk:focus-visible { color: var(--accent); text-decoration: underline; }
-@media (max-width: 1360px) {
-  .tour-command { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .featured-talk { grid-area: 1 / 2; }
-  .tour-command .slides-link { justify-self: end; }
-}
-@media (max-width: 700px) {
-  .tour-command { grid-template-columns: 1fr; }
-  .featured-talk { grid-area: 2 / 1; }
-  .featured-talk, .tour-command .slides-link { justify-self: start; }
-}

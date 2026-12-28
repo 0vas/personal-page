@@ -347,13 +347,6 @@ export const CAREER_KIND = {
 
 /* ---------- speaking (real talk titles) ---------- */
 
-export const FEATURED_DECK = {
-  title: { es: "La IDP es el producto de IT", en: "The IDP Is IT’s Product" },
-  label: { es: "Ver presentación", en: "View slides in Spanish" },
-  cover: "/assets/talks/gobierno-de-plataforma.jpg",
-  url: `${LINKS.slides}/gobierno-de-plataforma/`,
-};
-
 export const TALKS = [
   {
     slug: "f13-code-summit-2026", code: "F13·LIM", name: "F13 Code Summit", year: "2026",

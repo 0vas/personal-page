@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import {
-  FEATURED_DECK, TALKS, CERT_CATEGORIES, CERT_TOTAL, CAREER_ORDER, CAREER_GROUPS, CAREER_DETAILS,
+  TALKS, CERT_CATEGORIES, CERT_TOTAL, CAREER_ORDER, CAREER_GROUPS, CAREER_DETAILS,
   EDUCATION, PROFILE, BIO, ROLES, PROJECTS, LINKS, SKILLS, READOUTS,
   COMMUNITY_ORDER,
 } from "../data/content.js";
@@ -453,13 +453,12 @@ describe("Speaking", () => {
     expect(speaking).toContain("LINKS.slides}/?lang=${lang}");
     expect(PROJECTS.find(p => p.name === "slAIdes")?.url).toBe("https://github.com/0vas/slAIdes");
   });
-  it("S5c — featured deck links directly and keeps a local cover", () => {
-    expect(FEATURED_DECK.url).toBe("https://slaides.0vas.com/gobierno-de-plataforma/");
-    expect(existsSync(resolve(ROOT, "public" + FEATURED_DECK.cover))).toBe(true);
+  it("S5c — the Speaking header links to the library without a featured talk", () => {
     const screen = readFileSync(resolve(ROOT, "src/screens/Speaking.jsx"), "utf8");
-    expect(screen).toContain("href={FEATURED_DECK.url}");
-    expect(screen).toContain("src={FEATURED_DECK.cover}");
-    expect(FEATURED_DECK.title).toEqual({ es: "La IDP es el producto de IT", en: "The IDP Is IT’s Product" });
+    const header = screen.split("</header>")[0];
+    expect(header).toContain("LINKS.slides");
+    expect(header).not.toContain("featured-talk");
+    expect(header).not.toContain("FEATURED_DECK");
   });
   it("S6 — every talk is geocoded and Speaking uses the projected globe", () => {
     for (const talk of TALKS) {

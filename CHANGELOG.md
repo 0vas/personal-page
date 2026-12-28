@@ -11,7 +11,6 @@ this project uses loose [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
-- Speaking features *La IDP es el producto de IT* with its cover and a direct link to slAIdes, independently of conference appearances.
 - **Community is its own screen.** DevSecOps Space, the DevOps Institute and
   the AI & Robotics Lab move out of Career. The screen also records Oscar as
   founder of Platform Engineering Perú from SEP 2026, with the site
@@ -32,6 +31,7 @@ this project uses loose [Semantic Versioning](https://semver.org/).
   official broadcast frame ship with the entries, and the talk count is now 11.
 
 ### Changed
+- Restored the Speaking header with the tour summary and the general slAIdes link.
 - **slAIdes.** Speaking opens the presentation library at `slaides.0vas.com` in the current language. Projects links directly to the renamed `0vas/slAIdes` repository.
 - **Cobre now says what the work is.** The current role and the opening
   profile card state it directly: observability capabilities on the platforms

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Icon, Photo } from "../components/Icons.jsx";
 import CountryFlag from "../components/CountryFlag.jsx";
-import { FEATURED_DECK, TALKS, LINKS } from "../data/content.js";
+import { TALKS, LINKS } from "../data/content.js";
 import { L, STRINGS } from "../i18n.js";
 
 const TourGlobe = lazy(() => import("../components/TourGlobe.jsx"));
@@ -37,9 +37,6 @@ export default function Speaking({ lang }) {
         <div>
           <p className="kicker">{S.kicker}</p>
           <p className="tour-system mono"><span /> {S.globeMode}</p>
-          <div className="tour-meta">
-            {S.meta.slice(0, 3).map((item, index) => <span key={item}>{item}{index < 2 && <i> ▲</i>}</span>)}
-          </div>
         </div>
         <a className="amb-badge" href="https://www.linkedin.com/in/oscarlobatons/" target="_blank" rel="noopener noreferrer">
           <span className="amb-mark" aria-hidden="true">◆</span>
@@ -51,10 +48,9 @@ export default function Speaking({ lang }) {
           <span className="slides-text">{S.viewSlides}</span>
           <Icon id="ext" size={11} className="amb-ext" />
         </a>
-        <a className="featured-talk" href={FEATURED_DECK.url} target="_blank" rel="noopener noreferrer">
-          <img src={FEATURED_DECK.cover} alt="" width="112" height="63" />
-          <span><small className="mono">{L(FEATURED_DECK.label, lang)} ↗</small>{L(FEATURED_DECK.title, lang)}</span>
-        </a>
+        <div className="tour-meta">
+          {S.meta.slice(0, 3).map((item, index) => <span key={item}>{item}{index < 2 && <i> ▲</i>}</span>)}
+        </div>
       </header>
 
       <div className="tour-layout">
