@@ -459,7 +459,7 @@ describe("Speaking", () => {
     const screen = readFileSync(resolve(ROOT, "src/screens/Speaking.jsx"), "utf8");
     expect(screen).toContain("href={FEATURED_DECK.url}");
     expect(screen).toContain("src={FEATURED_DECK.cover}");
-    for (const lang of ["es", "en"]) expect(FEATURED_DECK.title[lang]).toBeTruthy();
+    expect(FEATURED_DECK.title).toEqual({ es: "La IDP es el producto de IT", en: "The IDP Is IT’s Product" });
   });
   it("S6 — every talk is geocoded and Speaking uses the projected globe", () => {
     for (const talk of TALKS) {

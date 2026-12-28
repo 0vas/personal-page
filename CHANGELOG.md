@@ -11,7 +11,7 @@ this project uses loose [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
-- Speaking features *Una plataforma, bloque a bloque* with its cover and a direct link to slAIdes, independently of conference appearances.
+- Speaking features *La IDP es el producto de IT* with its cover and a direct link to slAIdes, independently of conference appearances.
 - **Community is its own screen.** DevSecOps Space, the DevOps Institute and
   the AI & Robotics Lab move out of Career. The screen also records Oscar as
   founder of Platform Engineering Perú from SEP 2026, with the site

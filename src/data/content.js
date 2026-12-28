@@ -348,7 +348,7 @@ export const CAREER_KIND = {
 /* ---------- speaking (real talk titles) ---------- */
 
 export const FEATURED_DECK = {
-  title: { es: "Una plataforma, bloque a bloque", en: "One Platform, Block by Block" },
+  title: { es: "La IDP es el producto de IT", en: "The IDP Is IT’s Product" },
   label: { es: "Ver presentación", en: "View slides in Spanish" },
   cover: "/assets/talks/gobierno-de-plataforma.jpg",
   url: `${LINKS.slides}/gobierno-de-plataforma/`,

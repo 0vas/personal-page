@@ -159,7 +159,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   (i18n key `speaking.viewSlides`) that opens `LINKS.slides` (`https://slaides.0vas.com`,
   with the active ?lang=en or ?lang=es) in a new tab. Projects links slAIdes to https://github.com/0vas/slAIdes. It sits beside the ambassador badge and
   matches the DBH parallelogram styling.
-- **S5c** — Speaking features a bilingual link to the platform governance deck with its local cover. It opens the presentation directly and keeps the conference count and venues unchanged.
+- **S5c** — Speaking features a bilingual link to the IDP product talk with its current slAIdes cover. It opens the presentation directly and keeps the conference count and venues unchanged.
 - **S6** — Every talk has one or more geographic coordinates. Speaking renders
   an organic projected globe with locally bundled Natural Earth land geometry
   and true orthographic clipping. It rotates toward the exact selected venue;
