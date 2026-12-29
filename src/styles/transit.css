@@ -3,7 +3,9 @@
 .chrome-top .ct-right{view-transition-name:tools}
 .chrome-top .ct-left{view-transition-name:frame}
 .chrome-top .ct-title{view-transition-name:masthead}
-.stage{view-transition-name:content}
+.stage:not([inert]){view-transition-name:content}
+.stage[inert] {visibility:hidden;pointer-events:none;contain:layout paint}
+.stage[inert] * {visibility:hidden!important;animation-play-state:paused!important;view-transition-name:none!important}
 :root{--travel:1}
 :root[data-travel=back]{--travel:-1}
 ::view-transition{pointer-events:none}

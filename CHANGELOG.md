@@ -11,6 +11,7 @@ this project uses loose [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- Prepare sections in idle time, reuse their DOM and graphics on navigation, and pause inactive effects. Skip speculative work on 2G or data saver. Start prepared transitions directly from the navigation control.
 - Matched Azure, GitHub and Red Hat to the outline icons across Certifications.
 - Added an iridescent certification ring and glass center with subtle pointer feedback. The registry, level markers and highlights share the same accents.
 - Shortened the session intro, enabled immediate dismissal and reduced navigation overhead. Load route code on intent, serve optimized WebP assets and prepare disc labels on first open.

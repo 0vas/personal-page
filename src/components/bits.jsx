@@ -1,3 +1,4 @@
+import {useSectionActive} from "../hooks/sectionActivity";
 import {useReducedMotion} from "../hooks/motionPreference";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -25,7 +26,8 @@ export function Reveal({ children, delay = 0, className, style }) {
 
 /* typing rotation */
 export function useTyped(words, { type = 46, erase = 22, hold = 2200, gap = 420 } = {}) {
-  const reduced=useReducedMotion();
+  const active=useSectionActive();
+  const reduced=useReducedMotion() || !active;
   const [text, setText] = useState(() => words[0] || "");
   useEffect(() => {
     const first = words[0] || "";

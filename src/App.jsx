@@ -1,8 +1,10 @@
+import { flushSync } from "react-dom";
 import {useReducedMotion,toggleMotion,prefersReduced} from "./hooks/motionPreference";
 import {Waves,Pause,Languages,Check,ChevronDown} from "lucide-react";
 import "./styles/transit.css";
 import {ThemeSwitch,AccentMenu,DockItem,useAccent} from "./components/Appearance";
-import { startTransition, useLayoutEffect, lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { SectionActivity } from "./hooks/sectionActivity";
+import { Component, memo, startTransition, useLayoutEffect, lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { MotionConfig, AnimatePresence, motion } from "framer-motion";
 import { Icon } from "./components/Icons.jsx";
 import {backgroundMode,sectionBackground} from "./components/backgroundMode";
@@ -53,7 +55,7 @@ function prepareSection(id) {
 // Individual snapshots escape overflow clipping. Keep partially visible content
 // in the stage so it stays inside the same scroll viewport throughout navigation.
 function markVisibleParts(){
-  const screen=document.querySelector(".stage .screen");
+  const screen=document.querySelector(".stage:not([inert]) .screen");
   if(!screen)return;
   const bounds=screen.getBoundingClientRect();
   const parts=screen.querySelectorAll(".hs-intro,.hs-about,.job-record,.season-card,.cd-caption,.concept-copy,.cert-registry-wrap,.archive-detail,.hs-gallery,.badge-pair,.tp-world,.cd-view,.niche,.contact-object,.sun-wrap,.study-activities,.expertise,.hs-numbers,.season-list,.season-tools,.season-links,.cd-bar,.study-switch,.cert-toolbar");
@@ -297,11 +299,102 @@ function Settings({ S, lang, appearance, music }) {
   );
 }
 
+// A parked section retains its dimensions, scroller, iframe and GPU resources.
+// Memoize its contents so warming another route does not re-render this one.
+const SectionContent = memo(function SectionContent({id,lang,theme,title}) {
+  const classic = new URLSearchParams(location.search).get("concept") === "list";
+  const Screen = id === "contact" || (id === "education" && !classic) ? Concepts : COMPONENTS[id];
+  return ["career","community","projects"].includes(id)
+    ? <Gallery {...{id,theme,lang,title}}><Screen theme={theme} lang={lang} /></Gallery>
+    : <Screen id={id} theme={theme} lang={lang} />;
+});
+
+// Keep a failed background import isolated from the page being read.
+class SectionBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <button className="tlink" onClick={() => location.reload()}>
+      {this.props.lang === "es" ? "Volver a cargar la sección" : "Reload section"}
+    </button>;
+  }
+}
+
+const Section = memo(function Section({id,lang,theme,active}) {
+  const title = STRINGS[lang][id].title;
+  return (
+    <main className={`stage ${title ? "stage-titled" : ""}`} data-screen={id}
+          inert={active ? undefined : ""} aria-hidden={active ? undefined : true}>
+      <SectionActivity.Provider value={active}>
+        <Suspense fallback={null}>
+          <section className="screen screen-enter" data-screen={id}>
+            <SectionBoundary lang={lang}>
+              <SectionContent {...{id,lang,theme,title}}/>
+            </SectionBoundary>
+          </section>
+        </Suspense>
+      </SectionActivity.Provider>
+    </main>
+  );
+});
+
+function usePreparedSections(id) {
+  const [prepared, setPrepared] = useState(() => [id]);
+  useEffect(() => {
+    const include = next => setPrepared(ids => ids.includes(next) ? ids : [...ids,next]);
+    include(id);
+    const network = navigator.connection;
+    if (network?.saveData || /2g/.test(network?.effectiveType)) return;
+    let stopped = false, timer, idle;
+    // Keep the first paint and live interactions ahead of speculative work.
+    const queue = SCREEN_IDS.filter(next => next !== id && !prepared.includes(next));
+    const busy = () => document.hidden || document.documentElement.hasAttribute("data-switching")
+      || navigator.scheduling?.isInputPending?.({includeContinuous:true});
+    const schedule = () => {
+      if (stopped || !queue.length) return;
+      timer = setTimeout(() => {
+        if (busy()) {
+          schedule();
+        } else if (window.requestIdleCallback) {
+          idle = window.requestIdleCallback(warm, {timeout:500});
+        } else warm();
+      }, 140);
+    };
+    async function warm() {
+      if (stopped || busy()) return schedule();
+      const next = queue.shift();
+      if (scenePhotos[next]) {
+        const image = new Image();
+        image.fetchPriority = "low";
+        image.src = "/assets/" + scenePhotos[next];
+        image.decode().catch(() => {});
+      }
+      try {
+        await sectionModules[next]?.();
+        if (stopped) return;
+        if (busy()) queue.unshift(next);
+        else startTransition(() => include(next));
+      } catch {
+        // An unavailable optional chunk must not block other destinations.
+      }
+      schedule();
+    }
+    schedule();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+      window.cancelIdleCallback?.(idle);
+    };
+  }, [id]);
+  return prepared;
+}
+
 export default function App() {
   const [background,setBackground] = useState(()=>new URLSearchParams(location.search).has("bg") ? backgroundMode(location.search) : "auto");
   const comparing = new URLSearchParams(window.location.search).get("compare")==="1";
   const reduced=useReducedMotion();
-  const committed=useRef(null);
+  const navigate=useRef(null);
   const current=useRef(screenFromHash());
   const motionLabel=lang=>lang==="es"?"Reducir movimiento":"Reduce motion";
   const [idx, setIdx] = useState(screenFromHash);
@@ -318,14 +411,13 @@ export default function App() {
   const go = useCallback((i) => {
     const n = (i + SCREEN_IDS.length) % SCREEN_IDS.length;
     if (n===screenFromHash()) return;
-    window.location.hash = "/"+SCREEN_IDS[n];
-  }, [idx]);
+    history.pushState(null,"","#/"+SCREEN_IDS[n]);
+    navigate.current?.();
+  }, []);
 
-  // Keep the previous section until the destination has committed, including lazy screens.
+  // Start prepared routes directly from the input event. Back/forward still follows the URL.
   useLayoutEffect(()=>{
     current.current=idx;
-    if(committed.current)markVisibleParts();
-    committed.current?.();
   },[idx]);
 
   useEffect(() => {
@@ -333,7 +425,7 @@ export default function App() {
     function cancel(){
       active?.skipTransition();
       active=null;
-      committed.current?.();
+      delete document.documentElement.dataset.switching;
     }
     let request = 0;
     const onHash = async () => {
@@ -343,10 +435,11 @@ export default function App() {
         window.history.replaceState(null, "", "#/profile");
       }
       cancel();
-      if (next !== current.current) await prepareSection(SCREEN_IDS[next]);
+      const ready = document.querySelector(`main[data-screen="${SCREEN_IDS[next]}"] .screen`);
+      if (!ready && next !== current.current) await prepareSection(SCREEN_IDS[next]);
       if (ticket !== request || next !== screenFromHash()) return;
       if(prefersReduced() || next===current.current || !document.startViewTransition){
-        startTransition(()=>setIdx(next));
+        setIdx(next);
         return;
       }
       const delta=next-current.current;
@@ -355,19 +448,23 @@ export default function App() {
       markVisibleParts();
       const transition=document.startViewTransition(()=>{
         if(next!==screenFromHash())return;
-        return new Promise(resolve=>{
-          committed.current=()=>{committed.current=null;resolve()};
-          startTransition(()=>setIdx(next));
-        });
+        flushSync(() => setIdx(next));
+        markVisibleParts();
+      });
+      // Rapid taps can skip the old snapshot before its ready promise resolves.
+      transition.ready.catch(error => {
+        if (error.name !== "AbortError") console.error(error);
       });
       active=transition;
+      document.documentElement.dataset.switching="";
       transition.finished.then(()=>{
-        if(active===transition)active=null;
+        if(active===transition){active=null;delete document.documentElement.dataset.switching;}
       });
     };
+    navigate.current=onHash;
     onHash();
     window.addEventListener("hashchange", onHash);
-    return () => {request++;cancel();window.removeEventListener("hashchange",onHash)};
+    return () => {navigate.current=null;request++;cancel();window.removeEventListener("hashchange",onHash)};
   }, [reduced]);
 
   useEffect(() => {
@@ -418,8 +515,7 @@ export default function App() {
   useEffect(()=>{
     document.title = S[id].label+" · Oscar Lobaton Salas";
   },[id,S]);
-  const classic = new URLSearchParams(location.search).get("concept") === "list";
-  const Screen = id === "contact" || (id === "education" && !classic) ? Concepts : COMPONENTS[id];
+  const prepared = usePreparedSections(id);
   const title = S[id].title;
   const key = `${id}-${lang}`;
 
@@ -460,15 +556,8 @@ export default function App() {
       {music.src && <audio ref={music.audioRef} src={music.src} loop preload="none" />}
 
       {/* stage */}
-      <main className={`stage ${title ? "stage-titled" : ""}`} data-screen={id}>
-        <Suspense fallback={null}>
-          <section key={key} className="screen screen-enter" data-screen={id}>
-            {["career","community","projects"].includes(id)
-              ? <Gallery {...{id,theme,lang,title}}><Screen theme={theme} lang={lang} /></Gallery>
-              : <Screen id={id} theme={theme} lang={lang} />}
-          </section>
-        </Suspense>
-      </main>
+      {SCREEN_IDS.map(sid => (sid === id || prepared.includes(sid)) &&
+        <Section key={sid} id={sid} lang={lang} theme={theme} active={sid === id}/>)}
 
       {/* bottom chrome */}
       <nav className="chrome-bottom" aria-label={lang==="es"?"Secciones":"Sections"}>

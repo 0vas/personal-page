@@ -1,3 +1,4 @@
+import {useSectionActive} from "../hooks/sectionActivity";
 import { availableMark } from "../availableMark.js";
 import {useReducedMotion} from "../hooks/motionPreference";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -236,6 +237,7 @@ function findCertification(categoryId, certIndex) {
 
 export default function Certs({ theme, lang }) {
   const S = STRINGS[lang].certifications;
+  const active=useSectionActive();
   const reduceMotion = Boolean(useReducedMotion());
   const [compact,setCompact]=useState(()=>window.innerWidth<=720);
   const [showMap,setShowMap]=useState(false);
@@ -332,13 +334,13 @@ export default function Certs({ theme, lang }) {
   }, [resetAtlasState]);
 
   useEffect(() => {
-    if (!drill) return undefined;
+    if (!active || !drill) return undefined;
     const onKey = (event) => {
       if (event.key === "Escape") back();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [back, drill]);
+  }, [active, back, drill]);
 
   const openCategory = useCallback((categoryId, nativeEvent = false) => {
     if (!CERT_CATEGORIES.some((category) => category.id === categoryId)) return;

@@ -1,3 +1,4 @@
+import {useSectionActive} from "../hooks/sectionActivity";
 import {useReducedMotion} from "../hooks/motionPreference";
 import {useEffect,useId,useRef,useState} from "react";
 
@@ -14,6 +15,7 @@ function firstVisit(){
 export default function ContactLight({en,children,card}){
  const foilId=useId(),foil=useRef(null);
  const surface=useRef(null),canvas=useRef(null);
+ const active=useSectionActive();
  const reduced=useReducedMotion();
  const [play,Replay]=useState(()=>firstVisit()?1:0);
  const [supported,setSupported]=useState(true);
@@ -43,18 +45,25 @@ export default function ContactLight({en,children,card}){
    el.style.setProperty("--spectrum",(1-x)*100+"% "+(1-y)*100+"%");
  }
  useEffect(()=>{reset();return ()=>clearTimeout(rest.current)},[play,reduced]);
+ const fieldRef=useRef(null);
  useEffect(()=>{
+   const field=lightField(canvas.current);
+   fieldRef.current=field;
+   return ()=>field?.dispose();
+ },[]);
+ useEffect(()=>{
+   if(!active)return;
    const node=surface.current;
    let frame,clock=0,last=0,drift=0,drawn=-100;
    foil.current.removeAttribute("gradientTransform");
-   const field=lightField(canvas.current);
+   const field=fieldRef.current;
    const finish=()=>{
      node.style.setProperty("--face",1);
      node.style.setProperty("--print",1);
      try{sessionStorage.setItem(key,"1")}catch{}
    };
    if(!field){finish();setSupported(false);return}
-   if(!play||reduced){finish();clock=settled}
+   if(!play||reduced||(play===1&&!firstVisit())){finish();clock=settled}
    function step(now){
      if(document.querySelector(".opening-sequence")){
        frame=requestAnimationFrame(step);return;
@@ -77,10 +86,10 @@ export default function ContactLight({en,children,card}){
      if(!reduced)frame=requestAnimationFrame(step);
    }
    node.dataset.ready=reduced?"yes":"no";
-   if(reduced){field.draw(settled,1,0,0);const observer=new ResizeObserver(()=>field.draw(settled,1,0,0));observer.observe(canvas.current);return ()=>{observer.disconnect();field.dispose()}}
+   if(reduced){field.draw(settled,1,0,0);const observer=new ResizeObserver(()=>field.draw(settled,1,0,0));observer.observe(canvas.current);return ()=>{observer.disconnect()}}
    frame=requestAnimationFrame(step);
-   return ()=>{cancelAnimationFrame(frame);field.dispose()};
- },[play,reduced]);
+   return ()=>{cancelAnimationFrame(frame)};
+ },[active,play,reduced]);
  return <div className="contact-object">
    <svg width="0" height="0" aria-hidden="true" style={{position:"absolute"}}>
      <defs>

@@ -1,3 +1,4 @@
+import {useSectionActive} from "../hooks/sectionActivity";
 import {useState,useEffect,useRef,useId} from "react";
 import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,ChevronLeft,GraduationCap,CalendarDays,Presentation,Gamepad2,Network,Layers} from "lucide-react";
 import {EDUCATION,CAREER_GROUPS,CAREER_DETAILS} from "../data/content";
@@ -104,6 +105,7 @@ export default function Academic({lang}){
  const [showActivities,setActivities]=useState(()=>new URLSearchParams(window.location.search).get("section")==="activities");
  const selected=index!==null,record=EDUCATION[index];
  const [awardTitle,awardDetail]=record?.award?.[lang]?.split(" — ") ?? [];
+ const active=useSectionActive();
  const buttons=useRef([]),back=useRef(null),panel=useRef(null);
  const count=EDUCATION.length;
  function step(dir){choose(i=>(i+dir+count)%count)}
@@ -112,7 +114,7 @@ export default function Academic({lang}){
    buttons.current[index]?.focus({preventScroll:true});
  }
  useEffect(()=>{
-   if(!selected)return;
+   if(!selected||!active)return;
    panel.current.scrollTop=0;
    function onKey(e){
      if(e.defaultPrevented||e.target.closest(".settings"))return;
@@ -123,7 +125,7 @@ export default function Academic({lang}){
    }
    window.addEventListener("keydown",onKey,true);
    return ()=>window.removeEventListener("keydown",onKey,true);
- },[index]);
+ },[index,active]);
  useEffect(()=>{if(selected)back.current.focus({preventScroll:true})},[selected]);
  return <div className="academy" data-focus={selected} data-book={index}>
    {!selected&&<div className="study-switch" role="group" aria-label={en?"Education":"Educación"}>

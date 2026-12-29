@@ -74,7 +74,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   application is already mounted beneath it, the overlay never captures input,
   fades out via `.leaving`, and reduced-motion skips it entirely. Individual content reveals complete in 335ms or less. Reduced motion
   resolves every reveal immediately and leaves content visible.
-- **G7** — Profile preloads only its WebP portrait among section images. Other route modules load on intent. Disc labels load on opening a case. Use matching currentColor outline marks for Azure, GitHub and Red Hat across the certification atlas and registry. The certification atlas reflection follows the mouse without moving labels or hit targets and remains static with reduced motion.
+- **G7** — Profile prioritizes its WebP portrait. Mount remaining sections one at a time during idle periods after the initial render. Skip speculative preparation for data saver or 2G. Keep inactive sections inert and hidden with their layout intact. Pause continuous drawing, typing and keyboard shortcuts while inactive. Disc labels load on opening a case. Use matching currentColor outline marks for Azure, GitHub and Red Hat across the certification atlas and registry. The certification atlas reflection follows the mouse without moving labels or hit targets and remains static with reduced motion.
 - **G8** (visual) — Career and Education photography is shifted farther right;
   Speaking places its controls on a high-contrast translucent reading surface.
 - **G9** — Native transitions stagger independent elements over at most 555 ms. Avoid screen wipes and overlapping text.

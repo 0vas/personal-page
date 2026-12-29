@@ -36,9 +36,9 @@ with sync_playwright() as p:
             performance.clearResourceTimings();
             return data;
         }""")
-        print(name, round(sum(size for _, size in resources) / 1024), "KiB")
+        print("Initial + background" if name == "profile" else name, round(sum(size for _, size in resources) / 1024), "KiB")
         if name == "profile":
-            assert not any("TourGlobe-" in url or "Collection-" in url for url, _ in resources)
+            page.wait_for_function("document.querySelectorAll('main[inert] .screen').length===7")
         if name == "projects":
             assert not any("/web/hyperion.webp" in url for url, _ in resources)
         if name == "certifications":

@@ -48,7 +48,7 @@ with sync_playwright() as p:
   t.keyboard.press('Escape')
   expect(hit).to_have_attribute('aria-pressed','false')
   q('.badge-pair').nth(1).evaluate('e=>e.scrollIntoView({block:"center"})')
-  assert q('.screen').evaluate('e=>e.scrollTop>0')
+  assert q('main:not([inert]) .screen').evaluate('e=>e.scrollTop>0')
   q('.hit').nth(2).click()
   expect(q('.hit').nth(2)).to_have_attribute('aria-pressed','true')
   t.keyboard.press('Escape')

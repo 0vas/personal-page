@@ -1,3 +1,4 @@
+import {useSectionActive} from "../hooks/sectionActivity";
 import {useReducedMotion} from "../hooks/motionPreference";
 import {Component, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {Canvas,useFrame,useThree} from "@react-three/fiber";
@@ -176,7 +177,8 @@ function RepoTopics({topics,en}:{topics:string[];en:boolean}){
 }
 
 export default function Collection({lang,children}:{lang:"es"|"en";children:ReactNode}){
-  const en=lang==="en",reduced=!!useReducedMotion();
+  const active=useSectionActive();
+  const en=lang==="en",reduced=!!useReducedMotion() || !active;
   const [mode,setMode]=useState<Layout>("Wave");
   const [target,set]=useState(total-1);
   const [open,setOpen]=useState<number|null>(null);

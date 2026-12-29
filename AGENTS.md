@@ -206,9 +206,9 @@ These were settled through iteration; changing them needs the owner's OK.
 9. Use matching outline marks for Azure, GitHub and Red Hat. Show all 62 certifications in 9 categories. Keep the holographic reflection separate from interactive targets and static for reduced motion.
 10. Keep the once-per-session NieR-style boot terminal (a monospace system log
     that types itself out line by line, under one second including fade, dismissible on input). The app is
-    mounted underneath immediately; the boot overlay never captures input; route
-    content only uses a 160ms opacity fade and is never translated, skewed or
-    held back. No decorative line/ornament is drawn across the page on navigation.
+    mounted underneath immediately. Prepare other sections during idle time,
+    keep the inactive stages inert and preserve their scroll and graphics.
+    Run qa/warm.py and qa/navigation.py for timing, reuse and history checks. No decorative line/ornament is drawn across the page on navigation.
     Titled routes use the compact Certifications-derived chrome calibration:
     24px desktop top inset, 18px rule gap and one
     `clamp(150px, 17vh, 166px)` stage boundary. Speaking and Projects top-align

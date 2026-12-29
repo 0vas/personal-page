@@ -7,14 +7,14 @@ base=os.getenv('URL','http://127.0.0.1:4186/')
 routes=['profile','career','community','speaking','projects','education','certifications','contact']
 selectors=['.hs-hero','.hit','iframe','.tp-world svg','.cd-view canvas','.niche','.lg-row','.light-card']
 checks="""() => {
- const $=s=>document.querySelector(s),rect=s=>$(s).getBoundingClientRect(),screen=$('.screen'),dock=rect('.chrome-bottom'),r=rect('.cb-item.on');
+ const $=s=>document.querySelector(s),rect=s=>$(s).getBoundingClientRect(),screen=$('main:not([inert]) .screen'),dock=rect('.chrome-bottom'),r=rect('.cb-item.on');
  const off=[];
  for (const e of document.querySelectorAll('main a,main button, main h1,main h2,main p,.ct-title,.ct-right')){
   const b=e.getBoundingClientRect();
   if(b.width && (b.left<-2||b.right>innerWidth+2) && !e.closest('[aria-hidden=true],.hit,.bio-card:not(.is-front)'))off.push([e.className,Math.round(b.left),Math.round(b.right)]);
  }
- return {width:screen.scrollWidth-screen.clientWidth,vertical:screen.scrollHeight-screen.clientHeight,heading:document.querySelectorAll('h1').length,active:document.querySelectorAll('[aria-current=page]').length,
- dock:r.left>=dock.left-2&&r.right<=dock.right+2,off,overlap:$('.ct-title')?Math.ceil(rect('.ct-title').bottom-rect($('.records')?'.records':'.screen').top):0,
+ return {width:screen.scrollWidth-screen.clientWidth,vertical:screen.scrollHeight-screen.clientHeight,heading:document.querySelectorAll('header h1,main:not([inert]) h1').length,active:document.querySelectorAll('.cb-item[aria-current=page]').length,
+ dock:r.left>=dock.left-2&&r.right<=dock.right+2,off,overlap:$('.ct-title')?Math.ceil(rect('.ct-title').bottom-rect($('main:not([inert]) .records')?'main:not([inert]) .records':'main:not([inert]) .screen').top):0,
  bg:$('.backdrop').className,animations:document.getAnimations().filter(a=>a.effect.getTiming().iterations===Infinity).map(a=>a.animationName)};
 }"""
 with sync_playwright() as p:

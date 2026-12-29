@@ -1,3 +1,4 @@
+import {useSectionActive} from "../hooks/sectionActivity";
 import {useReducedMotion} from "../hooks/motionPreference";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoDistance, geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
@@ -30,7 +31,8 @@ export default function TourGlobe({ talks, selected, focusedGeo = 0, activationK
   const dragRef = useRef(null);
   const surface = useRef(null);
   const flight = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [intersecting, setVisible] = useState(false);
+  const visible = useSectionActive() && intersecting;
   const reduced=useReducedMotion();
 
   const commitView = (next) => {

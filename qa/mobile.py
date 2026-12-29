@@ -37,7 +37,7 @@ with sync_playwright() as p:
    seen=set()
    for _ in range(n):
     seen.add(q('.tp-story h2').inner_text())
-    assert q('.screen').evaluate("e=>e.scrollWidth===e.clientWidth")
+    assert q('main:not([inert]) .screen').evaluate("e=>e.scrollWidth===e.clientWidth")
     q('.tp-steps button').last.tap()
    assert len(seen)==n
    count+=len(seen)

@@ -1,3 +1,4 @@
+import {useSectionActive} from "../hooks/sectionActivity";
 import {useReducedMotion} from "../hooks/motionPreference";
 import {useState,useEffect,useLayoutEffect,useRef} from "react";
 import {motion} from "motion/react";
@@ -105,6 +106,7 @@ export default function Jobs({lang,children}){
   const [list,setList]=useState(false);
   const [selected,select]=useState(null);
   const reduced=useReducedMotion();
+  const active=useSectionActive();
   const stack=useRef(null);
   useLayoutEffect(()=>{
     const root=stack.current;
@@ -181,10 +183,11 @@ export default function Jobs({lang,children}){
     };
   },[list,selected,reduced]);
   useEffect(()=>{
+    if(!active)return;
     function escape(e){if(e.key==="Escape")select(null)}
     window.addEventListener("keydown",escape);
     return ()=>window.removeEventListener("keydown",escape);
-  },[]);
+  },[active]);
   const items=jobs.map((job,i)=>{
     const d=CAREER_DETAILS[CAREER_GROUPS[0].dids[i]];
     const item={...job,en,period:d.date[lang],current:!!d.status};
