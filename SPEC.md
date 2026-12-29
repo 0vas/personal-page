@@ -431,7 +431,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   orgs/, tech/ and brands/ folders.
 - **A2** — every image-backed screen is named in the `bg/` checklist; Profile's
   photographic background and shared `bg/home.jpg` are documented explicitly.
-- **A4** — `AssetIcon` resolves user images by probing candidate URLs **off-DOM**
+- **A4** — Production requests optional brand and certification marks only when the files exist in the build.  `AssetIcon` resolves user images by probing candidate URLs **off-DOM**
   (`new Image()`), mounting an `<img>` only once one loads and showing the glyph
   fallback meanwhile when `fallbackId` is supplied — a missing file never
   flashes the browser's broken-image icon. Certification category controls are

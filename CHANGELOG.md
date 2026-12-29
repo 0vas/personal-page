@@ -11,6 +11,7 @@ this project uses loose [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- Index optional brand and certification images at build time to avoid failed requests for unavailable formats.
 - Adopted the Orbit O favicon with a lower-right purple dot, PNG fallback and Apple touch icon.
 - Gave the enlarged QR code an accessible label and avoided duplicate announcements on the contact button. Updated the layout audit to measure the padded Career content inside its full-height scroll area.
 - Career shows the newer role on the left, adds the Contact foil texture to the light credential with a subtle current-role label and centers the close icon in a circular button.

@@ -8,6 +8,8 @@ under `public/assets/`.
 
 ## 0. Site identity — code-managed
 
+After adding brand or certification marks, restart Vite or rebuild to refresh the file list.
+
 - [x] `zero.svg` — Orbit O with purple dot at bottom right, with `zero-32.png` fallback and `zero-180.png` Apple touch icon
 - [x] `project-art.webp` — delivery version of the original project-art.png source
 - [x] `ambient.mp3` (or `.m4a`/`.ogg`/`.wav`) — background music. When present, a music

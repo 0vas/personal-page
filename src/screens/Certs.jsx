@@ -1,3 +1,4 @@
+import { availableMark } from "../availableMark.js";
 import {useReducedMotion} from "../hooks/motionPreference";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -128,7 +129,7 @@ function placeCertificationTooltip(point, _params, _dom, _rect, size) {
 function probeBadge(badge, onResolve) {
   let cancelled = false;
   if (!BADGE_PROBE_CACHE.has(badge)) {
-    const urls = BADGE_EXTS.map((ext) => `/assets/certs/badges/${badge}.${ext}`);
+    const urls = BADGE_EXTS.map((ext) => `/assets/certs/badges/${badge}.${ext}`).filter(availableMark);
     BADGE_PROBE_CACHE.set(badge, new Promise((resolve) => {
       const tryAt = (index) => {
         if (index >= urls.length) {

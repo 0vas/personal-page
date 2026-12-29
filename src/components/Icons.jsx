@@ -1,3 +1,4 @@
+import { availableMark } from "../availableMark.js";
 /* Monochrome issuer glyphs + UI icons — all currentColor, no external deps */
 import { useEffect, useState } from "react";
 
@@ -188,7 +189,7 @@ export function AssetIcon({ base, src, exts = LOGO_EXTS, fallbackId, size = 16, 
   // load, so a missing file never flashes the browser's broken-image icon. While
   // probing (and if all fail) a supplied fallbackId renders the built-in glyph;
   // callers that intentionally omit it keep their framed asset slot empty.
-  const key = (src ? [src] : base ? exts.map((e) => `${base}.${e}`) : []).join("|");
+  const key = (src ? [src] : base ? exts.map((e) => `${base}.${e}`) : []).filter(availableMark).join("|");
   const [resolved, setResolved] = useState(null);
   useEffect(() => {
     setResolved(null);

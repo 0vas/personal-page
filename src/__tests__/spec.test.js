@@ -1350,3 +1350,11 @@ it("shares only Contact foil texture on current credentials and keeps the status
  expect(badge).not.toContain('lightField');
  expect(css.match(/\.live-pill\s*\{[^}]+/)[0]).not.toMatch(/gradient|foil/);
 });
+
+it("limits optional logo requests to files shipped by the build", async () => {
+  const { availableMark } = await import("../availableMark.js");
+  expect(availableMark("/assets/brands/credly.png")).toBe(true);
+  expect(availableMark("/assets/certs/cloud.svg")).toBe(true);
+  expect(availableMark("/assets/certs/badges/nonexistent.png")).toBe(false);
+  expect(availableMark("/assets/orgs/uni.jpg")).toBe(true);
+});
