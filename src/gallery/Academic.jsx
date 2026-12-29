@@ -57,7 +57,7 @@ const editions=[
 function Engraving({logo}){
  const id=useId();
  const seal=logo==="hanyang";
- const source="/assets/orgs/"+logo+(seal?".svg":".jpg");
+ const source=logo==="uni"?"/assets/web/uni.webp":"/assets/orgs/"+logo+(seal?".svg":".jpg");
  return <svg className="book-mark" viewBox="0 0 200 200" aria-hidden="true">
    <defs>
      {/* The Hanyang seal has opaque white lettering. Use the inverse red
@@ -97,7 +97,7 @@ function HonorShield(){
  </svg>
 }
 function InstitutionLogo({logo}){
- return <img className="book-mark" alt="" src={"/assets/orgs/"+logo+(logo==="hanyang"?".svg":".jpg")}/>;
+ return <img className="book-mark" alt="" srcSet={logo==="uni"?"/assets/web/uni.webp":undefined} src={"/assets/orgs/"+logo+(logo==="hanyang"?".svg":".jpg")}/>;
 }
 export default function Academic({lang}){
  const en=lang==="en", [index,choose]=useState(null);

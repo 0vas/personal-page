@@ -32,7 +32,7 @@ const EChart = forwardRef(function EChart({ initialCategory, option, onEvents, s
     chartRef.current = chart;
     // Guard against no-op resizes (sub-pixel / scrollbar jitter) that would
     // otherwise re-render the chart needlessly during a transition.
-    let lastW = 0, lastH = 0;
+    let lastW = chart.getWidth(), lastH = chart.getHeight();
     let resizeFrame = 0;
     const ro = new ResizeObserver((entries) => {
       const { width, height } = entries[0].contentRect;

@@ -23,7 +23,7 @@ with sync_playwright() as p:
   q('.cb-item').nth(5).tap()
   for i,asset in enumerate(['uni.jpg','mit.jpg','hanyang.svg']):
    q('.niche').nth(i).tap()
-   expect(q('.front svg.book-mark image').nth(i)).to_have_attribute('href','/assets/orgs/'+asset)
+   expect(q('.front svg.book-mark image').nth(i)).to_have_attribute('href','/assets/web/uni.webp' if i==0 else '/assets/orgs/'+asset)
    mark=q('.book-mini img')
    expect(mark).to_have_attribute('src','/assets/orgs/'+asset)
    assert mark.evaluate('async e=>{await e.decode();let s=getComputedStyle(e);return s.objectFit==="contain"&&s.filter==="none"&&s.maskImage==="none"}')

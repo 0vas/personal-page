@@ -1,7 +1,7 @@
 // Source marks from the respective project repositories. Never recolor the artwork.
 const marks:Record<number,string>={
-  5:"/assets/discs/slaides.svg",6:"/assets/discs/hyperion.png",
-  7:"/assets/orgs/platformengineering.png",8:"/assets/shadowclick.svg"
+  5:"/assets/discs/slaides.svg",6:"/assets/web/hyperion.webp",
+  7:"/assets/web/platformengineering.webp",8:"/assets/shadowclick.svg"
 };
 const colors=["#ffa945","#85d8ff","#ff653e","#d9f872","#91e2ff","#ff639c","#ffbb43","#44eec1","#b78aff"];
 const motifs=[

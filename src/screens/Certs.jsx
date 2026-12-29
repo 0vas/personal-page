@@ -2,7 +2,7 @@ import { availableMark } from "../availableMark.js";
 import {useReducedMotion} from "../hooks/motionPreference";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Search, Star, X, ArrowLeft, ChevronRight } from "lucide-react";
+import { Search, BadgeCheck, X, ArrowLeft, ChevronRight, Cloud, Layers, Github, GitBranch, Users, Database, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { filterRegistry } from "./filterRegistry.js";
 import "../styles/credentials.css";
 import { Reveal } from "../components/bits.jsx";
@@ -11,6 +11,84 @@ import { AssetIcon, Icon } from "../components/Icons.jsx";
 import { CERT_CATEGORIES, CERT_TOTAL, LINKS } from "../data/content.js";
 import { chartColors } from "../theme-colors.js";
 import { L, STRINGS } from "../i18n.js";
+
+function AzureMark({ size, ...props }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M2 20 7.8 4h8.4L22 20h-7.5l-6-6h7L12 4M9 20H2m7 0 1.5-4M12 4 8.5 14"/>
+    </svg>
+  );
+}
+
+function RedHatMark({ size, ...props }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M5 12 7.6 5.6C8.6 3.4 11 6 13 6c2 0 3.8-.6 4.5 1.5L19 14c-2.2 2.8-13 1-14-2Z"/>
+      <path d="M6 10c-7 0-5 6 2.5 8.2C17 21 26 18 18.6 12"/>
+    </svg>
+  );
+}
+
+const CATEGORY_ICONS = {
+  azure: AzureMark, github: Github, redhat: RedHatMark,
+  cloud: Cloud, platform: Layers, devops: GitBranch,
+  leadership: Users, data: Database, security: ShieldCheck,
+};
+
+function CategoryMark({ group: g, size = 20 }) {
+  const Glyph = CATEGORY_ICONS[g.catIcon];
+  return Glyph
+    ? <Glyph aria-hidden="true" size={size} strokeWidth={1.8} />
+    : <AssetIcon base={`/assets/certs/${g.catIcon}`} size={size} />;
+}
+
+// Vary adjacent sectors within the palette of the Profile illustration.
+const ATLAS_TINT = {
+  azure: "#6b91ff", github: "#47bde1", platform: "#28d5b9",
+  redhat: "#3196b0", cloud: "#65c1ec", devops: "#22c7af",
+  leadership: "#2a96a1", data: "#52dfe6", security: "#7eafff",
+};
+
+function IssuerMark({ cert, size }) {
+  const Glyph = CATEGORY_ICONS[cert.icon];
+  if (Glyph) return <Glyph size={size} strokeWidth={1.8} aria-hidden="true" />;
+  return <AssetIcon base={`/assets/certs/${cert.icon}`} fallbackId={cert.icon} size={size} />;
+}
+
+// Only the reflection moves. It never intercepts the chart or moves its hit targets.
+function AtlasReflection({ surface, reduced }) {
+  const lens = useRef(null);
+  useEffect(() => {
+    const node = surface.current, sheen = lens.current;
+    if (!node || reduced) return;
+    let frame = 0;
+    const move = (e) => {
+      if (e.pointerType !== "mouse" || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const box = node.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width - .5;
+        const y = (e.clientY - box.top) / box.height - .5;
+        sheen.style.transform = `rotate(${x * 80 - y * 40}deg)`;
+      });
+    };
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      sheen.style.removeProperty("transform");
+    };
+    node.addEventListener("pointermove", move);
+    node.addEventListener("pointerleave", reset);
+    return () => {
+      reset();
+      node.removeEventListener("pointermove", move);
+      node.removeEventListener("pointerleave", reset);
+    };
+  }, [surface, reduced]);
+  return <span className="atlas-lens" aria-hidden="true"><span ref={lens}/></span>;
+}
 
 const CHART_H = 680;
 const SERIES_ID = "credential-atlas";
@@ -333,7 +411,7 @@ export default function Certs({ theme, lang }) {
         nodeClick: "rootToNode",
         cursor: "pointer",
         itemStyle: {
-          color: sectorFill(category.color, theme, theme === "dark" ? .54 : .48),
+          color: sectorFill(ATLAS_TINT[category.id], theme, theme === "dark" ? .25 : .2),
           opacity: 1,
           borderRadius: 2,
         },
@@ -348,7 +426,7 @@ export default function Certs({ theme, lang }) {
         value: 1,
         nodeClick: false,
         cursor: "pointer",
-        itemStyle: { color: sectorFill(category.color, theme, 0.88), opacity: 1, borderRadius: 1 },
+        itemStyle: { color: sectorFill(ATLAS_TINT[category.id], theme, theme === "dark" ? .69 : .60), opacity: 1, borderRadius: 1 },
         label: {
           show: true,
           position: "outside",
@@ -522,16 +600,16 @@ export default function Certs({ theme, lang }) {
       <div className="cert-atlas" data-map={showMap}>
         <Reveal className="cert-toolbar">
           <button type="button" className="cert-highlights" onClick={showFeatured} aria-controls="featured-certifications">
-            <Star size={16} fill="currentColor"/>{S.featured[0]+S.featured.slice(1).toLowerCase()}
+            <BadgeCheck size={17} aria-hidden="true"/>{S.featured[0]+S.featured.slice(1).toLowerCase()}
           </button>
           <div className="cert-note">
             <a className="credly-link" href={LINKS.credly} target="_blank" rel="noopener noreferrer">
               <AssetIcon base="/assets/brands/credly" fallbackId="credly" size={18} className="brand-mark-credly" />
-              Credly ↗
+              Credly <ArrowUpRight size={14} aria-hidden="true"/>
             </a>
             <a className="brand-link" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
               <AssetIcon base="/assets/brands/linkedin" fallbackId="linkedin" size={18} className="brand-mark-linkedin" />
-              LinkedIn ↗
+              LinkedIn <ArrowUpRight size={14} aria-hidden="true"/>
             </a>
           </div>
         </Reveal>
@@ -548,7 +626,7 @@ export default function Certs({ theme, lang }) {
               "--atlas-ring-frame": `${atlasSize * atlasGeometry.ringFrameRatio}px`,
               "--atlas-label-frame": `${atlasSize * atlasGeometry.labelFrameRatio}px`,
               "--atlas-center-y": `${atlasGeometry.centerY * 100}%`,
-              "--atlas-signal": cat?.color || "var(--accent)",
+              "--atlas-signal": "var(--accent)",
             }}
           >
             <span className="sun-iso-deck" aria-hidden="true" />
@@ -559,6 +637,7 @@ export default function Certs({ theme, lang }) {
               <EChart initialCategory={drill} ref={chartRef} option={option} onEvents={onEvents} style={{ height: "100%" }} className="sun-chart" />
               </Suspense>}
 
+              {(!compact || showMap) && <AtlasReflection surface={wrapRef} reduced={reduceMotion}/>}
               <div key={`atlas-overlays:${drill || "overview"}`} className="sun-overlay-layer">
                 {logos.map(({ g, labelX, labelY, rotation }) => (
                   <span
@@ -575,13 +654,13 @@ export default function Certs({ theme, lang }) {
                   <button
                     key={g.id}
                     className="sun-logo"
-                    style={{ left: x, top: y, "--cat": g.color }}
+                    style={{ left: x, top: y }}
                     onClick={() => openCategory(g.id)}
                     title={`${L(g.name, lang)} · ${g.certs.length}`}
                     aria-label={`${L(g.name, lang)} · ${g.certs.length} ${S.centerUnit}`}
                     aria-pressed={drill === g.id}
                   >
-                    <AssetIcon base={`/assets/certs/${g.catIcon}`} size={22} />
+                    <CategoryMark group={g} size={22} />
                   </button>
                 ))}
 
@@ -593,8 +672,7 @@ export default function Certs({ theme, lang }) {
                     aria-label={S.featured+" · "+S.featuredHint}
                     title={S.featuredHint}
                   >
-                    <span className="sun-star-core" aria-hidden="true">★</span>
-                    <small>{S.featured}</small>
+                    <BadgeCheck className="sun-star-core" aria-hidden="true" />
                   </button>
                 )}
 
@@ -602,13 +680,13 @@ export default function Certs({ theme, lang }) {
                   <div
                     key={cert.name}
                     className={`sun-badge sun-slice-icon ${badgeSrc[cert.name] ? "has-badge" : "issuer-mark"}`}
-                    style={{ left: x, top: y, "--cat": cat.color }}
+                    style={{ left: x, top: y }}
                     aria-hidden="true"
                   >
                     {badgeSrc[cert.name] ? (
                       <img className="sun-badge-img" src={badgeSrc[cert.name]} alt="" />
                     ) : (
-                      <AssetIcon base={`/assets/certs/${cert.icon}`} fallbackId={cert.icon} size={22} />
+                      <IssuerMark cert={cert} size={22} />
                     )}
                   </div>
                 ))}
@@ -616,14 +694,14 @@ export default function Certs({ theme, lang }) {
                 {cat && <span className="sun-focus-hub" aria-hidden="true" />}
 
                 {cat && (
-                  <button className="sun-center" style={{ "--cat": cat.color }} onClick={back} aria-label={`${S.back}: ${L(cat.name, lang)}`}>
+                  <button className="sun-center" onClick={back} aria-label={`${S.back}: ${L(cat.name, lang)}`}>
                     <span className="sun-back"><Icon id="chevron" size={12} className="sun-back-ico" /> {S.back}</span>
                     {selectedEntry ? (
                       <motion.span key={selectedCert} className="cert-picked" initial={reduceMotion?false:{opacity:0,y:5}} animate={{opacity:1,y:0}}>
                         <b>{selectedCert}</b><small>{selectedEntry.cert.year}</small>
                       </motion.span>
                     ) : <>
-                    <span className="sun-clogo"><AssetIcon base={`/assets/certs/${cat.catIcon}`} size={22} /></span>
+                    <span className="sun-clogo"><CategoryMark group={cat} size={22} /></span>
                     <span className="sun-cname">{L(cat.name, lang)}</span>
                     <span className="sun-ccount mono">{cat.certs.length} {S.centerUnit}</span>
                     </>}
@@ -662,9 +740,9 @@ export default function Certs({ theme, lang }) {
         <div className={`ledger ${cat ? "focused" : ""}`} ref={ledgerRef} aria-label={S.registry} aria-description={S.registryHint}>
           {!matches && <p className="cert-empty" role="status">{S.noResults}</p>}
           {visibleCategories.map((g) => (
-            <section key={g.id} style={{"--cat": g.color}} className={`lg-group ${drill === g.id ? "drilled" : ""}`}>
-              <button className="lg-head" style={{ "--cat": g.color }} onClick={() => openCategory(g.id)} aria-pressed={drill === g.id}>
-                <span className="lg-catico"><AssetIcon base={`/assets/certs/${g.catIcon}`} size={17} /></span>
+            <section key={g.id} className={`lg-group ${drill === g.id ? "drilled" : ""}`}>
+              <button className="lg-head" onClick={() => openCategory(g.id)} aria-pressed={drill === g.id}>
+                <span className="lg-catico"><CategoryMark group={g} size={17} /></span>
                 <span className="lg-title">{L(g.name, lang)}</span>
                 <span className="count">{g.certs.length}</span><ChevronRight size={16}/>
               </button>
@@ -679,7 +757,7 @@ export default function Certs({ theme, lang }) {
                       onClick={() => selectCertification(g, cert)}
                       aria-pressed={selectedCert === cert.name}
                     >
-                      <span className="lg-ico"><AssetIcon base={`/assets/certs/${cert.icon}`} fallbackId={cert.icon} size={20} /></span>
+                      <span className="lg-ico"><IssuerMark cert={cert} size={20} /></span>
                       <span className="nm">{cert.name}</span>
                       <span className="code">{cert.issuer} · {cert.year}</span>
                       {cert.level && (
@@ -699,10 +777,10 @@ export default function Certs({ theme, lang }) {
           id="featured-certifications"
           ref={featuredRef}
           className={`featured-certs ${featuredFlash ? "flash" : ""}`}
-          style={{ "--signal": featuredActive.category.color }}
+          style={{ "--signal": "var(--accent)" }}
         >
           <header className="featured-head">
-            <span className="featured-emblem" aria-hidden="true"><i>★</i></span>
+            <span className="featured-emblem" aria-hidden="true"><BadgeCheck size={24}/></span>
             <div className="featured-heading-copy">
               <p className="kicker">06-A // {S.featured}</p>
               <h2>{S.featuredHint}</h2>
@@ -732,7 +810,6 @@ export default function Certs({ theme, lang }) {
                       aria-controls="featured-plate"
                       tabIndex={active ? 0 : -1}
                       className={`featured-tab ${active ? "active" : ""}`}
-                      style={{ "--cat": category.color }}
                       title={cert.name}
                       onClick={() => setFeaturedIndex(index)}
                       onFocus={() => setFeaturedIndex(index)}
@@ -743,7 +820,7 @@ export default function Certs({ theme, lang }) {
                       <span className="featured-tab-index mono">{String(index + 1).padStart(2, "0")}</span>
                       <span className="featured-tab-mark">
                         <span className="featured-tab-art">
-                          <AssetIcon base={`/assets/certs/${cert.icon}`} fallbackId={cert.icon} size={21} />
+                          <CategoryMark group={category} size={21} />
                         </span>
                       </span>
                       <span className="featured-tab-meta">
@@ -764,11 +841,7 @@ export default function Certs({ theme, lang }) {
             >
               <span className="featured-plate-icon">
                 <span>
-                  <AssetIcon
-                    base={`/assets/certs/${featuredActive.cert.icon}`}
-                    fallbackId={featuredActive.cert.icon}
-                    size={28}
-                  />
+                  <CategoryMark group={featuredActive.category} size={26} />
                 </span>
               </span>
               <div key={featuredActive.cert.name} className="featured-plate-copy" aria-live="polite">

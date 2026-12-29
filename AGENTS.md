@@ -166,7 +166,7 @@ These were settled through iteration; changing them needs the owner's OK.
    body copy or microcopy to low-contrast gray.
 4. Certifications = one stable ECharts sunburst **and** SVG logos (keep both).
    Preserve the reference-derived hierarchy: centre → broad named categories →
-   gutter → thin credential corona → outside focus labels. Category diamonds
+   gutter → thin credential corona → outside focus labels. Circular category controls with brand marks or outline icons
    share one exact outer orbit, category names use a separate inner orbit with
    at least 23% diameter clearance (hyphenated names may wrap), focused
    credential marks share the corona midpoint, and both marks use the same
@@ -203,9 +203,9 @@ These were settled through iteration; changing them needs the owner's OK.
 6. Keep the default year filter independent of globe focus. Run qa/tour_fit.py to verify the desktop tour fits without scrolling and the globe stays the same size across years. Speaking keeps the full globe, annual filters, an event photo, chronology and flag buttons beside the globe (qa/seasons.py). Virtual sessions may show country-level anchors when confirmed. Use layout=duo or layout=focus to compare the speaking proposals.
 7. Full name includes **SALAS**.
 8. Use the existing photographic assets behind a masked gradient. Keep the profile portrait fully visible on mobile and stop ambient effects for reduced motion.
-9. Show the full 62-certification registry, grouped into 9 colored categories.
+9. Use matching outline marks for Azure, GitHub and Red Hat. Show all 62 certifications in 9 categories. Keep the holographic reflection separate from interactive targets and static for reduced motion.
 10. Keep the once-per-session NieR-style boot terminal (a monospace system log
-    that types itself out line by line, ~2–3s total, then fades out). The app is
+    that types itself out line by line, under one second including fade, dismissible on input). The app is
     mounted underneath immediately; the boot overlay never captures input; route
     content only uses a 160ms opacity fade and is never translated, skewed or
     held back. No decorative line/ornament is drawn across the page on navigation.

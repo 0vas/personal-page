@@ -53,7 +53,7 @@ function Connect({lang}){
     </div>
     <ContactLight en={en} card={card}>
       <b>0vas<span>.</span></b>
-      <div><img className="contact-portrait" src="/assets/profile-retouched.jpg" alt="" draggable="false"/><strong>Oscar Lobaton Salas</strong><span>SRE & Forward Deployed Engineer</span></div>
+      <div><img className="contact-portrait" src="/assets/web/profile-retouched.webp" alt="" draggable="false"/><strong>Oscar Lobaton Salas</strong><span>SRE & Forward Deployed Engineer</span></div>
       <button className="contact-qr" aria-haspopup="dialog" aria-label={en?"Enlarge contact QR code":"Ampliar QR de contacto"} onClick={()=>reader.current.showModal()}>
         <QRCodeSVG aria-hidden="true" fgColor="var(--qr-foil, #82F5E4)" bgColor="transparent" value={card} marginSize={4} size={168}/>
       </button>

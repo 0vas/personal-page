@@ -39,7 +39,7 @@ const jobs = [
     "Con IA generativa aceleramos la entrega un 22 %. La documentación como código redujo el tiempo de búsqueda un 75 %.",
     "IA generativa · Docs as Code",
     "#00b3e8",
-    "/assets/orgs/pacifico.jpg",
+    "/assets/web/pacifico.webp",
   ],
   [
     "Baufest",
@@ -66,7 +66,7 @@ const jobs = [
     "Lideré un equipo de cuatro personas para implementar una plataforma de pruebas automatizadas.",
     "Cypress · Jenkins · Docker",
     "#1386ce",
-    "/assets/orgs/novatronic.jpg",
+    "/assets/web/novatronic.webp",
   ],
   [
     "Independiente",

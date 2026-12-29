@@ -11,6 +11,10 @@ this project uses loose [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- Matched Azure, GitHub and Red Hat to the outline icons across Certifications.
+- Added an iridescent certification ring and glass center with subtle pointer feedback. The registry, level markers and highlights share the same accents.
+- Shortened the session intro, enabled immediate dismissal and reduced navigation overhead. Load route code on intent, serve optimized WebP assets and prepare disc labels on first open.
+- Aligned the Certifications map, registry and highlights with the navigation using a blue and teal palette, circular controls, outline icons and one consistent selection accent.
 - Index optional brand and certification images at build time to avoid failed requests for unavailable formats.
 - Adopted the Orbit O favicon with a lower-right purple dot, PNG fallback and Apple touch icon.
 - Gave the enlarged QR code an accessible label and avoided duplicate announcements on the contact button. Updated the layout audit to measure the padded Career content inside its full-height scroll area.

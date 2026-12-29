@@ -10,7 +10,7 @@ import "./gallery.css";
 function panel(id,lang,theme,reduced){
   const items=COMMUNITY_ORDER.map(key=>{
     const d=CAREER_DETAILS[key];
-    return {logo:"/assets/orgs/"+d.logo+(key==="platformpe"?".png":".jpg"),date:d.date[lang]};
+    return {logo:["platformengineering","devsecopsspace"].includes(d.logo)?"/assets/web/"+d.logo+".webp":"/assets/orgs/"+d.logo+".jpg",date:d.date[lang]};
   });
   let html=base+community.replace("REDUCEDHERE",String(reduced));
   if(reduced)html+="<style>*{animation:none!important;transition:none!important}</style>";

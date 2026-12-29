@@ -1,5 +1,7 @@
 # Drop-in assets checklist
 
+The live gallery uses smaller WebP versions in `web/`. When replacing a photo, logo or atlas, update its corresponding WebP as well. Keep the same crop and transparency.
+
 Everything is picked up automatically by filename. Most missing files use a
 designed placeholder / built-in glyph / clean gradient, so they can be replaced
 gradually. Certification category marks are the documented exception: their

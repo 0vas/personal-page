@@ -35,9 +35,20 @@ const Certs = lazy(() => import("./screens/Certs.jsx").catch(() => ({
 const SCREEN_IDS = ["profile", "career", "community", "speaking", "projects", "education", "certifications", "contact"];
 const ROUTE_ALIASES = { home: "profile" };
 const COMPONENTS = { profile: Profile, career: Career, community: Community, speaking: Speaking, projects: Projects, education: Education, certifications: Certs, contact: Contact };
-const BG_PREFETCH = [
-  "/assets/bg/career.jpg", "/assets/bg/education.jpg",
-];
+// Start independent chunks together, before taking a view-transition snapshot.
+const sectionModules = {
+  career: () => import("./gallery/Gallery.jsx"),
+  community: () => import("./gallery/Gallery.jsx"),
+  projects: () => Promise.all([import("./gallery/Gallery.jsx"), import("./gallery/Collection")]),
+  speaking: () => Promise.all([import("./screens/Speaking.jsx"), import("./components/TourGlobe.jsx")]),
+  education: () => import("./gallery/Concepts.jsx"),
+  certifications: () => Promise.all([import("./screens/Certs.jsx"),
+    window.matchMedia("(min-width: 721px)").matches && import("./components/EChart.jsx")]),
+  contact: () => import("./gallery/Concepts.jsx"),
+};
+function prepareSection(id) {
+  return sectionModules[id]?.().catch(() => {}); // React handles load errors on actual navigation.
+}
 
 // Individual snapshots escape overflow clipping. Keep partially visible content
 // in the stage so it stays inside the same scroll viewport throughout navigation.
@@ -46,10 +57,11 @@ function markVisibleParts(){
   if(!screen)return;
   const bounds=screen.getBoundingClientRect();
   const parts=screen.querySelectorAll(".hs-intro,.hs-about,.job-record,.season-card,.cd-caption,.concept-copy,.cert-registry-wrap,.archive-detail,.hs-gallery,.badge-pair,.tp-world,.cd-view,.niche,.contact-object,.sun-wrap,.study-activities,.expertise,.hs-numbers,.season-list,.season-tools,.season-links,.cd-bar,.study-switch,.cert-toolbar");
-  for(const el of parts){
+  const visible=Array.from(parts, el => {
     const box=el.getBoundingClientRect();
-    el.toggleAttribute("data-part",box.height>0 && box.top>=bounds.top-1 && box.bottom<=bounds.bottom+1);
-  }
+    return box.height>0 && box.top>=bounds.top-1 && box.bottom<=bounds.bottom+1;
+  });
+  parts.forEach((el, i) => el.toggleAttribute("data-part",visible[i]));
 }
 
 function screenFromHash() {
@@ -60,23 +72,19 @@ function screenFromHash() {
 }
 
 const scenePhotos = {
- career:"career",community:"talks/agile-summit-2025.jpeg",
- speaking:"speaking",education:"education",certifications:"certifications",contact:"contact"
+ career:"web/career.webp", community:"web/agile-summit-2025.webp",
+ speaking:"web/speaking.webp", education:"web/education.webp",
+ certifications:"bg/certifications.svg", contact:"bg/contact.jpg"
 };
 function SceneBg({screen}){
- const id=scenePhotos[screen];
- if(!id) return null;
- const src=id.includes("/")?"/assets/"+id:"/assets/bg/"+id+(id==="certifications"?".svg":".jpg");
- return <img className={"scene-photo scene-"+screen} src={src} alt="" decoding="async"/>;
+ const file=scenePhotos[screen];
+ return file ? <img className={"scene-photo scene-"+screen} src={"/assets/"+file} alt="" decoding="async"/> : null;
 }
 
-// NieR: Automata-style boot terminal — a monospace log that types itself out
-// line by line, then reports the system green and dismisses. Runs once per
-// session, never captures input, and is skipped entirely under reduced-motion.
-// Total wall time ≈ 2.8s (owner-requested 2–3s), timer-driven for exact control.
-const INTRO_STEP_MS = 240;   // cadence between boot-log lines
-const INTRO_HOLD_MS = 620;   // dwell on the completed log before leaving
-const INTRO_FADE_MS = 460;   // opacity fade-out once leaving
+// Retain the first-session signature, but let any interaction dismiss it immediately.
+const INTRO_STEP_MS = 76;
+const INTRO_HOLD_MS = 120;
+const INTRO_FADE_MS = 180;
 
 function OpeningSequence({ copy }) {
   const reduced=useReducedMotion();
@@ -101,6 +109,8 @@ function OpeningSequence({ copy }) {
 
   useEffect(() => {
     if (!visible) return undefined;
+    const dismiss = ["pointerdown", "keydown", "wheel", "hashchange"];
+    dismiss.forEach(type => window.addEventListener(type, finish, {passive:true}));
     const tick = window.setInterval(() => {
       setStep((s) => {
         const next = s + 1;
@@ -112,6 +122,7 @@ function OpeningSequence({ copy }) {
     const leaveTimer = window.setTimeout(() => setLeaving(true), revealDone + INTRO_HOLD_MS);
     const doneTimer = window.setTimeout(finish, revealDone + INTRO_HOLD_MS + INTRO_FADE_MS);
     return () => {
+      dismiss.forEach(type => window.removeEventListener(type, finish));
       window.clearInterval(tick);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(doneTimer);
@@ -298,6 +309,8 @@ export default function App() {
   const appearance=useAccent(theme);
   const [lang, setLang] = useState(detectLang);
   const navMenuRef = useRef(null);
+  const warmTimer = useRef(null);
+  useEffect(() => () => clearTimeout(warmTimer.current), []);
   const music = useMusic();
 
   const S = STRINGS[lang];
@@ -322,12 +335,16 @@ export default function App() {
       active=null;
       committed.current?.();
     }
-    const onHash = () => {
+    let request = 0;
+    const onHash = async () => {
+      const ticket = ++request;
       const next=screenFromHash();
       if (window.location.hash.replace(/^#\/?/, "") === "home") {
         window.history.replaceState(null, "", "#/profile");
       }
       cancel();
+      if (next !== current.current) await prepareSection(SCREEN_IDS[next]);
+      if (ticket !== request || next !== screenFromHash()) return;
       if(prefersReduced() || next===current.current || !document.startViewTransition){
         startTransition(()=>setIdx(next));
         return;
@@ -350,7 +367,7 @@ export default function App() {
     };
     onHash();
     window.addEventListener("hashchange", onHash);
-    return () => {cancel();window.removeEventListener("hashchange",onHash)};
+    return () => {request++;cancel();window.removeEventListener("hashchange",onHash)};
   }, [reduced]);
 
   useEffect(() => {
@@ -395,19 +412,6 @@ export default function App() {
 
     return () => window.cancelAnimationFrame(frame);
   }, [idx, lang,reduced]);
-
-  useEffect(() => {
-    const preload = () => {
-      BG_PREFETCH.forEach((src) => { const image = new Image(); image.src = src; });
-      import("./components/TourGlobe.jsx").catch(() => {});
-    };
-    if ("requestIdleCallback" in window) {
-      const handle = window.requestIdleCallback(preload, { timeout: 1400 });
-      return () => window.cancelIdleCallback(handle);
-    }
-    const handle = window.setTimeout(preload, 300);
-    return () => window.clearTimeout(handle);
-  }, []);
 
   const id = SCREEN_IDS[idx];
   const mode = sectionBackground(id,background);
@@ -474,6 +478,17 @@ export default function App() {
             <button
               key={sid}
               className={`cb-item ${i === idx ? "on" : ""}`}
+              onPointerEnter={e => {
+                if (e.pointerType === "mouse" && i !== idx && !navigator.connection?.saveData) {
+                  warmTimer.current = setTimeout(() => prepareSection(sid), 85);
+                }
+              }}
+              onPointerLeave={() => clearTimeout(warmTimer.current)}
+              onPointerDown={() => {
+                clearTimeout(warmTimer.current);
+                prepareSection(sid);
+              }}
+              onFocus={() => { if (i !== idx && !navigator.connection?.saveData) prepareSection(sid); }}
               onClick={() => go(i)}
               aria-current={i === idx ? "page" : undefined}
             >

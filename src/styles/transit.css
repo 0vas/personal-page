@@ -13,15 +13,15 @@
 ::view-transition-old(frame),::view-transition-old(dock),::view-transition-old(tools){display:none}
 ::view-transition-new(frame),::view-transition-new(dock),::view-transition-new(tools){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){animation:photo-in .36s ease both;mix-blend-mode:normal}
+::view-transition-new(root){animation:photo-in .28s ease both;mix-blend-mode:normal}
 @keyframes photo-in{from{opacity:0}to{opacity:1}}
 
 /* The first beat withdraws the previous type. The second settles the new layout. */
 ::view-transition-old(content),::view-transition-old(masthead){
- animation:part-copy-out 130ms ease-in both
+ animation:part-copy-out 100ms ease-in both
 }
 ::view-transition-new(content),::view-transition-new(masthead){
- animation:part-copy-in 260ms 154ms cubic-bezier(.19,.84,.29,1) both
+ animation:part-copy-in 210ms 115ms cubic-bezier(.19,.84,.29,1) both
 }
 @keyframes part-copy-out{to{opacity:0;transform:translateY(-10px)}}
 @keyframes part-copy-in{from{opacity:0;transform:translateY(16px)}}
@@ -29,7 +29,7 @@
  to{opacity:0;transform:translate(calc(-16px * var(--travel)),-9px) scale(.94) rotate(calc(-1.8deg * var(--travel)))}
 }
 @keyframes part-object-in{
- 0%{opacity:0;filter:saturate(1.4) hue-rotate(16deg);transform:translate(calc(21px * var(--travel)),25px) scale(.91) rotate(calc(2.4deg * var(--travel)))}
+ 0%{opacity:0;transform:translate(calc(13px * var(--travel)),16px) scale(.965) rotate(calc(2.4deg * var(--travel)))}
  72%{opacity:1;filter:none;transform:translate(0,-2px) scale(1.006)}
  100%{opacity:1;transform:none}
 }
@@ -46,12 +46,12 @@
  }
  .screen .niche:nth-child(2){view-transition-class:piece middle}
  .screen .niche:nth-child(3){view-transition-class:piece last}
- ::view-transition-old(.copy),::view-transition-old(.controls){animation:part-copy-out 115ms ease-in both}
- ::view-transition-old(.piece){animation:part-object-out 150ms cubic-bezier(.45,0,.8,.4) both}
- ::view-transition-new(.copy),::view-transition-new(.controls){animation:part-copy-in 260ms 175ms cubic-bezier(.19,.84,.29,1) both}
- ::view-transition-new(.piece){animation:part-object-in 335ms 150ms cubic-bezier(.22,.65,.33,1) both}
- ::view-transition-new(.middle){animation-delay:185ms}
- ::view-transition-new(.last),::view-transition-new(.controls){animation-delay:220ms}
+ ::view-transition-old(.copy),::view-transition-old(.controls){animation:part-copy-out 90ms ease-in both}
+ ::view-transition-old(.piece){animation:part-object-out 110ms cubic-bezier(.45,0,.8,.4) both}
+ ::view-transition-new(.copy),::view-transition-new(.controls){animation:part-copy-in 210ms 122ms cubic-bezier(.19,.84,.29,1) both}
+ ::view-transition-new(.piece){animation:part-object-in 245ms 110ms cubic-bezier(.22,.65,.33,1) both}
+ ::view-transition-new(.middle){animation-delay:132ms}
+ ::view-transition-new(.last),::view-transition-new(.controls){animation-delay:150ms}
 }
 @supports (view-transition-name:root){
  .stage .screen-enter,.chrome-top .ct-title-enter{animation:none}

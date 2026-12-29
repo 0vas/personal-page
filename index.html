@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/zero-32.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/zero.svg?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/zero-180.png">
-  <link rel="preload" as="image" href="/assets/profile-retouched.jpg" fetchpriority="high">
+
   <script>
     // set theme before paint to avoid flash (?theme= overrides stored preference)
     try {
@@ -20,6 +20,13 @@
       var t = q || localStorage.getItem("ovas-theme");
       if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
     } catch (e) {}
+    if (["", "#/", "#/home", "#/profile"].includes(location.hash)) {
+      var portrait = document.createElement("link");
+      portrait.rel = "preload";
+      portrait.as = "image";
+      portrait.href = "/assets/web/profile-retouched.webp";
+      document.head.appendChild(portrait);
+    }
   </script>
 </head>
 <body>

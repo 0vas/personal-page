@@ -5,7 +5,7 @@ import {catalog} from "./catalog";
 export const names=catalog.map(entry=>entry.name);
 const inks=["#fab848","#68c8ff","#fe5b38","#d1e26b","#abdbee","#fd5e94","#23fce5","#b084ff","#9765ff"];
 const atlas = new Image();
-atlas.src="/assets/project-art.webp";
+atlas.src="/assets/web/project-art.webp";
 // Compose the lettering directly on the printed face, so it follows the hinge.
 function letterCover(c:CanvasRenderingContext2D,i:number,name:string){
   const bottom=[0,2,4,6,7].includes(i);

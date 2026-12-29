@@ -758,10 +758,13 @@ describe("Certifications", () => {
     expect(wrapper).toContain("rootToTop");
     expect(wrapper).toContain("sunburstRootToNode");
   });
-  it("CE11 — category logos are asset-only (no built-in glyph fallback)", () => {
+  it("CE11 — the atlas and registry share brand assets and outline icons", () => {
     const source = readFileSync(resolve(ROOT, "src/screens/Certs.jsx"), "utf8");
-    // category (catIcon) logos must show ONLY the supplied asset, never a glyph,
-    // so there is no classic-glyph-then-asset double load on the wheel/ledger
+    expect(source.match(/<CategoryMark /g)).toHaveLength(5);
+    expect(source).toContain("BadgeCheck");
+    expect(source).toContain("azure: AzureMark, github: Github, redhat: RedHatMark");
+    expect(source).not.toContain("sectorFill(category.color");
+    expect(source).not.toContain("★");
     expect(source).not.toContain("fallbackId={g.catIcon}");
     expect(source).not.toContain("fallbackId={cat.catIcon}");
     expect(source).toContain("base={`/assets/certs/${g.catIcon}`}");
@@ -1197,7 +1200,7 @@ it("uses illustrated sleeves, optional technical credits and photographic backdr
 it("letters the illustrated sleeves and uses community-specific glass marks",()=>{
  const read=file=>readFileSync(resolve(ROOT,"src/gallery/"+file),"utf8");
  expect(read("press.ts")).toContain("letterCover(c,i,name)");
- expect(read("community.html")).toContain("/assets/community-marks.png");
+ expect(read("community.html")).toContain("/assets/web/community-marks.webp");
 });
 it("allows swinging credentials to cross the career column boundary",()=>{
  const css=readFileSync(resolve(ROOT,"src/gallery/gallery.css"),"utf8");
@@ -1337,7 +1340,7 @@ it("keeps the Community stage photo independent of the global crop",()=>{
 
 it("ships the project marks used for the four branded CD labels",()=>{
  const art=readFileSync(resolve(ROOT,"src/gallery/discArt.ts"),"utf8");
- for(const path of ["discs/hyperion.png","orgs/platformengineering.png","shadowclick.svg","discs/slaides.svg"]){
+ for(const path of ["web/hyperion.webp","web/platformengineering.webp","shadowclick.svg","discs/slaides.svg"]){
    expect(art).toContain("/assets/"+path);
    expect(existsSync(resolve(ROOT,"public/assets",path))).toBe(true);
  }
@@ -1357,4 +1360,22 @@ it("limits optional logo requests to files shipped by the build", async () => {
   expect(availableMark("/assets/certs/cloud.svg")).toBe(true);
   expect(availableMark("/assets/certs/badges/nonexistent.png")).toBe(false);
   expect(availableMark("/assets/orgs/uni.jpg")).toBe(true);
+});
+
+it("keeps the first paint independent of other routes and of closed disc textures",()=>{
+ const app=readFileSync(resolve(ROOT,"src/App.jsx"),"utf8");
+ const cases=readFileSync(resolve(ROOT,"src/gallery/Collection.tsx"),"utf8");
+ expect(app).not.toContain("BG_PREFETCH");
+ expect(app).toContain("prepareSection");
+ expect(cases).toContain("if (open !== i || label.current) return");
+ for(const file of ["profile-retouched","project-art","hyperion","community-marks","platformengineering","uni"]){
+   expect(existsSync(resolve(ROOT,"public/assets/web",file+".webp"))).toBe(true);
+ }
+});
+
+it("keeps the atlas reflection decorative and static with reduced motion", () => {
+  const source = readFileSync(resolve(ROOT, "src/screens/Certs.jsx"), "utf8");
+  expect(source).toContain('className="atlas-lens" aria-hidden="true"');
+  expect(source).toContain("if (!node || reduced) return");
+  expect(source).toContain('node.removeEventListener("pointermove", move)');
 });

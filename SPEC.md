@@ -69,12 +69,12 @@ Run `npm test` after every change; every box must stay green before shipping.
   inside its image region; its left edge fades away before the primary content.
 - **G6** — First entry may show a NieR-style boot terminal (a monospace system
   log that types itself out line by line, then reports the system green) for
-  roughly 2–3 seconds and once per session. It uses the design tokens so it
+  under one second once per session. Pointer, wheel, keyboard or navigation dismisses it immediately. It uses the design tokens so it
   **matches the active light/dark theme** (no dark-to-light flash). The
   application is already mounted beneath it, the overlay never captures input,
   fades out via `.leaving`, and reduced-motion skips it entirely. Individual content reveals complete in 335ms or less. Reduced motion
   resolves every reveal immediately and leaves content visible.
-- **G7** — Profile does not preload or request a section background image.
+- **G7** — Profile preloads only its WebP portrait among section images. Other route modules load on intent. Disc labels load on opening a case. Use matching currentColor outline marks for Azure, GitHub and Red Hat across the certification atlas and registry. The certification atlas reflection follows the mouse without moving labels or hit targets and remains static with reduced motion.
 - **G8** (visual) — Career and Education photography is shifted farther right;
   Speaking places its controls on a high-contrast translucent reading surface.
 - **G9** — Native transitions stagger independent elements over at most 555 ms. Avoid screen wipes and overlapping text.
@@ -303,11 +303,10 @@ Run `npm test` after every change; every box must stay green before shipping.
 - **CE2** — 9 categories, each with id, name(en/es), color, catIcon.
 - **CE3** — Every certification has a name, issuer, year and an `icon` slug (→ `certs/<icon>.svg`).
 - **CE4** — Category logos are kept on the wheel (`catIcon` → `certs/<catIcon>.svg`), plus per-row issuer logos.
-- **CE11** — Category (`catIcon`) logos on the wheel, drilled center and ledger
-  headers are **asset-only**: they render the supplied image or stay blank (never
-  a built-in glyph), so there is no classic-glyph-then-asset double load. The
-  owner supplies every `certs/<catIcon>.svg`. Per-row issuer glyphs keep their
-  fallback.
+- **CE11** — The wheel, focused center, registry and highlights share circular
+  category controls with Azure, GitHub and Red Hat artwork and Lucide outline
+  symbols for the other six topics. Keep issuer fallback glyphs in the registry.
+  The chart uses blue and teal with the site accent for selection.
 - **CE5** — The wheel is an interactive two-state **credential atlas**: clicking
   a category uses ECharts' native `rootToNode` drill to expand it to 360° without
   scrolling the wheel out of view; an accessible BACK control rolls up to the
@@ -316,14 +315,14 @@ Run `npm test` after every change; every box must stay green before shipping.
   series with stable category/certification node IDs. React never replaces it
   with a second chart just to represent the focused state.
 - **CE7** — The same stable sunburst follows the supplied radial-reference
-  hierarchy: the highlights star at its centre, a broad inner category band
+  hierarchy: the highlights seal at its centre, a broad inner category band
   with readable radial category names, a deliberate annular gutter, then a
   visibly thinner 62-cell credential corona. Overview keeps those 62 names
   quiet; category focus deploys every complete credential name into a reserved
   outside label lane. Rounded corners remain restrained so narrow cells read as
   one continuous atlas rather than detached pills. The teal/category palette
   and adaptive light/dark keylines remain without creating a second chart.
-- **CE8** — The wheel center is an aesthetic interactive star that scrolls to a
+- **CE8** — The wheel center is an interactive seal that scrolls to a
   dedicated highlighted-certifications section below the main registry.
   **Platform Engineering Certified Practitioner** is explicitly included.
 - **CE9** — In category focus, every certification keeps its complete radial name
@@ -347,13 +346,12 @@ Run `npm test` after every change; every box must stay green before shipping.
   readable, while the right registry filters to the acquired category and
   preserves full name, issuer, year and level. Selecting a credential highlights
   its exact row; selecting a category never scrolls the page away from the chart.
-- **CE13** (visual) — Category and issuer imagery uses neutral adaptive
-  backplates so black/multicolour assets remain visible in dark and light
+- **CE13** (visual) — Category and issuer imagery uses theme-aware colours so black/multicolour assets remain visible in dark and light
   themes. All nine category controls share one exact orbit at the outer edge of
   the category band, separated from the independent inner name orbit by at least
   23% of the measured atlas diameter; hyphenated category names may wrap at the
   hyphen. This keeps Security, Multi-Cloud, Data & AI and DevOps & GitOps clear
-  of their diamonds at desktop and compact widths. All focused credential marks
+  of their circular controls at desktop and compact widths. All focused credential marks
   share the exact midpoint of the credential corona. Both use the same compact
   target and 22px artwork box, with no satellite count bubble or per-item radial
   displacement. Controls stay keyboard accessible, and missing category assets

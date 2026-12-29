@@ -17,7 +17,7 @@ function Portrait(){
     <div className="hs-pictures" onPointerMove={reflect}
       onPointerLeave={e=>e.currentTarget.style.removeProperty("--glint")}>
       <div className="hs-print">
-        <img draggable="false" src="/assets/profile-retouched.jpg" alt="Oscar Lobaton Salas" fetchPriority="high"/>
+        <img draggable="false" srcSet="/assets/web/profile-retouched.webp" src="/assets/profile-retouched.jpg" alt="Oscar Lobaton Salas" fetchPriority="high"/>
       </div>
       <div className="hs-caption">
         <a href={LINKS.github} target="_blank" rel="noopener"><Github size={17}/>@0vas<ArrowUpRight size={15}/></a>

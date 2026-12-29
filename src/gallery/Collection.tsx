@@ -43,8 +43,17 @@ function Jewel({i,shared,mode,target,open,reduced,pick,visit,track}:State&{
   const inside=useRef<Mesh>(null!);
   const foil=useMemo(()=>({light:{value:new Vector2()},rotation:{value:0}}),[]);
   const refresh=useThree(state=>state.invalidate);
-  const [label,spine,cover]=useMemo(()=>[press(i,"disc",refresh),press(i,"spine"),press(i,"cover",refresh)],[i,refresh]);
-  useEffect(()=>()=>{label.dispose();spine.dispose();cover.dispose()},[label,spine,cover]);
+  const [spine,cover]=useMemo(()=>[press(i,"spine"),press(i,"cover",refresh)],[i,refresh]);
+  const label=useRef<ReturnType<typeof press> | null>(null);
+  const print=useRef<MeshBasicMaterial>(null!);
+  useLayoutEffect(()=>{
+    if (open !== i || label.current) return;
+    label.current=press(i,"disc",refresh);
+    print.current.map=label.current;
+    print.current.needsUpdate=true;
+    refresh();
+  },[open,i,refresh]);
+  useEffect(()=>()=>{label.current?.dispose();label.current=null;spine.dispose();cover.dispose()},[spine,cover]);
   const anim=useRef({x:[] as number[],v:Array(9).fill(0),delay:0,last:0});
   useLayoutEffect(()=>{
     anim.current.delay=mod(i-Math.round(target)+4)*.04;
@@ -123,7 +132,7 @@ function Jewel({i,shared,mode,target,open,reduced,pick,visit,track}:State&{
     }:undefined}>
       {/* Include the clear hub in the disc's click target. */}
       {open===i&&<mesh visible={false}><circleGeometry args={[.135,32]}/></mesh>}
-      <ringGeometry args={[.134,.94,128]}/><meshBasicMaterial map={label} side={DoubleSide}/>
+      <ringGeometry args={[.134,.94,128]}/><meshBasicMaterial ref={print} side={DoubleSide}/>
       <mesh position={[0,0,.002]}>
         <ringGeometry args={[.134,.94,128]}/>
         <shaderMaterial uniforms={foil} vertexShader={foilVertex} fragmentShader={foilFragment}
