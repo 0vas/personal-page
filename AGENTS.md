@@ -37,7 +37,7 @@ Deploys to **0vas.com** (GitHub Pages).
 
 **Aesthetic:** the in-game menu system of *Detroit: Become Human* — washed light
 background, thin tracked geometric type, parallelogram/triangle motifs, corner
-brackets, diamond nodes — rendered in **violet**. Formal, professional content
+brackets, diamond nodes — rendered in **navy, teal and turquoise**. Formal, professional content
 inside a game-grade UI. It is NOT retro/pixel, and NOT a generic dark dashboard
 (both were explicitly rejected — see §7).
 
@@ -101,7 +101,7 @@ public/assets/             # drop-in images (see ASSETS.md); category marks may 
   NOV 2026). The Credicorp platform-lead role closed in SEP 2026 (no ACTIVE badge).
   Career holds professional experience and academic activities. Degree records
   stay on Education. Community roles live on their own screen.
-- **Community** — vertical timeline, newest→oldest. Founder of Platform
+- **Community** — vertical timeline, newest→oldest. Co-founder of Platform
   Engineering Perú is expanded by default and links to
   https://platformengineering.pe/en/. DevSecOps Space, the DevOps Institute
   and the AI & Robotics Lab moved here from Career.
@@ -115,7 +115,7 @@ public/assets/             # drop-in images (see ASSETS.md); category marks may 
   around the words. Every plate and the headline stay inside the stage. A short scroll of this
   screen dollies in, and a card opens its blueprint and repository link. A flat
   grid is the same eight, read in rows.
-- **Education** — academic only (UNI, MIT Professional Education, Hanyang), each with a logo.
+- **Education** — academic only (UNI, MIT Professional Education, Hanyang), each with a logo. The local default is a three-volume exhibition. The Activities switch uses the academic career group. Test both views with qa/activities.py. Preserve keyboard navigation, reduced motion and the phone layout with the record below the book.
 - **Certifications** — one stable ECharts **radial-reference credential atlas**:
   centre star, broad named category band, deliberate gutter and thin 62-cell
   credential corona, lifted as a shallow isometric/neon instrument. Compact SVG
@@ -125,7 +125,7 @@ public/assets/             # drop-in images (see ASSETS.md); category marks may 
   registry filters in place; native and custom roll-up paths must restore the
   same complete overview state. Its centre star opens a five-item Featured
   signal rail with one compact live credential plate, not another table.
-- **Contact** — viewport-locked CTA + links + CV; no vertical scroll.
+- **Contact** — exclusive location of the CV download, beside Save contact; no vertical scroll.
 
 ## 5. Content & i18n
 
@@ -133,7 +133,7 @@ public/assets/             # drop-in images (see ASSETS.md); category marks may 
 - Translatable fields are `{ en, es }`; resolve with `L(field, lang)`.
 - UI chrome copy lives in `src/i18n.js` (`STRINGS[lang]`). Add every new key to
   **both** `en` and `es` (a test enforces parity).
-- Language + theme are user-toggifiable (OPTIONS dropdown, top-right), persisted,
+- Language and theme are in the upper controls beside motion and sound. Use the translation icon with a chevron and mark the active option inside the menu. Both are persisted,
   overridable via `?lang=es` / `?theme=dark`.
 
 ## 6. Assets (user-supplied images)
@@ -148,14 +148,19 @@ until the real logo is supplied. The full checklist the owner fills in lives in
 (company/institution logos), `brands/credly.png` + `brands/linkedin.png` (link marks),
 `profile.png`, CV pdf. Technology slugs remain
 stable content identifiers but the text-first Profile directory needs no logo upload.
-`assets/favicon.png` is the owner-generated geometric turtle browser icon.
+`assets/zero.svg` is the browser icon.
 
 ## 7. Design decisions — do NOT regress these
+
+- Studio reuses BioDeck alongside six interactive skill layers. The earlier capability directory applies only to ?home=classic. Validate both contact codes with qa/contact_qr.py. Confine the holographic gradient to the small QR foreground and leave the enlarged code static. Keep the subtle Contact reflection behind the full-opacity wave, portrait, text and QR and respect reduced motion.
+
+Local copy override. Optional ?compare=1 lets visitors switch backgrounds in place. The bg parameter accepts original, ink, tide or film. V17 layers photographs beneath the section treatments and defaults to tide on Profile and Contact, film on Career and Education and ink elsewhere. Studio and Seasons are the defaults. Seasons shows one year at a time and links physical talks to the globe. Mobile uses two rows of four destinations, a search-first registry and an on-demand category map. Use foil engravings on book covers and original full-color logos in the detail panel. Projects offers Wave, Shelf and Arc. Contact ends with the ribbon. Use ?home=classic&tour=classic&bg=original to inspect legacy variants. These local defaults supersede older descriptions below. The wave stays still with reduced motion enabled. The Studio home features the current Cobre role, a swipeable photo gallery linking to individual talks, and direct navigation via experience, talks and certifications. The classic home remains available. Speaking includes the virtual InnerSource Summit 2026 session and offers two local previews with a full globe, ?tour=atlas for all years and ?tour=agenda for the selected year. Certifications keeps the nine-category radial atlas, filters the registry by name, category, issuer, level or year, shows a selected credential in the hub and offers a keyboard-accessible shortcut to the five highlights. Education uses engraved marks on covers and the original full-color logos in details. Career badges can swing across the column boundary during drag and release while the detail panel remains interactive. Community uses four glass interpretations of the original logos. Projects prints names on all nine sleeves, enlarges the selected case and keeps metadata beside the collection. Preserve the new defaults in src/gallery with eight badges in a vertically scrolling career view with a left detail panel, a full timeline option, community sculptures with prominent role labels and nine WebGL CD cases including ShadowClick in Wave by default in both languages and themes. Keep the photographic backdrops and illustrated CD inserts. Display technical credits only when a case is open. Keep the floating section dock, light/dark switch, turquoise default accent, and optional palette picker.
+
 
 These were settled through iteration; changing them needs the owner's OK.
 
 1. Use a real framework (React) — **no** vanilla-JS rewrite.
-2. Detroit: Become Human menu aesthetic, violet accent, formal content.
+2. Detroit: Become Human menu aesthetic, teal accent, formal content. Profile uses Space Grotesk for display, Source Sans 3 for reading and IBM Plex Mono for technical labels.
 3. Light **and** dark themes; EN **and** ES. Dark mode preserves a clear
    `--ink` → `--dim` → `--faint` hierarchy that meets SPEC G12; do not return
    body copy or microcopy to low-contrast gray.
@@ -190,32 +195,14 @@ These were settled through iteration; changing them needs the owner's OK.
    mark is verification-link chrome only; never present it as a category,
    credential badge or issuer in the atlas/registry.
 5. Career is a **vertical** timeline; contains no education.
-6. Speaking has **no horizontal scroll**; ordered newest→oldest; nothing is
-   "upcoming". Keep the directly manipulable Natural Earth globe, independently
-   selected talk/venue, cyan lock-on, photo-dominant Mission Reel, vertical
-   year-grouped roster, SVG country marks and visible photographic background.
+- Check desktop Education background alignment and unchanged mobile framing with qa/honors.py.
+- Set the expertise scroll position before capturing the incoming Profile. Verify with qa/profile_return.py.
+- Keep section changes direct, without interstitial artwork or artificial waits. Keep outgoing and incoming text in separate time windows. Verify the element timings in both directions with qa/section_change.py.
+- Use src/hooks/motionPreference.js for shared motion preferences. Verify motion and CD metadata with qa/transit.py. Refresh src/gallery/repositories.json from public GitHub repository fields when the collection changes. Keep the local preview independent of network access.
+- Career uses native vertical scroll with a horizontal cord per row and no side connectors, newest on the left. Current roles retain the light credential and branded print, sharing only the holographic texture with Contact. Keep a plain status with a small teal dot. Never fade or scale rows on scroll. Verify with qa/career_swipe.py. Profile uses one portrait and a centered four-card folder (qa/expertise.py). Keep the vertical timeline as a secondary view. Check collapsed and focused states with qa/edges.py and qa/flows.py. Keep CD artwork separate from foil. Verify official marks in qa/discs.py and project destinations in qa/disc_links.py. Profile and Projects have no background portrait. Verify the shared typed role line with qa/home_roles.py. Verify the Community stage framing with qa/community_frame.py. UNI honors use a foil shield, with a related rim on featured credentials. The speaking list includes the current talk and counts distinct annual locations. Verify honors and desktop photo framing with qa/honors.py.
+6. Keep the default year filter independent of globe focus. Run qa/tour_fit.py to verify the desktop tour fits without scrolling and the globe stays the same size across years. Speaking keeps the full globe, annual filters, an event photo, chronology and flag buttons beside the globe (qa/seasons.py). Virtual sessions may show country-level anchors when confirmed. Use layout=duo or layout=focus to compare the speaking proposals.
 7. Full name includes **SALAS**.
-8. Image-backed sections use `bg/<screen>.jpg`; Profile's ambient is
-   `<ProfileTurtle theme>`, which loads a **per-theme owner illustration**
-   (`/assets/turtle-home-light.png` violet, `/assets/turtle-home-dark.png` neon) — a
-   tribal/Polynesian sea turtle flanked by jellyfish — falling back to
-   `/assets/turtle-home.png` then a code-native line-art turtle. It sits large in the
-   right half of the hero and gently drifts as if swimming; it **must never overlap the
-   name text** (that was rejected) and is hidden on ≤1024px layouts. Owner artwork is
-   generated on a green screen and exported transparent (chroma-key / premultiplied
-   downscale avoids white halos); to swap, drop a new transparent PNG — no code change.
-   Default is a clean gradient — the profile photo is NOT the section background.
-   The photo card itself remains visible on ≤980px layouts as a full-width
-   horizontal editorial dossier between the role and Profile lede. The lede,
-   CTA and social rows return to the complete column beneath it; the cinematic
-   crop keeps the full face clear without overlap or horizontal overflow when
-   the turtle disappears. Desktop and mobile place one linked
-   `GITHUB // @0VAS` channel signature below the photograph instead of repeating
-   the owner's already-prominent name over it; the corner brackets frame only
-   the image. The vertical desktop crop remains unchanged.
-   Shared violet backdrop signals are finite 1px traces, never full-height twin
-   rails: they drift slowly, collapse to one short trace on mobile. The turtle and
-   all ambient signals go static under reduced motion.
+8. Use the existing photographic assets behind a masked gradient. Keep the profile portrait fully visible on mobile and stop ambient effects for reduced motion.
 9. Show the full 62-certification registry, grouped into 9 colored categories.
 10. Keep the once-per-session NieR-style boot terminal (a monospace system log
     that types itself out line by line, ~2–3s total, then fades out). The app is
@@ -244,16 +231,8 @@ These were settled through iteration; changing them needs the owner's OK.
     https://platformengineering.pe/en/ and also links its repository. A flat grid is the alternate reading.
     Do not reintroduce the rejected source topology, affinity graph, diamond
     cloud, telemetry dashboard, boxed specimen frame, watermark or marching border.
-13. Contact is the viewport-locked final scene: keep the restored direct-contact
-    composition and never add vertical scrolling to that route. Height-aware
-    spacing must keep every bilingual metadata line above the fixed navigation at
-    768px-high desktop and mobile QA viewports.
-14. The browser favicon is `public/assets/favicon.png`: the owner-generated **flat
-    geometric violet turtle** (top-down; hexagonal shell scutes with a light/dark-violet
-    split, rounded head, angular flippers), exported transparent and downscaled to 256px
-    so the tab colour shows through on light and dark chrome. Linked with
-    `type="image/png"` and cache-busted from `index.html`. To update, drop another
-    transparent PNG at that path and bump the `?v=` tag.
+13. Contact reveals a vCard with a folding particle surface that settles into a ribbon over 7.2 seconds. Keep contact actions available and allow vertical overflow on small devices.
+14. The favicon uses the Orbit O with its purple dot at the lower right at public/assets/zero.svg. Keep zero-32.png and zero-180.png in sync with the vector.
 15. Profile capabilities use one minimal, vanilla (HTML/CSS) two-pane Capability
     Directory — a left roster of six equal domain rows and a right pane of the
     selected domain's technology chips. Do NOT reintroduce ECharts/canvas here,

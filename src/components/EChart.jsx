@@ -7,7 +7,8 @@ import { SVGRenderer } from "echarts/renderers";
 // The certifications atlas uses one lightweight SVG ECharts runtime.
 echarts.use([SunburstChart, TooltipComponent, GraphicComponent, AriaComponent, SVGRenderer]);
 
-const EChart = forwardRef(function EChart({ option, onEvents, style, className, notMerge = true }, forwardedRef) {
+const EChart = forwardRef(function EChart({ initialCategory, option, onEvents, style, className, notMerge = true }, forwardedRef) {
+  const firstCategory = useRef(initialCategory);
   const domRef = useRef(null);
   const chartRef = useRef(null);
 
@@ -54,7 +55,14 @@ const EChart = forwardRef(function EChart({ option, onEvents, style, className, 
     // actions can animate without React replacing the series mid-transition.
     // A full option replacement is reserved for real configuration changes
     // such as theme, language or reduced-motion preference.
-    if (chartRef.current && option) chartRef.current.setOption(option, { notMerge, lazyUpdate: true });
+    if (chartRef.current && option) {
+      chartRef.current.setOption(option, { notMerge, lazyUpdate: !firstCategory.current });
+      // Restore a category chosen in the mobile registry before opening its map.
+      if(firstCategory.current){
+        chartRef.current.dispatchAction({type:"sunburstRootToNode",seriesId:option.series[0].id,targetNodeId:firstCategory.current});
+        firstCategory.current=null;
+      }
+    }
   }, [notMerge, option]);
 
   useEffect(() => {

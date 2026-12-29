@@ -1,7 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
-import { Reveal, Micro } from "../components/bits.jsx";
-import EChart from "../components/EChart.jsx";
+import {useReducedMotion} from "../hooks/motionPreference";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { Search, Star, X, ArrowLeft, ChevronRight } from "lucide-react";
+import { filterRegistry } from "./filterRegistry.js";
+import "../styles/credentials.css";
+import { Reveal } from "../components/bits.jsx";
+const EChart=lazy(()=>import("../components/EChart.jsx"));
 import { AssetIcon, Icon } from "../components/Icons.jsx";
 import { CERT_CATEGORIES, CERT_TOTAL, LINKS } from "../data/content.js";
 import { chartColors } from "../theme-colors.js";
@@ -154,7 +158,14 @@ function findCertification(categoryId, certIndex) {
 export default function Certs({ theme, lang }) {
   const S = STRINGS[lang].certifications;
   const reduceMotion = Boolean(useReducedMotion());
-  const compact = typeof window !== "undefined" && window.innerWidth <= 720;
+  const [compact,setCompact]=useState(()=>window.innerWidth<=720);
+  const [showMap,setShowMap]=useState(false);
+  useEffect(()=>{
+    const media=matchMedia("(max-width:720px)");
+    const change=()=>setCompact(media.matches);
+    media.addEventListener("change",change);
+    return ()=>media.removeEventListener("change",change);
+  },[]);
   const atlasGeometry = compact ? ATLAS_GEOMETRY.compact : ATLAS_GEOMETRY.regular;
   const chartRef = useRef(null);
   const wrapRef = useRef(null);
@@ -164,6 +175,8 @@ export default function Certs({ theme, lang }) {
   const featuredNodeRefs = useRef([]);
   const featuredTimer = useRef(null);
   const selectionTimer = useRef(null);
+  const [query, setQuery] = useState("");
+  const searchRef = useRef(null);
   const [drill, setDrill] = useState(null);
   const [selectedCert, setSelectedCert] = useState(null);
   const [featuredFlash, setFeaturedFlash] = useState(false);
@@ -173,13 +186,15 @@ export default function Certs({ theme, lang }) {
 
   const resetAtlasState = useCallback(() => {
     clearTimeout(selectionTimer.current);
+    setQuery("");
     setDrill(null);
     setSelectedCert(null);
     setBadgeSrc({});
   }, []);
 
   const cat = drill ? CERT_CATEGORIES.find((category) => category.id === drill) : null;
-  const visibleCategories = cat ? [cat] : CERT_CATEGORIES;
+  const visibleCategories = filterRegistry(cat ? [cat] : CERT_CATEGORIES, query, lang);
+  const matches = visibleCategories.reduce((sum, group) => sum + group.certs.length, 0);
   const selectedEntry = useMemo(() => {
     if (!selectedCert) return null;
     for (const category of CERT_CATEGORIES) {
@@ -226,7 +241,7 @@ export default function Certs({ theme, lang }) {
 
   useEffect(() => {
     if (ledgerRef.current) ledgerRef.current.scrollTop = 0;
-  }, [drill]);
+  }, [drill, query]);
 
   const back = useCallback(() => {
     // Remove the focused DOM layer atomically before asking ECharts to roll up.
@@ -250,6 +265,8 @@ export default function Certs({ theme, lang }) {
     if (!CERT_CATEGORIES.some((category) => category.id === categoryId)) return;
     if (!nativeEvent) chartRef.current?.rootToNode(SERIES_ID, categoryId);
     chartRef.current?.dispatchAction({ type: "downplay", seriesId: SERIES_ID });
+    clearTimeout(selectionTimer.current);
+    setQuery("");
     setDrill(categoryId);
     setSelectedCert(null);
   }, []);
@@ -257,6 +274,7 @@ export default function Certs({ theme, lang }) {
   const selectCertification = useCallback((category, cert, nativeEvent = false) => {
     if (!category || !cert) return;
     if (drill !== category.id) openCategory(category.id, nativeEvent);
+    setQuery("");
     setSelectedCert(cert.name);
     clearTimeout(selectionTimer.current);
     selectionTimer.current = setTimeout(() => {
@@ -266,7 +284,7 @@ export default function Certs({ theme, lang }) {
       const ledger = ledgerRef.current;
       if (row && ledger) {
         ledger.scrollTo({
-          top: Math.max(0, row.offsetTop - 58),
+          top: Math.max(0, row.offsetTop - (ledger.clientHeight - row.offsetHeight) / 2),
           behavior: reduceMotion ? "auto" : "smooth",
         });
       }
@@ -276,6 +294,7 @@ export default function Certs({ theme, lang }) {
   const showFeatured = () => {
     setFeaturedIndex(FEATURED_DEFAULT_INDEX);
     featuredRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    featuredNodeRefs.current[FEATURED_DEFAULT_INDEX]?.focus({preventScroll:true});
     setFeaturedFlash(true);
     clearTimeout(featuredTimer.current);
     featuredTimer.current = setTimeout(() => setFeaturedFlash(false), 1500);
@@ -297,7 +316,7 @@ export default function Certs({ theme, lang }) {
   const locateFeatured = () => {
     if (!featuredActive) return;
     selectCertification(featuredActive.category, featuredActive.cert);
-    wrapRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    (compact&&!showMap?ledgerRef:wrapRef).current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
   };
 
   const option = useMemo(() => {
@@ -313,7 +332,7 @@ export default function Certs({ theme, lang }) {
         nodeClick: "rootToNode",
         cursor: "pointer",
         itemStyle: {
-          color: sectorFill(category.color, theme),
+          color: sectorFill(category.color, theme, theme === "dark" ? .54 : .48),
           opacity: 1,
           borderRadius: 2,
         },
@@ -336,9 +355,9 @@ export default function Certs({ theme, lang }) {
           distance: atlasGeometry.credentialLabelDistance,
           minAngle: 7,
           formatter: wrapRadialLabel(cert.name, compact ? 9 : 14),
-          color: theme === "dark" ? category.color : colors.ink,
+          color: colors.ink,
           fontFamily: colors.mono,
-          fontSize: compact ? 7.2 : 9.5,
+          fontSize: compact ? 8 : 10.5,
           lineHeight: compact ? 8.4 : 11.5,
           fontWeight: 600,
           textBorderColor: colors.bg,
@@ -366,8 +385,8 @@ export default function Certs({ theme, lang }) {
         borderColor: colors.line,
         borderWidth: 1,
         padding: [9, 12],
-        textStyle: { color: colors.ink, fontFamily: colors.mono, fontSize: 10 },
-        extraCssText: "z-index: 80; pointer-events: none; box-shadow: 0 14px 34px rgba(0,0,0,.24);",
+        textStyle: { color: colors.ink, fontFamily: "Source Sans 3", fontSize: 14 },
+        extraCssText: "border-radius: 14px; backdrop-filter: blur(16px); z-index: 80; pointer-events: none; box-shadow: 0 14px 34px rgba(0,0,0,.24);",
         formatter: (params) => params.data?.issuer
           ? `<b>${params.name}</b><br/><span style="opacity:.72">${params.data.issuer} · ${params.data.year}</span>`
           : `<b>${params.name}</b><br/><span style="opacity:.72">${params.value} ${S.centerUnit} · ${S.clickHint}</span>`,
@@ -389,8 +408,8 @@ export default function Certs({ theme, lang }) {
         itemStyle: { borderColor: colors.bg, borderWidth: 1.5, borderRadius: 3 },
         emphasis: { focus: "ancestor" },
         blur: {
-          itemStyle: { opacity: theme === "dark" ? 0.24 : 0.2 },
-          label: { opacity: 0.22 },
+          itemStyle: { opacity: theme === "dark" ? 0.53 : 0.48 },
+          label: { opacity: 0.84 },
         },
         levels: [
           {
@@ -419,10 +438,10 @@ export default function Certs({ theme, lang }) {
         // use the update duration below; an intro sweep would redraw every
         // gradient sector before the first frame is usable.
         animationDuration: 0,
-        animationDurationUpdate: reduceMotion ? 0 : 760,
-        stateAnimation: { duration: 0 },
+        animationDurationUpdate: reduceMotion ? 0 : 530,
+        stateAnimation: { duration: reduceMotion ? 0 : 150 },
         animationEasing: "cubicOut",
-        animationEasingUpdate: "cubicInOut",
+        animationEasingUpdate: "cubicOut",
       }],
     };
   }, [atlasGeometry, compact, lang, reduceMotion, S.centerUnit, S.chartAria, S.clickHint, theme]);
@@ -499,25 +518,28 @@ export default function Certs({ theme, lang }) {
 
   return (
     <div className="screen-inner certs">
-      <div className="cert-atlas">
-        <Reveal>
-          <p className="kicker">{S.kicker}</p>
-          <p className="cert-note">
-            {cat ? S.noteDrill : S.note}{" "}
+      <div className="cert-atlas" data-map={showMap}>
+        <Reveal className="cert-toolbar">
+          <button type="button" className="cert-highlights" onClick={showFeatured} aria-controls="featured-certifications">
+            <Star size={16} fill="currentColor"/>{S.featured[0]+S.featured.slice(1).toLowerCase()}
+          </button>
+          <div className="cert-note">
             <a className="credly-link" href={LINKS.credly} target="_blank" rel="noopener noreferrer">
               <AssetIcon base="/assets/brands/credly" fallbackId="credly" size={18} className="brand-mark-credly" />
               Credly ↗
-            </a> ·{" "}
+            </a>
             <a className="brand-link" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
               <AssetIcon base="/assets/brands/linkedin" fallbackId="linkedin" size={18} className="brand-mark-linkedin" />
               LinkedIn ↗
             </a>
-          </p>
+          </div>
         </Reveal>
+        {compact&&<button className="cert-map-toggle" aria-expanded={showMap} aria-controls="cert-map" onClick={()=>setShowMap(v=>!v)}>
+          {lang==="es"?(showMap?"Ocultar mapa":"Explorar mapa de categorías"):(showMap?"Hide map":"Explore category map")}<span aria-hidden="true">{showMap?"−":"+"}</span>
+        </button>}
         <Reveal delay={0.08}>
-          <Micro text={`ACR / ${CERT_TOTAL}`} style={{ top: 96, right: "4%" }} />
           <div
-            className={`sun-wrap ${cat ? "is-focused" : "is-overview"}`}
+            id="cert-map" className={`sun-wrap ${cat ? "is-focused" : "is-overview"}`}
             ref={wrapRef}
             style={{
               "--atlas-size": `${atlasSize}px`,
@@ -532,7 +554,9 @@ export default function Certs({ theme, lang }) {
             <span className="sun-energy-ring" aria-hidden="true" />
 
             <div className="sun-plane">
-              <EChart ref={chartRef} option={option} onEvents={onEvents} style={{ height: "100%" }} className="sun-chart" />
+              {(!compact||showMap)&&<Suspense fallback={null}>
+              <EChart initialCategory={drill} ref={chartRef} option={option} onEvents={onEvents} style={{ height: "100%" }} className="sun-chart" />
+              </Suspense>}
 
               <div key={`atlas-overlays:${drill || "overview"}`} className="sun-overlay-layer">
                 {logos.map(({ g, labelX, labelY, rotation }) => (
@@ -565,7 +589,7 @@ export default function Certs({ theme, lang }) {
                     className="sun-feature-star"
                     onClick={showFeatured}
                     aria-controls="featured-certifications"
-                    aria-label={S.featuredHint}
+                    aria-label={S.featured+" · "+S.featuredHint}
                     title={S.featuredHint}
                   >
                     <span className="sun-star-core" aria-hidden="true">★</span>
@@ -593,9 +617,15 @@ export default function Certs({ theme, lang }) {
                 {cat && (
                   <button className="sun-center" style={{ "--cat": cat.color }} onClick={back} aria-label={`${S.back}: ${L(cat.name, lang)}`}>
                     <span className="sun-back"><Icon id="chevron" size={12} className="sun-back-ico" /> {S.back}</span>
+                    {selectedEntry ? (
+                      <motion.span key={selectedCert} className="cert-picked" initial={reduceMotion?false:{opacity:0,y:5}} animate={{opacity:1,y:0}}>
+                        <b>{selectedCert}</b><small>{selectedEntry.cert.year}</small>
+                      </motion.span>
+                    ) : <>
                     <span className="sun-clogo"><AssetIcon base={`/assets/certs/${cat.catIcon}`} size={22} /></span>
                     <span className="sun-cname">{L(cat.name, lang)}</span>
                     <span className="sun-ccount mono">{cat.certs.length} {S.centerUnit}</span>
+                    </>}
                   </button>
                 )}
               </div>
@@ -613,29 +643,29 @@ export default function Certs({ theme, lang }) {
       <Reveal delay={0.1} className="cert-registry-wrap">
         <div className="cert-registry-head">
           <div className="cert-registry-title">
-            <span className="mono">{S.registry}</span>
-            <strong>{cat ? L(cat.name, lang) : S.overview}</strong>
+            <span className="mono">{S.registry} · {CERT_CATEGORIES.length} {S.categories}</span>
+            <strong>{cat && <button className="cert-up" onClick={back} aria-label={S.allCategories}><ArrowLeft size={18}/></button>}
+              {cat ? L(cat.name, lang) : S.overview}</strong>
           </div>
-          <span className="cert-registry-count mono">{cat ? cat.certs.length : CERT_TOTAL} / {CERT_TOTAL}</span>
+          <span className="cert-registry-count mono" aria-live="polite">{matches} / {CERT_TOTAL}</span>
           <div className="cert-registry-action-slot">
-            {cat ? (
-              <button className="cert-registry-back" onClick={back}>
-                <Icon id="chevron" size={11} /> {S.allCategories}
-              </button>
-            ) : (
-              <span className="cert-registry-guide mono">
-                <i aria-hidden="true" /> {S.registryHint}
-              </span>
-            )}
+            <Search size={17} aria-hidden="true"/>
+            <input type="search" value={query} ref={searchRef} placeholder={compact?(lang==="es"?"Nombre, emisor o año":"Name, issuer or year"):S.search} aria-label={S.search}
+              onChange={e=>setQuery(e.target.value)}
+              onKeyDown={e=>{
+                if(e.key==="Escape" && query){e.stopPropagation();e.preventDefault();setQuery("")}
+              }}/>
+            {query && <button onClick={()=>{setQuery("");searchRef.current?.focus()}} aria-label={S.clearSearch}><X size={16}/></button>}
           </div>
         </div>
-        <div className={`ledger ${cat ? "focused" : ""}`} ref={ledgerRef} aria-label={S.registry}>
+        <div className={`ledger ${cat ? "focused" : ""}`} ref={ledgerRef} aria-label={S.registry} aria-description={S.registryHint}>
+          {!matches && <p className="cert-empty" role="status">{S.noResults}</p>}
           {visibleCategories.map((g) => (
-            <section key={g.id} className={`lg-group ${drill === g.id ? "drilled" : ""}`}>
+            <section key={g.id} style={{"--cat": g.color}} className={`lg-group ${drill === g.id ? "drilled" : ""}`}>
               <button className="lg-head" style={{ "--cat": g.color }} onClick={() => openCategory(g.id)} aria-pressed={drill === g.id}>
                 <span className="lg-catico"><AssetIcon base={`/assets/certs/${g.catIcon}`} size={17} /></span>
                 <span className="lg-title">{L(g.name, lang)}</span>
-                <span className="count">×{g.certs.length}</span>
+                <span className="count">{g.certs.length}</span><ChevronRight size={16}/>
               </button>
               <ul className="lg-rows">
                 {g.certs.map((cert) => (
@@ -648,7 +678,7 @@ export default function Certs({ theme, lang }) {
                       onClick={() => selectCertification(g, cert)}
                       aria-pressed={selectedCert === cert.name}
                     >
-                      <span className="lg-ico"><AssetIcon base={`/assets/certs/${cert.icon}`} fallbackId={cert.icon} size={15} /></span>
+                      <span className="lg-ico"><AssetIcon base={`/assets/certs/${cert.icon}`} fallbackId={cert.icon} size={20} /></span>
                       <span className="nm">{cert.name}</span>
                       <span className="code">{cert.issuer} · {cert.year}</span>
                       {cert.level && (
@@ -707,6 +737,8 @@ export default function Certs({ theme, lang }) {
                       onFocus={() => setFeaturedIndex(index)}
                       onKeyDown={(event) => onFeaturedKeyDown(event, index)}
                     >
+                      {active && <motion.span className="cert-tab-glow" aria-hidden="true" layoutId="picked-credential"
+                        transition={reduceMotion ? {duration:0} : {type:"spring",stiffness:380,damping:32}}/>}
                       <span className="featured-tab-index mono">{String(index + 1).padStart(2, "0")}</span>
                       <span className="featured-tab-mark">
                         <span className="featured-tab-art">

@@ -1,0 +1,11 @@
+export const catalog=[
+ {name:"Prompt Quadrant",es:"Cuatro cuadrantes para diseñar y evaluar instrucciones de IA al desarrollar software.",en:"A four-quadrant framework for writing and evaluating AI prompts for software development.",kind:["Metodología","Framework"]},
+ {name:"Wiki Migrator",es:"Lleva tus wikis de Azure DevOps a GitHub sin perder el formato, los adjuntos ni la jerarquía.",en:"Move Azure DevOps wikis to GitHub with formatting, attachments and hierarchy intact.",kind:["Herramienta CLI","CLI tool"]},
+ {name:"Repository Bridge",es:"Replica repositorios privados entre organizaciones de GitHub y protege las ramas de destino.",en:"Copy private repositories between GitHub organizations and protect destination branches.",kind:["GitHub Action","GitHub Action"]},
+ {name:"Repo Migrator",es:"Reúne tus repositorios de GitLab, Bitbucket y GitHub en una sola organización de GitHub.",en:"Bring GitLab, Bitbucket and GitHub repositories into one GitHub organization.",kind:["Kit de migración","Migration toolkit"]},
+ {name:"Simple Sync",es:"Mantén sincronizados dos repositorios de GitHub y revisa los cambios de cada ejecución.",en:"Keep two GitHub repositories in sync and review each run.",kind:["GitHub Action","GitHub Action"]},
+ {name:"slAIdes",es:"Crea diapositivas con IA, guárdalas en GitHub y presenta desde el navegador.",en:"Create slides with AI, save them on GitHub and present from your browser.",kind:["Presentaciones","Presentations"]},
+ {name:"Hyperion",es:"Convierte una conversación con IA en un plan visual y decide cuándo avanza el agente.",en:"Turn an AI conversation into a visual plan and decide when the agent moves forward.",kind:["Aplicación web","Web app"]},
+ {name:"Platform Engineering Perú",es:"La web que desarrollé para la comunidad de ingeniería de plataformas que cofundé en Perú.",en:"The website I built for the platform engineering community I co-founded in Peru.",kind:["Sitio web","Website"]},
+ {name:"ShadowClick",es:"Hasta 15 ponentes pueden controlar una presentación desde sus celulares con un solo código QR.",en:"One QR code lets up to 15 speakers control the same slide deck from their phones.",kind:["Aplicación de escritorio","Desktop app"]}
+];

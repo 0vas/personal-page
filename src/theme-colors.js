@@ -5,19 +5,19 @@ export function chartColors(theme) {
   return {
     mono: "'IBM Plex Mono', monospace",
     ui: "'Jost', sans-serif",
-    ink: dark ? "#ece9f7" : "#2b2836",
-    dim: dark ? "#b8b1cc" : "#746e89",
-    faint: dark ? "#8b84a3" : "#a9a3bd",
-    accent: dark ? "#9d7bff" : "#6f4bf2",
-    accentSoft: dark ? "rgba(157,123,255,0.16)" : "rgba(111,75,242,0.13)",
-    line: dark ? "rgba(236,233,247,0.42)" : "rgba(43,40,54,0.28)",
-    lineSoft: dark ? "rgba(236,233,247,0.18)" : "rgba(43,40,54,0.14)",
-    bg: dark ? "#0d0a17" : "#f7f5fc",
-    panel: dark ? "#141020" : "#ffffff",
+    ink: dark ? "#f1fffd" : "#062a4a",
+    dim: dark ? "#b9dce3" : "#33576a",
+    faint: dark ? "#8ab5c1" : "#506c79",
+    accent: dark ? "#36d9c6" : "#0d7f7b",
+    accentSoft: dark ? "rgba(54,217,198,0.16)" : "rgba(13,127,123,0.13)",
+    line: dark ? "rgba(241,255,253,0.42)" : "rgba(6,42,74,0.28)",
+    lineSoft: dark ? "rgba(241,255,253,0.18)" : "rgba(6,42,74,0.14)",
+    bg: dark ? "#031423" : "#fbfdfc",
+    panel: dark ? "#041f35" : "#ffffff",
     gold: dark ? "#d4b46a" : "#a8842e",
-    /* violet ramp for multi-series (sunburst) */
+    /* teal ramp for multi-series (sunburst) */
     ramp: dark
-      ? ["#9d7bff", "#7c5cf0", "#b79dff", "#6247c4", "#8a72e0", "#cbb8ff", "#54409e", "#a58cff"]
-      : ["#6f4bf2", "#9f86ff", "#5636c9", "#8a6cf7", "#b7a4f0", "#4529a8", "#7c5cf0", "#a58cff"],
+      ? ["#36d9c6", "#16b7ab", "#8df6e4", "#14968e", "#83f2df", "#bcfef1", "#0d7f7b", "#57e6d1"]
+      : ["#0d7f7b", "#064760", "#075c69", "#0d7f7b", "#58bcb4", "#062a4a", "#16b7ab", "#57e6d1"],
   };
 }

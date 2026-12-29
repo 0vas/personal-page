@@ -8,17 +8,8 @@ under `public/assets/`.
 
 ## 0. Site identity — code-managed
 
-- [x] `favicon.png` — the browser icon: the owner-generated **flat geometric violet
-  turtle** (top-down, hexagonal shell with a light/dark-violet split, angular flippers),
-  transparent, downscaled to 256px so it reads on light and dark tabs. Linked +
-  cache-busted from `index.html`. Drop another transparent PNG here to replace it.
-- [x] `turtle-home-light.png` / `turtle-home-dark.png` — Profile hero ambient
-  illustration, **per theme**: a tribal/Polynesian sea turtle flanked by jellyfish
-  (light = violet; dark = neon violet + cyan). Transparent PNGs, ~627px. Loaded by
-  `<ProfileTurtle theme>`, which falls back to `turtle-home.png`, then a code-native
-  line-art turtle. Generate on a solid green screen and export transparent (avoids
-  white halos); drop replacements here — no code change.
-- [x] `turtle-home.png` — shared/legacy fallback used when a per-theme file is missing.
+- [x] `zero.svg` — Orbit O with purple dot at bottom right, with `zero-32.png` fallback and `zero-180.png` Apple touch icon
+- [x] `project-art.webp` — delivery version of the original project-art.png source
 - [x] `ambient.mp3` (or `.m4a`/`.ogg`/`.wav`) — background music. When present, a music
   toggle appears left of OPTIONS (icon-only, off by default, loops at low volume, never
   autoplays). Currently **FiftySounds "Arcano"** (commercial licence). ⚠️ The licence
@@ -29,13 +20,14 @@ under `public/assets/`.
 ## 1. Section backgrounds — `bg/` (NEW)
 
 Washed-out, per-section background image (like the Detroit menus). Landscape,
-ideally 2000×1200+. Missing → clean violet gradient (no photo).
+ideally 2000×1200+. Missing → clean teal gradient (no photo).
 
-- [x] `bg/home.jpg` — legacy file retained but unused; Profile uses code-native animation and has no `bg/profile.*`
+- [x] `bg/home.jpg` — shared by Profile and Projects
 - [ ] `bg/career.jpg`
 - [ ] `bg/community.jpg`
 - [ ] `bg/speaking.jpg`
-- [x] `bg/projects.svg` — generated geometric repository/network artwork
+- [x] `bg/projects.svg` — fallback artwork for Projects after bg/home.jpg
+- [x] `project-art.png` — square 3×3 sleeve atlas, in project order, loaded only by the CD collection
 - [ ] `bg/education.jpg`
 - [x] `bg/certifications.svg` — generated radial credential artwork
 - [ ] `bg/contact.jpg`
@@ -147,13 +139,12 @@ light and dark mode and does not recognize `-light` / `-dark` variants, so one
 uploaded asset must work in both themes. For badges, use a transparent square
 PNG of 256–512 px (or a clean SVG); the UI scales it into a compact radial mark.
 
-## 5. Company / institution logos — `orgs/` (**JPEG**)
+## 5. Company / institution logos — `orgs/`
 
-> Career and Education use **`.jpg`** here (not SVG). Square-ish images work best.
+> Career, Community and Education support JPEG, PNG, SVG and WebP. Square-ish images work best.
 
 **Career → Professional experience**
 - [x] `orgs/cobre.png`       (current SRE & Forward Deployed Engineer role; transparent mark, inverted in dark mode)
-- [ ] `orgs/platformengineering.jpg` (Platform Engineering Perú founder mark)
 - [ ] `orgs/credicorp.jpg`   (used for Platform Product Lead + Corporate Architect)
 - [ ] `orgs/pacifico.jpg`
 - [ ] `orgs/baufest.jpg`
@@ -161,7 +152,8 @@ PNG of 256–512 px (or a clean SVG); the UI scales it into a compact radial mar
 - [ ] `orgs/novatronic.jpg`
 - [ ] `orgs/freelance.jpg`   (optional)
 
-**Career → Complementary activities**
+**Community**
+- [x] `orgs/platformengineering.png` (Platform Engineering Perú co-founder, [official mark](https://platformengineering.pe/brand/official/mark.png))
 - [ ] `orgs/devsecopsspace.jpg`
 - [ ] `orgs/devopsinstitute.jpg`
 - [ ] `orgs/ailab.jpg`

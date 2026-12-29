@@ -1,3 +1,4 @@
+import { chartColors } from "../theme-colors.js";
 /* Executable acceptance spec — see SPEC.md. Run: npm test */
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
@@ -28,6 +29,12 @@ const contrast = (a, b) => {
 const hexToken = (css, name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,6})`))?.[1];
 
 describe("Global", () => {
+  it("G17 — Certifications loads outside the initial route bundle", () => {
+    const app = readFileSync(resolve(ROOT, "src/App.jsx"), "utf8");
+    expect(app).toContain('lazy(() => import("./screens/Certs.jsx")');
+    expect(app).not.toContain('import Certs from');
+    expect(app).toContain("<Suspense");
+  });
   it("G1 — 8 screens in order", () => {
     expect(SCREENS).toEqual(["profile", "career", "community", "speaking", "projects", "education", "certifications", "contact"]);
   });
@@ -63,12 +70,29 @@ describe("Global", () => {
     expect(bits).toContain("duration: 0.3");
     expect(html).not.toContain('/assets/bg/profile.');
   });
+  it("G11a — teal and turquoise accents stay readable and match chart colors", () => {
+    const css = readFileSync(resolve(ROOT, "src/styles/theme.css"), "utf8");
+    const app = readFileSync(resolve(ROOT, "src/styles/app.css"), "utf8");
+    expect(app).toMatch(/\.btn-solid\s*\{[^}]*color:\s*var\(--accent-ink\)/);
+    for (const [mode, accent] of [["light", "#0d7f7b"], ["dark", "#36d9c6"]]) {
+      const tokens = css.split(`[data-theme="${mode}"]`)[1].split("}")[0];
+      expect(hexToken(tokens, "accent")).toBe(accent);
+      expect(chartColors(mode).accent).toBe(accent);
+      expect(hexToken(tokens, mode === "light" ? "ink" : "bg1")).toBe("#062a4a");
+      for (const surface of ["bg0", "bg1", "bg2"]) {
+        expect(contrast(accent, hexToken(tokens, surface))).toBeGreaterThanOrEqual(4.5);
+      }
+      for (const fill of ["accent", "accent-2"]) {
+        expect(contrast(hexToken(tokens, fill), hexToken(tokens, "accent-ink"))).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
   it("G11 — dark theme uses dark ink on the (light) accent fills for contrast", () => {
     const theme = readFileSync(resolve(ROOT, "src/styles/theme.css"), "utf8");
     const dark = theme.slice(theme.indexOf('[data-theme="dark"]'));
     const inkMatch = dark.match(/--accent-ink:\s*(#[0-9a-fA-F]{3,8})/);
     expect(inkMatch, "dark --accent-ink defined").toBeTruthy();
-    expect(inkMatch[1].toLowerCase()).not.toBe("#ffffff"); // white fails contrast on light violet
+    expect(inkMatch[1].toLowerCase()).not.toBe("#ffffff"); // white fails contrast on turquoise
   });
   it("G12 — dark secondary and micro text remain legible across base surfaces", () => {
     const theme = readFileSync(resolve(ROOT, "src/styles/theme.css"), "utf8");
@@ -112,7 +136,7 @@ describe("Global", () => {
     expect(css).toMatch(/\.tour-command\s*\{[^}]*align-items:\s*start;/s);
     expect(css).not.toMatch(/\.chrome-top\[data-screen="(?:contact|certifications)"\]\s*\{[^}]*padding-top:/s);
     expect(css).not.toMatch(/\.stage\[data-screen="(?:contact|certifications)"\]\s*\{[^}]*--stage-top:/s);
-    expect(css).toMatch(/@media \(max-width: 720px\)[\s\S]*?\.stage\s*\{[^}]*--stage-top:\s*clamp\(96px, 15vh, 150px\);[^}]*\}[\s\S]*?\.stage-titled\s*\{[^}]*--stage-top:\s*clamp\(128px, 18vh, 156px\);/s);
+    expect(css).toMatch(/@media \(max-width: 720px\)[\s\S]*?\.stage\s*\{[^}]*--stage-top:\s*clamp\(96px, 15vh, 150px\);[^}]*\}[\s\S]*?\.stage-titled\s*\{[^}]*--stage-top:\s*clamp\(94px, calc\(62px \+ 9vw\), 122px\);/s);
     expect(css).toMatch(/\.screen\s*\{[^}]*overflow-y:\s*auto;/s);
     expect(css).toMatch(/\.screen\[data-screen="contact"\]\s*\{[^}]*overflow-y:\s*hidden;/s);
   });
@@ -137,6 +161,9 @@ describe("Global", () => {
     const app = readFileSync(resolve(ROOT, "src/App.jsx"), "utf8");
     const profile = readFileSync(resolve(ROOT, "src/screens/Profile.jsx"), "utf8");
     expect(app).toContain('className="screen screen-enter"');
+    expect(app).not.toContain("section-transit");
+    expect(app).toContain("document.startViewTransition");
+    expect(app).toContain("prefersReduced()");
     expect(app).not.toContain("<RouteSignal");        // decorative mid-page route line removed
     expect(app).not.toContain("route-transition");
     expect(app).not.toContain("<motion.section");
@@ -144,24 +171,20 @@ describe("Global", () => {
     expect(profile).not.toContain("READOUTS");
     expect(profile).not.toContain("Counter");
   });
-  it("PF5 — Profile skips image backdrop and uses the animated turtle ambient", () => {
-    const app = readFileSync(resolve(ROOT, "src/App.jsx"), "utf8");
-    const profile = readFileSync(resolve(ROOT, "src/screens/Profile.jsx"), "utf8");
-    const turtle = readFileSync(resolve(ROOT, "src/components/ProfileTurtle.jsx"), "utf8");
+  it("PF5 — uses actual photographs without a turtle overlay",()=>{
+    const app=readFileSync(resolve(ROOT,"src/App.jsx"),"utf8");
+    expect(app).not.toContain("ProfileTurtle");
+    expect(app).toContain("scenePhotos");
+  });
+  it("PF9 — Profile has local display and reading fonts with technical labels", () => {
+    const fonts = readFileSync(resolve(ROOT, "src/styles/theme.css"), "utf8");
     const css = readFileSync(resolve(ROOT, "src/styles/app.css"), "utf8");
-    expect(app).toContain('screen !== "profile" && <SceneBg');       // no bg image on Profile
-    expect(app).toContain("<ProfileTurtle");
-    expect(profile).not.toContain("<Reveal");
-    expect(profile).toContain('data-text="LOBATON"');
-    // Prefers an owner illustration at /assets/turtle-home.*, else a code-native
-    // line-art turtle (shell + flippers); frozen under reduced-motion.
-    expect(turtle).toContain("/assets/turtle-home");
-    expect(turtle).toContain("onError");
-    expect(turtle).toContain("pt-shell");
-    expect(turtle).toContain("pt-flap");
-    expect(css).toContain(".bd-profile-turtle");
-    expect(css).toContain(".pt-img");
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.bd-profile-turtle/);
+    for (const family of ["space-grotesk", "source-sans-3"]) {
+      expect(fonts).toContain(`@fontsource-variable/${family}/files/${family}-latin-wght-normal.woff2`);
+    }
+    expect(css).toMatch(/\.profile-name\s*\{[^}]*font-family: var\(--f-display\)/);
+    expect(css).toMatch(/\.profile-lede\s*\{[^}]*font-family: var\(--f-reading\)/);
+    expect(css).toMatch(/\.profile-role\s*\{[^}]*font-family: var\(--f-mono\)/);
   });
   it("PF6 — Profile roles type from a complete first frame without layout shift", () => {
     const profile = readFileSync(resolve(ROOT, "src/screens/Profile.jsx"), "utf8");
@@ -170,7 +193,8 @@ describe("Global", () => {
     expect(profile).toContain("role-reserve");
     expect(profile).toContain("role-live");
     expect(bits).toContain('useState(() => words[0] || "")');
-    expect(bits).toContain('(prefers-reduced-motion: reduce)');
+    expect(bits).toContain('useReducedMotion()');
+    expect(readFileSync(resolve(ROOT, "src/hooks/motionPreference.js"), "utf8")).toContain('(prefers-reduced-motion: reduce)');
   });
   it("PF7 — Profile is canonical while #/home remains a compatibility alias", () => {
     const app = readFileSync(resolve(ROOT, "src/App.jsx"), "utf8");
@@ -247,7 +271,13 @@ describe("Profile", () => {
     expect(BIO[2].body.es).toMatch(/−75%/);
     expect(BIO[3].body.en).toMatch(/Official DevOps Institute Ambassador/);
     expect(BIO[3].body.es).toMatch(/Embajador Oficial del DevOps Institute/);
-    expect(BIO[3].body.es).toMatch(/en la UNI/);
+    expect(BIO[3].body.es).toContain("más de 10 ponencias");
+    expect(BIO[3].body.en).toContain("more than 10 talks");
+    for (const lang of ["es", "en"]) {
+      expect(PROFILE.lede[lang]).toContain("Cobre");
+      expect(BIO[3].body[lang]).toContain("Platform Engineering Perú");
+      expect(BIO[3].body[lang]).toContain("UNI");
+    }
     const profile = readFileSync(resolve(ROOT, "src/screens/Profile.jsx"), "utf8");
     const css = readFileSync(resolve(ROOT, "src/styles/app.css"), "utf8");
     expect(profile).toContain('className="bio-deck"');
@@ -365,8 +395,10 @@ describe("Career", () => {
     expect(COMMUNITY_ORDER).toEqual(["platformpe", "dss", "devopsinstitute", "ailab"]);
     for (const did of COMMUNITY_ORDER) expect(CAREER_ORDER).not.toContain(did);
     const founder = CAREER_DETAILS.platformpe;
-    expect(founder.title.en).toBe("Founder");
-    expect(founder.title.es).toBe("Fundador");
+    expect(founder.title.en).toBe("Co-founder");
+    expect(founder.title.es).toBe("Cofundador");
+    expect(founder.logoSrc).toBe("/assets/orgs/platformengineering.png");
+    expect(existsSync(resolve(ROOT, "public" + founder.logoSrc))).toBe(true);
     expect(founder.org).toBe("PLATFORM ENGINEERING PERÚ");
     expect(founder.site).toBe("https://platformengineering.pe/en/");
     expect(founder.date.en).toBe("SEP 2026 — PRESENT");
@@ -375,6 +407,14 @@ describe("Career", () => {
     const community = readFileSync(resolve(ROOT, "src/screens/Community.jsx"), "utf8");
     expect(community).toContain('useState("platformpe")');
     for (const g of CAREER_GROUPS) expect(g.name.en && g.name.es).toBeTruthy();
+  });
+  it("CM2 — UNI research is a past collaboration", () => {
+    const lab = CAREER_DETAILS.ailab;
+    expect(lab.status).toBeUndefined();
+    for (const lang of ["en", "es"]) {
+      expect(lab.org[lang]).toContain("UNI");
+      expect(lab.date[lang]).not.toContain("PRESENT");
+    }
   });
   it("C2 — no education nodes in career", () => {
     for (const did of ["uni", "hanyang", "mit"]) {
@@ -397,32 +437,37 @@ describe("Career", () => {
 });
 
 describe("Speaking", () => {
-  it("S1 — exactly 11 talks, with the two newest 2026 appearances first", () => {
-    expect(TALKS).toHaveLength(11);
+  it("S1 — exactly 12 talks, with the three newest 2026 appearances first", () => {
+    expect(TALKS).toHaveLength(12);
     expect(TALKS[0]).toMatchObject({
+      slug:"innersource-summit-2026",date:"2026-11-12",year:"2026",
+      countryCodes:["US","JP","DE"],url:"https://www.youtube.com/watch?v=O9iAMZkk0qA",
+      broadcast:true,virtual:true
+    });
+    expect(TALKS[1]).toMatchObject({
       slug: "f13-code-summit-2026",
       year: "2026",
       title: "Abstracción en Platform Engineering",
       url: "https://www.f13.pe/",
     });
-    expect(TALKS[0].countryCodes).toEqual(["PE"]);
-    expect(TALKS[1]).toMatchObject({
+    expect(TALKS[1].countryCodes).toEqual(["PE"]);
+    expect(TALKS[2]).toMatchObject({
       slug: "github-latam-quack-2026",
       year: "2026",
       title: "Jueves de Quack: InnerSource con Credicorp",
       url: "https://www.youtube.com/watch?v=aWz3BWj3d00",
       broadcast: true,
     });
-    expect(TALKS[1].countryCodes).toEqual(["GLOBAL"]);
-    expect(READOUTS.find((item) => item.label.en === "CONFERENCE TALKS").value).toBe(11);
-    expect(STRINGS.en.speaking.meta[0]).toBe("11 TALKS");
-    expect(STRINGS.es.speaking.meta[0]).toBe("11 CHARLAS");
+    expect(TALKS[2].countryCodes).toEqual(["GLOBAL"]);
+    expect(READOUTS.find((item) => item.label.en === "CONFERENCE TALKS").value).toBe(12);
+    expect(STRINGS.en.speaking.meta[0]).toBe("12 TALKS");
+    expect(STRINGS.es.speaking.meta[0]).toBe("12 CHARLAS");
     expect(STRINGS.en.speaking.meta[3]).toMatch(/2 OFFICIAL GITHUB BROADCASTS/);
     expect(STRINGS.es.speaking.meta[3]).toMatch(/2 TRANSMISIONES OFICIALES DE GITHUB/);
-    expect(STRINGS.en.stats.speaking[1]).toBe("11");
-    expect(STRINGS.es.stats.speaking[1]).toBe("11");
+    expect(STRINGS.en.stats.speaking[1]).toBe("12");
+    expect(STRINGS.es.stats.speaking[1]).toBe("12");
   });
-  it("S2 — July 2026: nothing upcoming", () => {
+  it("S2 — nothing upcoming", () => {
     for (const t of TALKS) expect(t.up, t.slug).toBeFalsy();
   });
   it("S3 — newest first", () => {
@@ -453,15 +498,12 @@ describe("Speaking", () => {
     expect(speaking).toContain("LINKS.slides}/?lang=${lang}");
     expect(PROJECTS.find(p => p.name === "slAIdes")?.url).toBe("https://github.com/0vas/slAIdes");
   });
-  it("S5c — the Speaking header links to the library without a featured talk", () => {
-    const screen = readFileSync(resolve(ROOT, "src/screens/Speaking.jsx"), "utf8");
-    const header = screen.split("</header>")[0];
-    expect(header).toContain("LINKS.slides");
-    expect(header).not.toContain("featured-talk");
-    expect(header).not.toContain("FEATURED_DECK");
-  });
-  it("S6 — every talk is geocoded and Speaking uses the projected globe", () => {
+  it("S6 — physical venues are geocoded and Speaking uses the projected globe", () => {
     for (const talk of TALKS) {
+      if (talk.virtual) {
+        expect(talk.geo.map(point=>point.country)).toEqual(talk.countryCodes);
+        expect(talk.geo.every(point=>point.scope==="country")).toBe(true);
+      }
       expect(Array.isArray(talk.geo) && talk.geo.length, `${talk.slug}.geo`).toBeTruthy();
       for (const point of talk.geo) {
         expect(typeof point.lat).toBe("number");
@@ -529,8 +571,9 @@ describe("Speaking", () => {
 });
 
 describe("Projects", () => {
-  it("P1/P2 — eight complete projects drive eight unique blueprint modes", () => {
-    expect(PROJECTS).toHaveLength(8);
+  it("P1/P2 — nine distinct projects including ShadowClick", () => {
+    expect(PROJECTS).toHaveLength(9);
+    expect(PROJECTS.at(-1).name).toBe("ShadowClick");
     const hyperion = PROJECTS.find((project) => project.name === "hyperion");
     expect(hyperion).toMatchObject({
       id: "PRJ-07",
@@ -548,8 +591,8 @@ describe("Projects", () => {
     });
     expect(platform.desc.en).toMatch(/platformengineering\.pe/);
     expect(platform.desc.es).toMatch(/platformengineering\.pe/);
-    expect(STRINGS.en.stats.projects[1]).toBe("8");
-    expect(STRINGS.es.stats.projects[1]).toBe("8");
+    expect(STRINGS.en.stats.projects[1]).toBe("9");
+    expect(STRINGS.es.stats.projects[1]).toBe("9");
     expect(STRINGS.en.projects.viewSite).toBe("OPEN SITE");
     expect(STRINGS.es.projects.viewSite).toBe("ABRIR SITIO");
     for (const field of ["id", "name", "url"]) {
@@ -563,7 +606,7 @@ describe("Projects", () => {
       expect(project.shortName.en && project.shortName.es).toBeTruthy();
       expect(project.tech?.length).toBeGreaterThanOrEqual(2);
       expect(project.visual).toBeTruthy();
-      expect(["github.com", "0vas.github.io", "platformengineering.pe"]).toContain(new URL(project.url).hostname);
+      expect(["github.com", "0vas.github.io", "platformengineering.pe", "shadowclick.0vas.com"]).toContain(new URL(project.url).hostname);
       if (project.repo) expect(new URL(project.repo).hostname).toBe("github.com");
     }
   });
@@ -646,7 +689,7 @@ describe("Contact", () => {
 describe("Certifications", () => {
   it("CE5/CE6 — one stable ECharts sunburst owns native drill-down", () => {
     const source = readFileSync(resolve(ROOT, "src/screens/Certs.jsx"), "utf8");
-    expect(source).toContain('import EChart from "../components/EChart.jsx"');
+    expect(source).toContain('lazy(()=>import("../components/EChart.jsx"))');
     expect(source.match(/type: "sunburst"/g)).toHaveLength(1);
     expect(source).toContain('nodeClick: "rootToNode"');
     expect(source).toContain("SERIES_ID");
@@ -920,6 +963,12 @@ describe("Education", () => {
     expect(EDUCATION).toHaveLength(3);
     for (const e of EDUCATION) expect(e.logo).toBeTruthy();
   });
+  it("E3 — HYCU degree is complete in both languages", () => {
+    const degree = EDUCATION.find((item) => item.logo === "hanyang");
+    expect(degree.meta.en).toContain("DEGREE AWARDED");
+    expect(degree.meta.es).toContain("GRADO OBTENIDO");
+    expect(JSON.stringify(degree)).not.toMatch(/2027|EN CURSO|IN PROGRESS/);
+  });
   it("E2 — UNI highlights the Tesis con Impacto faculty prize", () => {
     const uni = EDUCATION.find((item) => item.logo === "uni");
     expect(uni.award.en).toMatch(/Tesis con Impacto/i);
@@ -977,15 +1026,17 @@ describe("Assets", () => {
     }
     expect(md).toContain("theme-safe");
   });
-  it("A6 — favicon is the owner's transparent geometric violet turtle (PNG)", () => {
-    const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
-    const pngPath = resolve(ROOT, "public/assets/favicon.png");
-    expect(existsSync(pngPath)).toBe(true);
-    expect(html).toContain('<link rel="icon" type="image/png" sizes="any" href="/assets/favicon.png?v=turtle-geo2">');
-
-    const buf = readFileSync(pngPath);
-    expect(buf.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a"); // valid PNG
-    expect(buf[25]).toBe(6); // RGBA — transparent, so the tab colour shows through
+  it("A6 — uses the Orbit O with its dot at bottom right",()=>{
+    const html = readFileSync(resolve(ROOT,"index.html"),"utf8");
+    expect(html).toContain('/assets/zero.svg');
+    const mark = readFileSync(resolve(ROOT,'public/assets/zero.svg'),'utf8');
+    expect(mark).toContain('cx="52" cy="53" r="8" fill="#8769ff"');
+    for (const size of [32, 180]) {
+      const asset = `assets/zero-${size}.png`;
+      const data = readFileSync(resolve(ROOT,"public",asset));
+      expect([data.readUInt32BE(16),data.readUInt32BE(20)]).toEqual([size,size]);
+      expect(html).toContain(`sizes="${size}x${size}" href="/${asset}"`);
+    }
   });
   it("A7 — the owner-supplied Credly mark is reused only on Credly verification links", () => {
     const asset = resolve(ROOT, "public/assets/brands/credly.png");
@@ -1081,4 +1132,221 @@ describe("Agent contract", () => {
     expect(script).toContain("500,900");
     expect(script).toContain("for theme in light dark");
   });
+});
+
+it("retains optional earlier layouts and a downloadable vCard",()=>{
+  const app=readFileSync(resolve(ROOT,"src/App.jsx"),"utf8");
+  expect(app).toContain('get("concept")');
+  const demo=readFileSync(resolve(ROOT,"src/gallery/Concepts.jsx"),"utf8");
+  expect(demo).toContain("EDUCATION.map");
+  expect(demo).toContain("BEGIN:VCARD");
+  expect(demo).toContain("QRCodeSVG");
+});
+
+it("gives Community roles more prominence than dates, including long role names",()=>{
+  const css=readFileSync(resolve(ROOT,"src/gallery/community.html"),"utf8");
+  expect(css).toMatch(/\.meta strong\{[^}]*font-size:clamp\(18px,/);
+  expect(css).toMatch(/\.choice small\{[^}]*font-size:clamp\(12px,/);
+  expect(css).toMatch(/\.meta\{[^}]*flex-wrap:wrap/);
+});
+
+it("shows selected vertical career records, Wave projects and motion controls",()=>{
+ const read=file=>readFileSync(resolve(ROOT,"src",file),"utf8");
+ expect(read("gallery/Jobs.jsx")).toContain('className="job-record"');
+ expect(read("gallery/Collection.tsx")).toContain('useState<Layout>("Wave")');
+ expect(read("gallery/Collection.tsx")).toContain("p.tech.map");
+ expect(read("App.jsx")).toContain("ThemeSwitch");
+ expect(read("components/Appearance.tsx")).toContain("useReducedMotion");
+});
+
+it("forms the default contact card once per session with replay and reduced motion",()=>{
+  const app=readFileSync(resolve(ROOT,"src/App.jsx"),"utf8");
+  expect(app).toContain('id === "contact" ||');
+  const motion=readFileSync(resolve(ROOT,"src/gallery/ContactLight.jsx"),"utf8");
+  for (const token of ["sessionStorage","useReducedMotion","cancelAnimationFrame","Replay"]) expect(motion).toContain(token);
+});
+
+it("keeps the ribbon after contact printing",async()=>{
+ const shader=readFileSync(resolve(ROOT,"src/gallery/lightField.js"),"utf8");
+ expect(shader).not.toContain("Turtle");
+ expect(shader).toContain("twist*p.x");
+ const {contactPhase,settled}=await import("../gallery/contactPhase.js");
+ expect(contactPhase(3)).toMatchObject({morph:0,print:0,seal:0});
+ expect(contactPhase(4.5).morph).toBeGreaterThan(0);
+ expect(contactPhase(5.2).seal).toBe(1);
+ expect(contactPhase(5.2).print).toBe(0);
+ expect(contactPhase(6.3).print).toBeGreaterThan(0);
+ expect(contactPhase(settled)).toEqual({morph:1,face:1,print:1,seal:0});
+
+});
+
+it("opens the academic exhibition without the concept flag and retains all three records",()=>{
+  const app=readFileSync(resolve(ROOT,"src/App.jsx"),"utf8");
+  expect(app).toContain('id === "education" && !classic');
+  const show=readFileSync(resolve(ROOT,"src/gallery/Academic.jsx"),"utf8");
+  for (const token of ["EDUCATION.map","ArrowLeft","ArrowRight","Escape","aria-expanded","aria-live"])expect(show).toContain(token);
+});
+
+it("uses illustrated sleeves, optional technical credits and photographic backdrops",()=>{
+ const read=file=>readFileSync(resolve(ROOT,"src",file),"utf8");
+ expect(existsSync(resolve(ROOT,"public/assets/project-art.png"))).toBe(true);
+ expect(read("gallery/Collection.tsx")).toContain('press(i,"cover"');
+ expect(read("gallery/Collection.tsx")).toContain("open!==null&&<p className=\"cd-credits\"");
+ for(const file of ["collection.css","academic.css","concepts.css"])expect(read("gallery/"+file)).not.toContain(".backdrop>*{display:none}");
+});
+it("letters the illustrated sleeves and uses community-specific glass marks",()=>{
+ const read=file=>readFileSync(resolve(ROOT,"src/gallery/"+file),"utf8");
+ expect(read("press.ts")).toContain("letterCover(c,i,name)");
+ expect(read("community.html")).toContain("/assets/community-marks.png");
+});
+it("allows swinging credentials to cross the career column boundary",()=>{
+ const css=readFileSync(resolve(ROOT,"src/gallery/gallery.css"),"utf8");
+ expect(css).toMatch(/\.record-stack\s*\{[^}]*overflow:\s*visible/);
+});
+it("uses each institution's own mark on the book and in its details",()=>{
+ const show=readFileSync(resolve(ROOT,"src/gallery/Academic.jsx"),"utf8");
+ expect(show).toContain("<Engraving logo={entry.logo}");
+ expect(show).toContain('<img className="book-mark"');
+ expect(show).toContain('<svg className="book-mark"');
+ expect(show).toContain("<InstitutionLogo logo={record.logo}");
+ expect(show).not.toContain("Array.from({length:36}");
+});
+it("filters the credential registry by words without mutating the chart tree",async()=>{
+ const {filterRegistry}=await import("../screens/filterRegistry.js");
+ const groups=[{name:{es:"Seguridad",en:"Security"},certs:[
+  {name:"Seguridad en la nube",issuer:"Microsoft",level:"EXPERT",year:2025},
+  {name:"Fundamentos",issuer:"Otro",year:2024}
+ ]}];
+ expect(filterRegistry(groups,"  microsoft 2025 expÉrt ", "es")[0].certs).toEqual([groups[0].certs[0]]);
+ expect(filterRegistry(groups,"security","en")[0].certs.length).toBe(2);
+ expect(filterRegistry(groups,"absent","es")).toEqual([]);
+ expect(filterRegistry(groups," ","es")).toBe(groups);
+ expect(groups[0].certs).toHaveLength(2);
+});
+
+it("defaults to Studio with classic opt-out, with a local portrait, working destinations and accessible motion",()=>{
+ const read=file=>readFileSync(resolve(ROOT,"src/screens/"+file),"utf8");
+ expect(read("Profile.jsx")).toContain('get("home") !== "classic"');
+ const hero=read("HomeStudio.jsx");
+ for(const token of ["useReducedMotion", "LINKS.linkedin", "LINKS.github", "LINKS.credly", "LINKS.email", "#/contact", "READOUTS", "profile-retouched.jpg", "Oscar", "Lobaton", "Salas"])expect(hero).toContain(token);
+ expect(hero.match(/<img /g)).toHaveLength(1);
+ expect(hero).not.toContain("hs-dots");
+ for(const [,file] of hero.matchAll(/src: "(\/assets\/[^"]+)"/g))expect(existsSync(resolve(ROOT,"public"+file))).toBe(true);
+});
+
+it("keeps alternate backgrounds optional and preserves the original for unknown links",async()=>{
+ const {backgroundMode}=await import("../components/backgroundMode.js");
+ for(const mode of ["ink","tide","film","original"])expect(backgroundMode("?bg="+mode)).toBe(mode);
+ expect(backgroundMode("?home=studio")).toBe("original");
+ expect(backgroundMode("?bg=other")).toBe("original");
+});
+
+it("chooses the final background per route and retains explicit comparison overrides", async()=>{
+ const {sectionBackground}=await import("../components/backgroundMode.js");
+ const groups={ink:["community","speaking","projects","certifications"],tide:["profile","contact"],film:["career","education"]};
+ for(const [mode,ids] of Object.entries(groups))for(const id of ids){
+   expect(sectionBackground(id,"auto")).toBe(mode);
+   expect(sectionBackground(id,"original")).toBe("original");
+ }
+});
+it("opens Seasons by default and exposes the interactive globe as a group",()=>{
+ const speaking=readFileSync(resolve(ROOT,"src/screens/Speaking.jsx"),"utf8");
+ const globe=readFileSync(resolve(ROOT,"src/components/TourGlobe.jsx"),"utf8");
+ expect(speaking).toContain('get("tour") || "seasons"');
+ expect(globe).not.toContain('role="img"');
+ expect(globe).toContain('role="group"');
+});
+
+it("prioritises mobile search and exposes every navigation label",()=>{
+ const css=readFileSync(resolve(ROOT,"src/styles/dock.css"),"utf8");
+ expect(css).toContain("repeat(4,minmax(0,1fr))");
+ expect(readFileSync(resolve(ROOT,"src/screens/Certs.jsx"),"utf8")).toContain("cert-map-toggle");
+});
+
+it("Studio uses the interactive expertise view with the shared technology inventory",()=>{
+ const profile=readFileSync(resolve(ROOT,"src/screens/Profile.jsx"),"utf8");
+ const view=readFileSync(resolve(ROOT,"src/components/Expertise.jsx"),"utf8");
+ expect(profile).toContain("<Expertise lang={lang}>{bio}</Expertise>");
+ expect(view).toContain("SKILLS[domain].items.map");
+ expect(view).toContain('role="tablist"');
+ expect(view).toContain('role="tabpanel"');
+});
+
+it("keeps the decorative hologram behind the contact details",()=>{
+ const card=readFileSync(resolve(ROOT,"src/gallery/ContactLight.jsx"),"utf8");
+ expect(card).toContain('className="card-foil" aria-hidden="true"');
+ expect(card).not.toContain("foil-emblem");
+ expect(card.indexOf('className="card-foil"')).toBeLessThan(card.indexOf('<canvas'));
+ expect(card.indexOf('className="card-foil"')).toBeLessThan(card.indexOf('className="light-print"'));
+});
+
+it("keeps the desktop event list below the globe and the image uncropped",()=>{
+ const css=readFileSync(resolve(ROOT,"src/styles/showcase.css"),"utf8");
+ expect(css).toMatch(/\.photo-tour \.season-list\s*\{grid-area:3\/1/);
+ expect(css).toMatch(/\.tp-media img\.tp-photo\s*\{object-fit:contain/);
+});
+
+it("leaves the globe without a destination when filtering by year",()=>{
+ const tour=readFileSync(resolve(ROOT,"src/screens/TourPreview.jsx"),"utf8");
+ const globe=readFileSync(resolve(ROOT,"src/components/TourGlobe.jsx"),"utf8");
+ expect(tour).toContain("selectMission(TALKS.findIndex(t=>t.year===y),null)");
+ expect(globe).toContain("if (focusedGeo === null) return null");
+});
+
+it("reserves the academic honors treatment for UNI",()=>{
+ expect(EDUCATION.filter(entry=>entry.gold).map(entry=>entry.logo)).toEqual(["uni"]);
+ const uni=EDUCATION.find(entry=>entry.logo==="uni");
+ for(const lang of ["es","en"]){
+   expect(uni.award[lang]).toContain("Tesis con Impacto");
+   expect(uni.meta[lang]).toContain("CIP 386940");
+ }
+});
+
+
+it("keeps the CV download in Contact only",()=>{
+ for(const source of ["App.jsx","screens/HomeStudio.jsx","screens/Profile.jsx"]){
+  expect(readFileSync(resolve(ROOT,"src",source),"utf8")).not.toContain("LINKS.cv");
+ }
+ expect(readFileSync(resolve(ROOT,"src/gallery/ContactLight.jsx"),"utf8")).toContain("href={LINKS.cv}");
+});
+
+it("uses the same vCard for the transparent and enlarged QR codes",()=>{
+ const contact=readFileSync(resolve(ROOT,"src/gallery/Concepts.jsx"),"utf8");
+ expect(contact.match(/<QRCodeSVG[^>]*value=\{card\}/g)).toHaveLength(2);
+ expect(contact).toContain('bgColor="transparent"');
+});
+
+it("counts unique mapped locations separately from annual talks",()=>{
+ for(const [year,count,places] of [["2026",5,6],["2025",4,5],["2024",3,2]]){
+  const season=TALKS.filter(t=>t.year===year);
+  expect(season).toHaveLength(count);
+  const points=season.filter(t=>!t.countryCodes.includes("GLOBAL")).flatMap(t=>t.geo);
+  expect(new Set(points.map(p=>[p.lat,p.lon].join(","))).size).toBe(places);
+ }
+});
+it("keeps the profile portrait out of the scene background",()=>{
+ const app=readFileSync(resolve(ROOT,"src/App.jsx"),"utf8");
+ expect(app.match(/const scenePhotos = \{[^}]+\}/)[0]).not.toMatch(/profile:|projects:/);
+});
+
+it("keeps the Community stage photo independent of the global crop",()=>{
+ const css=readFileSync(resolve(ROOT,"src/styles/backgrounds.css"),"utf8");
+ expect(css).toContain(".backdrop .scene-community");
+ expect(css).toContain("translateX(-41%)");
+});
+
+it("ships the project marks used for the four branded CD labels",()=>{
+ const art=readFileSync(resolve(ROOT,"src/gallery/discArt.ts"),"utf8");
+ for(const path of ["discs/hyperion.png","orgs/platformengineering.png","shadowclick.svg","discs/slaides.svg"]){
+   expect(art).toContain("/assets/"+path);
+   expect(existsSync(resolve(ROOT,"public/assets",path))).toBe(true);
+ }
+});
+
+it("shares only Contact foil texture on current credentials and keeps the status plain",()=>{
+ const badge=readFileSync(resolve(ROOT,"src/gallery/Badges.tsx"),"utf8");
+ const css=readFileSync(resolve(ROOT,"src/gallery/badges.css"),"utf8");
+ expect(badge).toContain('className="card-foil"');
+ expect(badge).not.toContain('lightField');
+ expect(css.match(/\.live-pill\s*\{[^}]+/)[0]).not.toMatch(/gradient|foil/);
 });

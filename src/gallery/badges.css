@@ -1,0 +1,345 @@
+@import "./foil.css";
+.jobs {
+ .flex{display:flex}.justify-between{justify-content:space-between}.items-center{align-items:center}.items-end{align-items:flex-end}
+ .hit{border:none;background:none;padding:0} p,h2{margin:0} svg,img{display:block} .badge-face{border:0 solid}
+.badge-rail {
+  position: relative;
+  
+  width: 50%;
+  height: auto;
+  color: #17171c;
+  font: 400 16px var(--f-reading), sans-serif;
+  isolation:isolate;
+  user-select:none;
+}
+.badge-pair{position:relative;height:46cqw}
+.wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2cqw;
+  pointer-events:none;
+  color: #aaacb4;
+  overflow: visible;
+}
+.hanger,
+.pendulum,
+.rivet,
+.thread,
+.card-place,
+.hit,
+.clasp {
+  position: absolute;
+}
+.hanger,
+.pendulum {
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.rivet {
+  width: 0.82cqw;
+  height: 0.82cqw;
+  left: -0.41cqw;
+  top: -0.41cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #f6f8ff, #b8bac4 70%);
+  box-shadow: 0 0.1cqw 0.35cqw #36364228;
+}
+.thread {
+  background: linear-gradient(90deg, #979da8, #dae0ea);
+  left: -0.06cqw;
+  width: max(1px, 0.12cqw);
+  transform-origin: 50% 0;
+}
+.card-place,
+.hit {
+  width: 22cqw;
+  left: -11cqw;
+  height: 31cqw;
+}
+.card-place {
+  perspective: 85cqw;
+  pointer-events: none;
+}
+.clasp {
+  width: 1.26cqw;
+  height: 1.26cqw;
+  border: 0.3cqw solid #bfc4cc;
+  border-radius: 50%;
+  top: -0.85cqw;
+  left: calc(50% - 0.63cqw);
+  z-index: 2;
+}
+.clasp:after {
+  content: "";
+  position: absolute;
+  inset: 0.55cqw -0.62cqw auto;
+  height: 0.55cqw;
+  border-radius: 0.2cqw;
+  background: linear-gradient(110deg, #9ca3b2, #e6ebf4, #a9aeb9);
+  box-shadow: 0 0.12cqw 0.2cqw #0002;
+}
+.turner {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.badge-face {
+  position: absolute;
+  inset: 0;
+  padding: 1.55cqw;
+  border-radius: 1.95cqw;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    inset 0 0 0 1px #00000003,
+    0 0.23cqw 0.5cqw #22213404;
+  overflow: hidden;
+  background: #f3f3f3;
+  transform: translateZ(0.045cqw);
+  display: flex;
+  flex-direction: column;
+}
+.badge-label,
+.badge-bottom,
+.about b {
+  font-size: 0.62cqw;
+  line-height: 1.25;
+  letter-spacing: 0.095em;
+  font-weight: 510;
+}
+.badge-label {
+  color: #666773;
+  margin-bottom: 0.83cqw;
+}
+.badge-print {
+  display: block;
+  width: 100%;
+  height: 16.6cqw;
+  border-radius: 1.05cqw;
+  flex: none;
+  background-size: 200% auto;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+.badge-face h2 {
+  font-size: 1.97cqw;
+  line-height: 1.12;
+  font-weight: 480;
+  letter-spacing: -0.055em;
+  margin: 1.02cqw 0 0.2cqw;
+}
+.job {
+  color: #54545d;
+  font-size: 1.12cqw;
+  letter-spacing: -0.026em;
+  line-height: 1.2;
+}
+.badge-bottom {
+  border-top: 1px solid #0001;
+  padding-top: 0.85cqw;
+  margin-top: auto;
+}
+.obverse .badge-bottom b {
+  background: #1b1c23;
+  color: #fff;
+  width: 1.94cqw;
+  height: 1.94cqw;
+  font: 300 1.22cqw/1 var(--f-reading);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.obverse {
+  padding-bottom: 1.2cqw;
+}
+.reverse {
+  transform: rotateY(180deg) translateZ(0.045cqw);
+  isolation: isolate;
+  background: #f4f7ff;
+}
+.foil {
+  position: absolute;
+  inset: -30% -55%;
+  z-index: -1;
+  background: linear-gradient(
+    123deg,
+    #fee5eb 22%,
+    #e1d3ff 32%,
+    #c6e6ff 43%,
+    #eaf8d2 54%,
+    #ebd5fb 65%,
+    #d0f5ff 77%
+  );
+  opacity: 0.96;
+}
+.reverse .badge-print {
+  height: 3.1cqw;
+  width: 3.1cqw;
+  border-radius: 0.55cqw;
+  margin-right: 0.8cqw;
+}
+.identity h2 {
+  font-size: 1.44cqw;
+  margin: 0 0 0.18cqw;
+}
+.identity .job {
+  font-size: 0.88cqw;
+}
+.about {
+  font-size: 1cqw;
+  margin-top: 1.36cqw;
+  padding-top: 1.08cqw;
+  border-top: 1px solid #0001;
+  line-height: 1;
+}
+.about b,
+.reverse .badge-bottom b {
+  color: #4a505b;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.about p,
+.reverse .badge-bottom p {
+  font-size: 1.01cqw;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin-top: 0.42cqw;
+}
+.reverse .badge-bottom p {
+  font-size: 0.87cqw;
+}
+.reverse .badge-bottom svg {
+  width: 5.5cqw;
+  height: 5.5cqw;
+  border-radius: 0.23cqw;
+}
+.hit {
+  height: 34cqw;
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: 1.6cqw;
+  -webkit-tap-highlight-color: transparent;
+}
+.hit:active {
+  cursor: grabbing;
+}
+.hit:focus-visible {
+  outline: 2px solid #8f87ec;
+  outline-offset: 3px;
+}
+.work .wire {
+  color: #6797a8;
+}
+.work .rivet {
+  background: #36d9c6;
+  box-shadow: 0 0 0.8cqw #36d9c688;
+}
+.work .obverse {
+  color: #072945;
+  background: #f3f9fa;
+  box-shadow:
+    0 1.4cqw 2.2cqw #00101f55,
+    inset 0 0 0 1px #fff9;
+}
+.work .obverse .badge-bottom b {
+  background: #062a4a;
+  color: #36d9c6;
+}
+.work h2 {
+  font-family: var(--f-display);
+  font-weight: 600;
+}
+.work .obverse .job {
+  font-size: 1.04cqw;
+}
+.job-print {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 95% 5%, var(--brand), transparent 85%),
+    linear-gradient(125deg, #07203c, #0a3859);
+  display: grid;
+  place-items: center;
+}
+.job-print:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse at 115% 125%,
+    transparent 0 1.06cqw,
+    #fff3 1.08cqw 1.13cqw
+  );
+  z-index: -1;
+}
+.job-logo {
+  display: grid;
+  place-items: center;
+  width: 7.3cqw;
+  height: 7.3cqw;
+  background: #fff;
+  color: #063650;
+  border-radius: 1.6cqw;
+  box-shadow:
+    0 0.65cqw 1.4cqw #04122740,
+    inset 0 -0.2cqw 0.4cqw #0002;
+  font: bold 2.8cqw var(--f-display);
+}
+.job-logo img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  min-height: 0;
+}
+.job-date {
+  position: absolute;
+  left: 1.1cqw;
+  bottom: 1cqw;
+  font: 500 0.78cqw monospace;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+.reverse .job-date {
+  display: none;
+}
+.reverse .job-logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  font-size: 1.2cqw;
+}
+.reverse .badge-print:not(.job-print) {
+  background-size: 200% 200%;
+}
+
+}
+
+/* Retain the printed credential and add only the optical coating. */
+.work .hanger[data-current=true] {
+  .badge-face {
+    isolation:isolate;
+    border:.22cqw solid transparent;
+    background:linear-gradient(#f3f9fa,#f3f9fa) padding-box,
+      linear-gradient(115deg,#71ecd9,#b4faff,#b1c1ff,#f1caff,#fff4ce,#aeffe6,#7ddaff) border-box;
+    box-shadow:0 0 0 .16cqw #062a4a,0 0 2.1cqw #36d9c655,0 1.4cqw 2.2cqw #00101f44;
+  }
+  .foil {background:none;pointer-events:none;opacity:1}
+  .card-foil {
+    --print:1;--light-x:50%;--light-y:50%;--spectrum:50% 50%;
+    inset:12% 18%;
+  }
+  .card-foil:before {opacity:.33}
+  .card-foil:after {opacity:.72}
+  .badge-label {align-items:center;margin-bottom:.52cqw}
+  .live-pill {
+    display:inline-flex;align-items:center;gap:.4cqw;color:#325365;
+    font:500 .82cqw/1.8 var(--f-mono);letter-spacing:.08em;
+  }
+  .live-pill::before {content:"";width:.48cqw;height:.48cqw;border-radius:50%;background:#078379}
+  .job-date {font-weight:700;font-size:.89cqw}
+  .obverse .badge-bottom b {background:#36d9c6;color:#062a4a}
+}
+.current-period::before{content:"";display:inline-block;width:.52em;height:.52em;border-radius:50%;background:var(--accent)}

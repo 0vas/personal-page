@@ -10,10 +10,104 @@ this project uses loose [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Adopted the Orbit O favicon with a lower-right purple dot, PNG fallback and Apple touch icon.
+- Gave the enlarged QR code an accessible label and avoided duplicate announcements on the contact button. Updated the layout audit to measure the padded Career content inside its full-height scroll area.
+- Career shows the newer role on the left, adds the Contact foil texture to the light credential with a subtle current-role label and centers the close icon in a circular button.
+
+- Moved language and motion to the upper toolbar. The translation icon opens a keyboard-accessible dropdown with the current language highlighted and checked. Positioned the expertise deep link before Profile transitions and kept the upper frame stationary.
+- Shifted the desktop Education photograph right to clear the academic selector.
+
+- Replaced the screen wipe with staggered motion for headings, copy, objects and controls. Keep partially visible elements inside their scroll viewport.
+
+- Replaced the intermediate sphere and delay with a directional reveal between the two sections. The dock remains stationary.
+
+- Expanded the contact animation to 7.2 seconds with two light pulses, a twisting surface and an unfolding ribbon. Kept the QR still and the downloads available throughout.
+
+- Added an iridescent waveform between sections, a persistent reduced-motion control in the dock and offline GitHub metadata and topic links for open CDs.
+
+- Removed the side cords and internal clipping in Career. Align complete pairs after scrolling stops, without fading the badges. Centered the profile folder beside technical skills and replaced the photo stack with one framed portrait.
+
+- Replaced vertical transitions in the Career gallery with a circular carousel. Each pair places the newer role on the right.
+
+- Open the project from its exposed disc while retaining the case animation on the cover.
+
+- Restored the rotating profile roles in Studio and removed the portrait background from Projects.
+
+- Added iridescent ink to the contact QR. The highlight follows the card and stops when motion preferences change. The enlarged code stays static.
+
+- Restored three academic activities in a separate illustrated view within Education.
+
+- Replaced the annual location dropdown with flag buttons beside the globe on mobile and desktop.
+
+- Stabilized the speaking globe when switching years, including lists with wrapped titles.
+
+- Shifted the Education background slightly right on desktop.
+
+- Framed each career pair within the available height. Reworked Wave, Shelf and Arc spacing to keep outer cases in view. Moved the keyboard focus indicator to the counter.
+
+- Redesigned all nine CD faces, added a pointer-responsive diffraction finish and corrected the open spines and mobile disc orientation.
+
+- Reframed the Community photograph around the stage and audience across breakpoints.
+
+- Restored the selected talk to the annual list, grouped locations by year and strengthened contrast over the venue photo.
+- Removed the background portrait on Profile. Added a foil award shield, study status icons and a matching edge on featured credentials.
+
+- Integrated a frameless turquoise QR into Contact with an enlarged high-contrast scan view.
+
+- Removed the triangular emblem from Contact. Restored full particle opacity, added the profile portrait and styled the vCard QR in navy and turquoise.
+
+- Moved the PDF download to Contact beside Save contact and removed duplicate downloads from Profile and Options.
+
+- Restored the UNI academic distinction and gold treatment in the book detail, with separate bullets for supporting activities.
+
+- Kept the globe rotating when filtering by year and collapsed the country buttons for the initial talk.
+
+- Balanced the desktop Speaking columns to keep the year, photo, talk details, other events and links visible without scrolling.
+
+- Restored the four original bio cards alongside the interactive skills panel. Added a holographic foil effect to Contact with pointer and touch interaction and a reduced-motion fallback.
+
+- Redesigned Studio profile details with four career chapters, six interactive layers and 35 technology labels in Spanish and English.
+
+- Increased talk photo height, preserved original framing and moved navigation off the image. Added an enlarged viewer.
+
+- Reframed the conference stage and highlighted current positions across Career views.
+
+- Speaking now rotates the visible globe slowly, with drag, keyboard, selection and reduced-motion handling.
+
+- Restored the foil cover marks for UNI, MIT and HYCU while keeping the original colors on the detail panel. Removed Skewed from the CD layouts.
+
+- Local speaking previews for desktop and mobile. Added US, Japan and Germany as country-level locations for the single virtual 2026 InnerSource talk.
+
+- V17 local. Added annual globe navigation and photographic backgrounds. Restored the contact ribbon and native university marks. All mobile destinations fit in two rows. Credentials now defer ECharts on mobile until explicitly opened. CD artwork uses WebP and the mobile renderer draws fewer pixels and hidden surfaces. See qa/README.md for the interaction and frame samples.
+
+- V16 local unification. Studio home, Atlas chronology and route-specific backgrounds. Revised heading hierarchy, mobile top spacing, controls, labels, globe semantics and settings persistence. Added browser matrix and functional checks in qa/. No deployment.
+- Optional ?compare=1 lets visitors switch backgrounds in place. The bg parameter accepts original (default), ink, tide or film. The wave stays still with reduced motion enabled.
+- The optional ?home=studio preview features the current Cobre role, a swipeable photo gallery linking to individual talks, and direct navigation via experience, talks and certifications. The default home remains available.
+- Speaking includes the virtual InnerSource Summit 2026 session and offers two local previews with a full globe, ?tour=atlas for all years and ?tour=agenda for the selected year.
+- Certifications keeps the nine-category radial atlas, filters the registry by name, category, issuer, level or year, shows a selected credential in the hub and offers a keyboard-accessible shortcut to the five highlights.
+- Education uses the same institutional marks and foil colors on each volume and its detail thumbnail.
+- Career badges can swing across the column boundary during drag and release while the detail panel remains interactive.
+- Community uses four glass interpretations of the original logos. Projects prints names on all nine sleeves, enlarges the selected case and keeps metadata beside the collection.
+- Career badges flip on activation and show matching details on the left or in a mobile sheet.
+- Projects starts in Wave with nine illustrated sleeves, concise captions and technical credits inside the cases. Restored photographic backdrops for Projects, Education and Contact.
+- Floating icon dock, spring light switch with click sound and five accent choices with reduced-motion support.
+
+### Changed
+- Enlarged Community roles in the main view and desktop selector. Mobile dates sit below the role.
+
 ### Added
+- Default academic exhibition with three selectable books, camera transitions and bilingual detail panels. Digital contact card with a restored particle ring intro and a turtle that forms on the printed card, replay control, QR code and vCard download.
+
+### Added
+- Local gallery preview with eight career badges in a vertical gallery, a full timeline option, community sculptures and nine interactive 3D CD cases including ShadowClick in both languages and themes.
+
+
+### Added
+- **Platform Engineering Perú.** Community displays the official mark in its original colors for the co-founder role.
 - **Community is its own screen.** DevSecOps Space, the DevOps Institute and
   the AI & Robotics Lab move out of Career. The screen also records Oscar as
-  founder of Platform Engineering Perú from SEP 2026, with the site
+  co-founder of Platform Engineering Perú from SEP 2026, with the site
   https://platformengineering.pe/en/.
 - **Platform Engineering Perú joins Projects.** The eighth repository opens
   the live site and links
@@ -31,8 +125,11 @@ this project uses loose [Semantic Versioning](https://semver.org/).
   official broadcast frame ship with the entries, and the talk count is now 11.
 
 ### Changed
-- Restored the Speaking header with the tour summary and the general slAIdes link.
+- **Profile typography.** Space Grotesk gives the three-line name and controls more weight. Source Sans 3 improves reading in the introduction and story cards. Technical labels keep IBM Plex Mono.
+- **On-demand certifications.** Only load ECharts when the visitor opens Certifications. Keep navigation and a link to Credly available if loading fails.
+- **Profile and education.** Lead with Cobre, highlight over ten talks, credit the Platform Engineering Perú co-founder role, and reflect the completed HYCU degree and past UNI research in both languages.
 - **slAIdes.** Speaking opens the presentation library at `slaides.0vas.com` in the current language. Projects links directly to the renamed `0vas/slAIdes` repository.
+- **Turquoise palette.** Use navy, teal and turquoise across both themes, the Profile turtle and chart accents to match the new brand reference while retaining category and status colors.
 - **Cobre now says what the work is.** The current role and the opening
   profile card state it directly: observability capabilities on the platforms
   (metrics, logs and traces), SLIs and the SLOs that set reliability targets,

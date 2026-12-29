@@ -1,0 +1,205 @@
+body{--base:#020e1c;--bg:#031727;--glow:#0bd5ac;--tone:#36d9c6;--a:var(--tone);--on:#021423;--line:#9cd4ea30;background:var(--base)}
+body.light{--muted:#385565;--base:#f8fbfa;--ink:#051f32;--a:var(--strong);--on:white;--line:#14395030}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 73% at 74% 44%,color-mix(in srgb,var(--glow) 16%,transparent),transparent 90%);pointer-events:none}
+.wrap{width:min(88%,1520px)}
+header,footer{height:clamp(65px,8.5vh,92px);flex:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+main{display:flex;flex-direction:column;flex:1;padding:clamp(20px,3.6vh,46px) 0 clamp(22px,4.8vh,60px)}
+.top,.tools,.top h1,.meta,.links,.choice,.choices,.dial,.link{display:flex;align-items:center}
+.top{justify-content:space-between;position:relative;z-index:1}
+.top h1{font:520 13px "IBM Plex Mono";letter-spacing:.17em;text-transform:uppercase;gap:14px}
+.top h1 span{color:var(--a);font-size:12px}
+.top h1:before{content:'';width:8px;height:8px;transform:rotate(45deg);background:var(--a)}
+.top h1 i{width:42px;height:1px;background:var(--line)}
+.tools{gap:10px}.count{font-size:12px;color:var(--muted);margin-right:13px}
+.count b{color:var(--a);font-weight:500}
+.tools button{border-radius:50%;border:1px solid var(--line);width:43px;aspect-ratio:1;display:grid;place-items:center;background:var(--base)}
+.tools button:hover{color:var(--on);background:var(--a)}
+.tools svg,.link svg{width:20px;height:20px}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;flex:1;min-height:clamp(434px,58vh,740px);position:relative}
+.details{position:relative;z-index:1;padding:22px 0 36px}
+.meta{flex-wrap:wrap;gap:6px 16px;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.meta strong{color:var(--a);font-family:Space,sans-serif;font-size:clamp(18px,1.55vw,26px);font-weight:650;line-height:1.15;letter-spacing:.035em;text-wrap:balance}
+.meta:before{content:'';width:24px;height:1px;background:var(--a)}
+.meta time{border-left:1px solid var(--line);padding-left:16px}
+h2{font:530 clamp(48px,min(5.25vw,8.4vh),90px)/.98 Space;letter-spacing:-.057em;margin:25px 0 23px;text-wrap:balance}
+h2 span{color:var(--a)}
+.desc{font-size:clamp(19px,1.55vw,25px);line-height:1.45;max-width:43ch;color:var(--sub);text-wrap:pretty}
+.links{gap:24px;margin-top:30px}
+.link{padding:15px 24px;font:600 15px Space;gap:20px;color:var(--on);background:var(--a);border-radius:32px}
+.link:hover{background:var(--ink);color:var(--base)}
+.secondary{font:500 14px Space;border-bottom:1px solid var(--line);padding:7px 0}
+.gallery{overflow:clip;position:absolute;inset:0 0 0 48%;display:grid;place-items:center;touch-action:pan-y;user-select:none;cursor:grab}
+.gallery:active{cursor:grabbing}
+.dial{position:relative;width:min(100%,54svh,42vw);aspect-ratio:1;justify-content:center;container-type:inline-size;perspective:1250px}
+.art{position:absolute;inset:0;background-image:url(/assets/community-marks.png);background-position:var(--xy);background-size:202% 202%;mask-image:radial-gradient(ellipse at center,#000 68%,transparent 71%);will-change:transform,opacity;pointer-events:none}
+.film{position:absolute;inset:0;filter:url(#glass-alpha);transform-style:preserve-3d}
+.dial{background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 22%,transparent),transparent)}
+
+.orbit{position:absolute;inset:4%;border-radius:50%;border:1px solid color-mix(in srgb,var(--a) 23%,transparent);pointer-events:none}
+.orbit:after{content:'';position:absolute;inset:-4%;border-radius:50%;background:repeating-conic-gradient(from -1deg,var(--a) 0 .16deg,transparent .16deg 3deg);mask-image:radial-gradient(closest-side,transparent 98.5%,black 98.6%);opacity:.4}
+.orbit:before{content:'';position:absolute;inset:-2%;border-radius:50%;background:repeating-conic-gradient(var(--a) 0 .24deg,transparent .24deg 45deg);mask-image:radial-gradient(closest-side,transparent 97%,black 97.2%);opacity:.8}
+.point{position:absolute;inset:4%;transform:rotate(var(--rotation));pointer-events:none;transition:transform .68s cubic-bezier(.21,.8,.26,1)}
+.point:before{content:'';display:block;position:absolute;left:50%;top:0;width:1.9cqw;height:1.9cqw;transform:translate(-50%,-50%) rotate(45deg);background:var(--a);box-shadow:0 0 0 .6cqw var(--base),0 0 20px var(--a)}
+.choices{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:2%}
+.choice{gap:14px;position:relative;padding:23px 0 0;text-align:left;color:var(--sub);opacity:.92}
+.choice:hover,.choice[aria-pressed=true]{color:var(--ink);opacity:1}
+.choice:before{content:'';height:2px;position:absolute;top:-1px;left:0;right:0;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.choice[aria-pressed=true]:before{transform:scaleX(1)}
+.logo{width:clamp(42px,3.6vw,60px);aspect-ratio:1;flex:none;display:grid;place-items:center;overflow:hidden;background:white;border:1px solid #062a4a14;border-radius:12px}
+.logo img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+.choice span{display:grid;gap:5px}
+.choice small{color:var(--sub);font-size:clamp(12px,.92vw,15px);letter-spacing:.035em;line-height:1.2;text-wrap:balance}
+.choice[aria-pressed=true] small{color:var(--a)}
+.choice b{font:550 clamp(14px,1.16vw,19px)/1.2 Space;letter-spacing:-.025em}
+footer nav{gap:clamp(0px,.9vw,18px)}
+@media(max-width:1220px){footer i{display:none}footer a{padding:10px}.wrap{width:91%}.choice{gap:9px}.meta{gap:10px;font-size:10px}.meta time{padding-left:10px}.meta:before{width:12px}.hero{min-height:490px}}
+@media(min-width:941px) and (max-height:820px){
+main{padding:16px 0 24px}.details{padding:14px 0 22px}h2{margin:16px 0 18px}.desc{font-size:19px}.links{margin-top:22px}.choice{padding-top:16px}.hero{min-height:395px}
+}
+@media(max-width:940px){
+.wrap{width:100%;padding:0 6vw 64px;overflow:hidden}
+header{height:60px}.brand span,.actions span,.count,.choice small{display:none}
+main{padding:18px 0 12px}.top h1{font-size:11px;gap:10px}.top h1 i{width:24px}
+.tools button{width:36px}
+.hero{display:flex;flex-direction:column;min-height:0;justify-content:center}
+.gallery{position:relative;inset:auto;order:-1;width:100%}
+.dial{width:min(72vw,34svh,380px);margin:8px 0 16px}
+.details{width:100%;padding:0 0 22px;text-align:center}
+.meta{flex-direction:column;justify-content:center;font-size:10px;letter-spacing:.065em;flex-wrap:wrap;gap:8px}
+.meta:before{display:none}.meta time{border:0;padding:0}
+h2{font-size:clamp(37px,10.2vw,62px);line-height:1;margin:13px 0}
+.desc{font-size:17px;line-height:1.28;margin:auto;text-wrap:balance}
+.links{margin-top:19px;gap:17px;justify-content:center}
+.link{font-size:14px;padding:12px 19px;gap:10px}
+.secondary{font-size:13px}
+.choice{justify-content:center;padding:15px 0 0;opacity:.6}
+.choice span{display:none}.logo{width:41px;border-radius:10px}
+footer{position:fixed;bottom:0;inset-inline:0;z-index:5;background:var(--paper);height:56px;padding:0 6px}
+footer nav{font-size:10px;gap:0}footer a{padding-inline:10px}
+}
+@media(max-width:390px) and (max-height:780px){.dial{width:53vw;margin:6px 0 12px}.desc{font-size:16px}main{padding-top:10px}.details{padding-bottom:13px}.choice{padding-top:9px}.meta{font-size:9px}h2{font-size:35px}}
+@media(prefers-reduced-motion:no-preference){
+ .gallery{animation:community-float .42s cubic-bezier(.2,.75,.3,1) both}
+ .choices{animation:community-raise .3s .12s ease-out both}
+ @keyframes community-float{from{opacity:0;scale:.9;translate:0 22px}75%{translate:0 -2px}}
+ @keyframes community-raise{from{opacity:0;translate:0 12px}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background:transparent!important;overflow-x:hidden} .wrap{padding-bottom:0} main{padding-block:6px 14px}
+ @media(min-width:861px){.stage{width:min(29vw,57vh,470px);margin:20vh 0 6vh}}
+ @media(min-width:941px){.hero{min-height:340px}.dial{width:min(100%,68svh,40vw)}.details{padding:8px 0 14px}h2{font-size:min(6vw,12vh,94px)}}
+ .top h1{display:none}.top{justify-content:flex-end}
+ body:before{background:radial-gradient(ellipse 50% 60% at 74% 44%,color-mix(in srgb,var(--glow) 10%,transparent),transparent)}
+ @media(max-width:390px) and (max-height:590px){
+  .dial{width:min(48vw,27svh);margin:0 0 8px}
+  .top{position:absolute;right:5%;top:6px}
+  .tools{gap:5px}
+  .tools button{width:33px}
+  .links{gap:9px;margin-top:12px}
+  .link{padding:10px 14px}
+  h2{font-size:31px;margin:9px 0}
+  .meta{gap:4px}
+ }
+ </style>
+<body class="THEME">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <filter id="glass-alpha" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.6 1.6 1.6 0 0"/>
+ </filter>
+</svg><div class="wrap">
+<main>
+<div class="top"><h1><span>03</span><i></i>Comunidad</h1><div class="tools"><div class="count mono"></div>
+<button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12H3M11 4l-8 8 8 8"/></svg></button>
+<button id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button></div></div>
+<div class="hero">
+<section class="details" aria-live="polite" aria-atomic="true"></section>
+<div class="gallery" aria-label="Galería de comunidades" role="region" aria-roledescription="carrusel">
+<div class="dial" aria-hidden="true"><div class="film"></div><div class="orbit"></div><div class="point"></div></div>
+</div></div>
+<div class="choices" role="group" aria-label="Elegir comunidad"></div>
+</main>
+</div>
+<script>
+const $=q=>document.querySelector(q),data=DATAHERE
+
+const names=['Platform Engineering Perú','DevSecOps Space','DevOps Institute','IA y Robótica · UNI']
+const titles=['Platform<br>Engineering <span>Perú</span>','DevSecOps<br><span>Space</span>','DevOps<br><span>Institute</span>','IA y Robótica<br><span>UNI</span>']
+const roles=['Cofundador','Embajador','Embajador oficial','Colaborador de investigación']
+const text=[
+'Cofundé esta comunidad para conectar a quienes construyen plataformas en el Perú. También desarrollé su sitio web.',
+'En DevSecOps Space comparto experiencias con profesionales de desarrollo, seguridad y operaciones.',
+'Como embajador de DevOps Institute, comparto experiencias en conferencias y colaboro en proyectos de código abierto.',
+'En el Laboratorio de IA y Robótica de la UNI desarrollé un sistema conversacional con modelos de lenguaje y recuperación de información.']
+const href=['https://platformengineering.pe/','https://www.linkedin.com/in/oscarlobatons/','#/speaking','#/education']
+const label=['Visitar comunidad','Ver mi LinkedIn','Ver ponencias','Ver formación']
+const shades=[['#36d9c6','#066660'],['#eb96ee','#93318e'],['#81b6ff','#215cbd'],['#ff8591','#a62b43']]
+const mod=n=>(n%4+4)%4
+const pad=i=>String(i+1).padStart(2,'0')
+const reduced=REDUCEDHERE
+const art=data.map((d,i)=>{
+ const el=document.createElement('div');el.className='art'
+ el.style.setProperty('--xy',(i%2?'100%':'0%')+' '+(i>1?'100%':'0%'))
+ $('.film').append(el)
+ const b=document.createElement('button');b.className='choice';b.setAttribute('aria-label',roles[i]+" "+names[i]);b.title=names[i]
+ b.innerHTML='<div class="logo"><img src="'+d.logo+'" alt=""></div><span><small class="mono">'+roles[i]+'</small> <b>'+names[i]+'</b></span>'
+ b.onclick=()=>go(goal+mod(i-goal+2)-2)
+ $('.choices').append(b)
+ return el
+})
+let cur=0,goal=0,drag=null,frame=0,speed=0,last=0
+function paint(){
+ art.forEach((el,i)=>{
+ const v=mod(i-cur+2)-2
+ el.style.opacity=Math.max(0,1-Math.abs(v)*1.45)
+ el.style.transform='translateX('+(v*42)+'%) rotateY('+(v*65)+'deg) scale('+(1-Math.abs(v)*.28)+')'
+ })
+}
+function step(t){
+ let dt=Math.min(.06,(t-last)/1000);last=t;frame=0
+ while(dt>0){const h=Math.min(.008,dt);speed+=h*((goal-cur)*170-speed*24);cur+=speed*h;dt-=h}
+ if(reduced||Math.abs(cur-goal)<.001&&Math.abs(speed)<.01){cur=goal;speed=0}else frame=requestAnimationFrame(step)
+ paint()
+}
+function go(n){
+ const i=mod(n),d=data[i],changed=goal!==n;goal=n
+ const s=document.body.style
+ s.setProperty('--tone',shades[i][0]);s.setProperty('--strong',shades[i][1]);s.setProperty('--glow',shades[i][0]);s.setProperty('--rotation',(45+90*n)+'deg')
+ $('.count').innerHTML='<b>'+pad(i)+'</b> / 04'
+ $('.details').innerHTML='<div class="meta mono"><strong>'+roles[i]+'</strong><time>'+d.date+'</time></div><h2>'+titles[i]+'</h2><p class="desc">'+text[i]+'</p><div class="links"><a class="link" href="'+href[i]+'" target="'+(i>1?"_parent":"_blank")+'" rel="noopener">'+label[i]+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13M18 6l-1 1"/></svg></a>'+(i===0?'<a href="https://github.com/platform-engineering-peru/platform-engineering-web" class="secondary" target="_blank" rel="noopener">Ver código ↗</a>':'')+'</div>'
+ Array.from($('.choices').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ if(changed&&!reduced){
+ const box=$('.details');box.getAnimations().forEach(a=>a.cancel())
+ box.animate([{opacity:.35,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'})
+ }
+ if(!frame){last=performance.now();frame=requestAnimationFrame(step)}
+}
+$('.details').addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#/"]')
+ if(a){e.preventDefault();parent.location.hash=a.hash}
+})
+const g=$('.gallery')
+g.onpointerdown=e=>{
+ if(e.button||!e.isPrimary)return
+ cancelAnimationFrame(frame);frame=0;speed=0
+ drag={x:e.clientX,start:cur,width:$('.dial').offsetWidth,id:e.pointerId}
+ g.setPointerCapture(e.pointerId)
+}
+g.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id||reduced)return
+ cur=drag.start+(drag.x-e.clientX)/drag.width;paint()
+}
+function end(e){
+ if(!drag||e.pointerId!==drag.id)return
+ const delta=(drag.x-e.clientX)/drag.width
+ drag=null;go(e.type!=='pointerup'?goal:goal+(Math.abs(delta)<.05?1:Math.sign(delta)))
+}
+g.onpointerup=g.onlostpointercapture=g.onpointercancel=end
+
+$('#prev').onclick=()=>go(goal-1);$('#next').onclick=()=>go(goal+1)
+window.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(goal+(e.key==='ArrowRight'?1:-1))}}
+paint();go(0)
+
+
+
+</script></body></html>

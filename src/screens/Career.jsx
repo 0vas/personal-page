@@ -16,7 +16,7 @@ export function Role({ did, lang, open, setOpen }) {
       <div className="tl-body">
         <button className="tl-head" onClick={() => setOpen(isOpen ? null : did)} aria-expanded={isOpen}>
           <span className="tl-logo">
-            <AssetIcon base={`/assets/orgs/${d.logo}`} exts={["jpg","jpeg","png","svg","webp"]} fallbackId="org" size={26} />
+            <AssetIcon src={d.logoSrc} base={`/assets/orgs/${d.logo}`} exts={["jpg","jpeg","png","svg","webp"]} fallbackId="org" size={26} />
           </span>
           <span className="tl-meta">
             <span className="tl-role">{L(d.title, lang)}</span>

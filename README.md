@@ -2,7 +2,7 @@
 
 Personal portfolio of **Oscar Lobaton Salas** — SRE and Forward Deployed Engineer at Cobre. Platform engineering, DevSecOps, DevOps Institute Ambassador and international speaker. English and Spanish.
 
-Interface concept: a **Detroit: Become Human menu system** in violet — light and dark themes, screen-based navigation (no scroll-page), parallelogram highlights with triangle motifs, corner-bracket selectors, and interactive data visualizations.
+The portfolio uses a navy and turquoise palette with light and dark themes, a persistent navigation dock, interactive credentials, a talks globe and a 3D project gallery. The upper toolbar controls language, theme, audio and reduced motion.
 
 ## Working with AI agents (Claude Code / Codex / …)
 

@@ -1,3 +1,4 @@
+import {useReducedMotion} from "../hooks/motionPreference";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoDistance, geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
 import WORLD_LAND from "../data/world-land.json";
@@ -5,6 +6,7 @@ import WORLD_LAND from "../data/world-land.json";
 const CX = 260;
 const CY = 260;
 const R = 205;
+const GRID = geoGraticule10();
 const SPHERE = { type: "Sphere" };
 
 function shortestAngle(from, to) {
@@ -16,70 +18,93 @@ function clamp(value, min, max) {
 }
 
 function venueAt(talks, selected, focusedGeo) {
+  if (focusedGeo === null) return null; // A year filter has no destination.
   return talks[selected]?.geo[focusedGeo] || talks[selected]?.geo[0];
 }
 
 export default function TourGlobe({ talks, selected, focusedGeo = 0, activationKey = 0, onSelect, selectLabel, statusLabel, ariaPrefix }) {
-  const initial = venueAt(talks, selected, focusedGeo);
+  const initial = venueAt(talks, selected, focusedGeo) || {lat: 10, lon: -69};
   const [view, setView] = useState({ lon: initial.lon, lat: initial.lat });
   const [dragging, setDragging] = useState(false);
   const viewRef = useRef(view);
   const dragRef = useRef(null);
+  const surface = useRef(null);
+  const flight = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const reduced=useReducedMotion();
 
   const commitView = (next) => {
     viewRef.current = next;
     setView(next);
   };
 
-  useEffect(() => { viewRef.current = view; }, [view]);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(surface.current);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const destination = venueAt(talks, selected, focusedGeo);
+    flight.current = null;
+    if (!destination) return;
     const start = viewRef.current;
-    const target = { lon: destination.lon, lat: clamp(destination.lat, -70, 70) };
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      commitView(target);
-      return undefined;
+    const delta = shortestAngle(start.lon, destination.lon);
+    const lat = clamp(destination.lat, -70, 70);
+    if (reduced) {
+      commitView({ lon: destination.lon, lat });
+    } else if (delta || lat !== start.lat) {
+      flight.current = { start, delta, lat, started: performance.now() };
     }
+  }, [activationKey, focusedGeo, selected, talks, reduced]);
 
-    const lonDelta = shortestAngle(start.lon, target.lon);
-    const started = performance.now();
-    let frame;
-    const rotate = (now) => {
-      const progress = Math.min((now - started) / 720, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      commitView({
-        lon: start.lon + lonDelta * eased,
-        lat: start.lat + (target.lat - start.lat) * eased,
-      });
-      if (progress < 1) frame = requestAnimationFrame(rotate);
+  // A single clock owns both the trip to a marker and the three-minute orbit.
+  useEffect(() => {
+    if (!visible || reduced || dragging) return;
+    let frame, last = performance.now(), resume = last;
+    const rotate = now => {
+      const dt = Math.min(64, Math.max(0, now - last));
+      last = now;
+      const trip = flight.current;
+      if (trip) {
+        const progress = clamp((now - trip.started) / 720, 0, 1);
+        const eased = 1 - (1 - progress) ** 3;
+        commitView({
+          lon: trip.start.lon + trip.delta * eased,
+          lat: trip.start.lat + (trip.lat - trip.start.lat) * eased,
+        });
+        if (progress === 1) {
+          flight.current = null;
+          resume = now;
+        }
+      } else if (!surface.current.querySelector(".globe-marker:focus-visible")) {
+        const speed = 2 * clamp((now - resume) / 500, 0, 1);
+        const {lon, lat} = viewRef.current;
+        commitView({ lon: (lon + speed * dt / 1000 + 540) % 360 - 180, lat });
+      }
+      frame = requestAnimationFrame(rotate);
     };
     frame = requestAnimationFrame(rotate);
     return () => cancelAnimationFrame(frame);
-  }, [focusedGeo, selected, talks]);
+  }, [visible, reduced, dragging]);
 
-  const geometry = useMemo(() => {
-    // Natural Earth 1:110m land is bundled locally (public domain). D3 performs
-    // the orthographic projection and true horizon clipping on every rotation.
-    const projection = geoOrthographic()
-      .translate([CX, CY])
-      .scale(R)
-      .rotate([-view.lon, -view.lat, 0])
-      .clipAngle(90)
-      .precision(0.45);
-    const path = geoPath(projection);
-    const locationMap = new Map();
-
-    talks.forEach((talk, talkIndex) => talk.geo.forEach((point, geoIndex) => {
-      const key = `${point.lat}:${point.lon}`;
-      const location = locationMap.get(key) || { ...point, appearances: [] };
-      location.appearances.push({ talkIndex, geoIndex });
-      locationMap.set(key, location);
+  const venues = useMemo(()=>{
+    const byLocation=new Map();
+    talks.forEach((talk,talkIndex)=>talk.geo.forEach((point,geoIndex)=>{
+      const key=point.lat+":"+point.lon;
+      if(!byLocation.has(key))byLocation.set(key,{...point,appearances:[]});
+      byLocation.get(key).appearances.push({talkIndex,geoIndex});
     }));
-
+    return [...byLocation.values()];
+  },[talks]);
+  const geometry = useMemo(() => {
+    const projection=geoOrthographic().translate([CX,CY]).scale(R)
+      .rotate([-view.lon,-view.lat,0]).clipAngle(90).precision(.45);
+    const path=geoPath(projection);
     const center = [view.lon, view.lat];
-    const locations = [...locationMap.values()].flatMap((location) => {
+    const locations = venues.flatMap((location) => {
       if (geoDistance(center, [location.lon, location.lat]) >= Math.PI / 2 - 0.008) return [];
       const projected = projection([location.lon, location.lat]);
       if (!projected) return [];
@@ -90,11 +115,11 @@ export default function TourGlobe({ talks, selected, focusedGeo = 0, activationK
 
     return {
       sphere: path(SPHERE),
-      graticule: path(geoGraticule10()),
+      graticule: path(GRID),
       land: path(WORLD_LAND),
       locations,
     };
-  }, [focusedGeo, selected, talks, view]);
+  }, [focusedGeo, selected, venues, view]);
 
   const activeVenue = venueAt(talks, selected, focusedGeo);
 
@@ -111,6 +136,7 @@ export default function TourGlobe({ talks, selected, focusedGeo = 0, activationK
 
   const onPointerDown = (event) => {
     if (event.button !== 0) return;
+    flight.current = null;
     event.currentTarget.setPointerCapture(event.pointerId);
     dragRef.current = { x: event.clientX, y: event.clientY, view: viewRef.current };
     setDragging(true);
@@ -133,16 +159,24 @@ export default function TourGlobe({ talks, selected, focusedGeo = 0, activationK
   };
 
   return (
-    <div className={`tour-globe ${dragging ? "dragging" : ""}`} aria-label={`${ariaPrefix} ${activeVenue.label}`}>
+    <div className={`tour-globe ${dragging ? "dragging" : ""}`} role="group" aria-label={activeVenue ? `${ariaPrefix} ${activeVenue.label}` : talks[selected].name}>
       <svg
-        viewBox="0 0 520 520"
-        role="img"
+        ref={surface}
+        viewBox="18 18 484 484"
+        role="group" aria-label={selectLabel}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
       >
         <defs>
+          <radialGradient id="oceans" cx="32%" cy="23%" r="80%">
+            <stop stopColor="#105372"/><stop offset=".57" stopColor="#062a4a"/><stop offset=".96" stopColor="#011323"/><stop offset="1" stopColor="#0d636c"/>
+          </radialGradient>
+          <radialGradient id="continents" cx="39%" cy="28%" r="80%">
+            <stop stopColor="#8af9dc"/><stop offset=".55" stopColor="#36c8bc"/><stop offset="1" stopColor="#0d636b"/>
+          </radialGradient>
           <radialGradient id="globe-shell" cx="34%" cy="26%" r="76%">
             <stop offset="0" stopColor="currentColor" stopOpacity=".2" />
             <stop offset=".62" stopColor="currentColor" stopOpacity=".045" />
@@ -166,6 +200,7 @@ export default function TourGlobe({ talks, selected, focusedGeo = 0, activationK
 
         <circle className="globe-halo outer" cx={CX} cy={CY} r={R + 31} />
         <circle className="globe-halo inner" cx={CX} cy={CY} r={R + 18} />
+        <circle className="sea-depth" cx={CX} cy={CY} r={R} fill="url(#oceans)" />
         <path className="globe-shell" d={geometry.sphere} fill="url(#globe-shell)" />
         <g clipPath="url(#globe-clip)">
           <path className="globe-grid" d={geometry.graticule} />
@@ -196,7 +231,7 @@ export default function TourGlobe({ talks, selected, focusedGeo = 0, activationK
               transform={`translate(${point.x} ${point.y})`}
               role="button"
               tabIndex="0"
-              aria-label={`${selectLabel}: ${point.label}`}
+              aria-label={`${point.label}${point.active ? " "+statusLabel : ""}${point.appearances.length>1 ? " ×"+point.appearances.length : ""} · ${selectLabel}`}
               aria-pressed={point.active}
               onPointerDown={(event) => event.stopPropagation()}
               onClick={() => selectLocation(point)}
@@ -217,7 +252,7 @@ export default function TourGlobe({ talks, selected, focusedGeo = 0, activationK
               )}
               <circle className="pulse" r={point.active ? 10 : 7} />
               <circle className="node" r={point.active ? 5.5 : 4} />
-              <rect className="marker-label-bg" x={labelX} y={labelY} width={labelWidth} height={labelHeight} />
+              <rect rx="7" className="marker-label-bg" x={labelX} y={labelY} width={labelWidth} height={labelHeight} />
               <text x={placeLeft ? labelX + labelWidth - 9 : labelX + 9} y={point.active ? labelY + 14 : labelY + 12} textAnchor={placeLeft ? "end" : "start"}>{point.label}</text>
               {point.active && <text className="marker-status" x={placeLeft ? labelX + labelWidth - 9 : labelX + 9} y={labelY + 26} textAnchor={placeLeft ? "end" : "start"}>{statusLabel}</text>}
               {point.appearances.length > 1 && <text className="marker-count" x={placeLeft ? 14 : -14} y="16" textAnchor={placeLeft ? "start" : "end"}>×{point.appearances.length}</text>}
@@ -225,11 +260,11 @@ export default function TourGlobe({ talks, selected, focusedGeo = 0, activationK
           );
         })}
       </svg>
-      <div className="globe-readout mono">
+      {activeVenue && <div className="globe-readout mono">
         <span>LAT {activeVenue.lat.toFixed(2)}°</span>
         <span>LON {activeVenue.lon.toFixed(2)}°</span>
         <b>{statusLabel} / {activeVenue.label} · {talks[selected].code}</b>
-      </div>
+      </div>}
     </div>
   );
 }

@@ -1,0 +1,94 @@
+{
+  "0vas/quadrant-dev-prompt-engineering": {
+    "language": null,
+    "topics": [
+      "llm",
+      "prompt-engineering",
+      "prompt-learning",
+      "prompt-patterns",
+      "prompts"
+    ],
+    "license": "MIT",
+    "year": "2024"
+  },
+  "0vas/migrator-azdevops-wiki-to-github": {
+    "language": "Shell",
+    "topics": [
+      "automation",
+      "azure-devops-wiki",
+      "bash",
+      "documentation",
+      "github-wiki",
+      "migration"
+    ],
+    "license": "MIT",
+    "year": "2025"
+  },
+  "0vas/enterprise-repository-bridge": {
+    "language": "Shell",
+    "topics": [],
+    "license": "MIT",
+    "year": "2025"
+  },
+  "0vas/repomigrator-to-github": {
+    "language": "Shell",
+    "topics": [
+      "migrated",
+      "migrated-from-azure-devops",
+      "migrated-from-bitbucket",
+      "migrated-from-gitlab",
+      "migration-tool"
+    ],
+    "license": null,
+    "year": "2025"
+  },
+  "0vas/simple-sync-repo": {
+    "language": null,
+    "topics": [],
+    "license": "MIT",
+    "year": "2025"
+  },
+  "0vas/slAIdes": {
+    "language": "HTML",
+    "topics": [],
+    "license": "MIT",
+    "year": "2026"
+  },
+  "0vas/hyperion": {
+    "language": "TypeScript",
+    "topics": [],
+    "license": "MIT",
+    "year": "2026"
+  },
+  "0vas/shadowclick": {
+    "language": "TypeScript",
+    "topics": [
+      "collaboration",
+      "desktop-app",
+      "electron",
+      "golang",
+      "linux",
+      "macos",
+      "mobile-web",
+      "presentation-remote",
+      "presentation-tools",
+      "presentations",
+      "qr-code",
+      "react",
+      "remote-clicker",
+      "remote-control",
+      "slide-clicker",
+      "typescript",
+      "webrtc",
+      "windows"
+    ],
+    "license": "MIT",
+    "year": "2026"
+  },
+  "platform-engineering-peru/platform-engineering-web": {
+    "language": "TypeScript",
+    "topics": [],
+    "license": null,
+    "year": "2026"
+  }
+}

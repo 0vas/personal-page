@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import TourPreview, { TalkPoster } from "./TourPreview";
 import { Icon, Photo } from "../components/Icons.jsx";
 import CountryFlag from "../components/CountryFlag.jsx";
 import { TALKS, LINKS } from "../data/content.js";
@@ -9,7 +10,13 @@ const TourGlobe = lazy(() => import("../components/TourGlobe.jsx"));
 export default function Speaking({ lang }) {
   const S = STRINGS[lang].speaking;
   const rosterRef = useRef(null);
-  const [selection, setSelection] = useState({ talkIndex: 0, geoIndex: 0, activationKey: 0 });
+  const [selection, setSelection] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("talk");
+    const overview = !slug && (params.get("tour") || "seasons") === "seasons" &&
+      !["focus","duo"].includes(params.get("layout"));
+    return {talkIndex: Math.max(0,TALKS.findIndex(talk=>talk.slug===slug)), geoIndex:overview ? null : 0, activationKey:0};
+  });
   const { talkIndex: sel, geoIndex, activationKey } = selection;
   const talk = TALKS[sel];
   const indexLabel = (value) => String(value).padStart(2, "0");
@@ -30,6 +37,11 @@ export default function Speaking({ lang }) {
     if (activeRect.top < rosterRect.top) roster.scrollTop -= rosterRect.top - activeRect.top;
     else if (activeRect.bottom > rosterRect.bottom) roster.scrollTop += activeRect.bottom - rosterRect.bottom;
   }, [sel]);
+
+  const preview = new URLSearchParams(window.location.search).get("tour") || "seasons";
+  if (preview === "seasons" || preview === "atlas" || preview === "agenda") {
+    return <TourPreview {...{preview, lang, years, sel, geoIndex, activationKey, selectMission, TourGlobe}}/>;
+  }
 
   return (
     <div className="screen-inner speaking-v tour-console">
@@ -57,10 +69,12 @@ export default function Speaking({ lang }) {
         <section className="mission-panel mission-reel brk">
           <div className="mission-focus">
             <div className="mission-media mission-media-enter" key={talk.slug}>
+              {talk.poster ? <TalkPoster talk={talk}/> : <>
               <Photo base={`/assets/talks/${talk.slug}`} className="mission-photo-ambient" />
               <div className="mission-photo-stage">
                 <Photo base={`/assets/talks/${talk.slug}`} className="mission-photo-primary" />
               </div>
+              </>}
               <div className="mission-photo-shade" />
               <span className="mission-code mono">{talk.code}</span>
               <span className="mission-position mono">
@@ -70,13 +84,13 @@ export default function Speaking({ lang }) {
             </div>
 
             <div className="mission-copy" key={`${talk.slug}-${lang}`}>
-              <div className="mission-eyebrow mono"><span>{S.selectedMission}</span><b>{talk.year}</b></div>
+              <div className="mission-eyebrow mono"><span>{S.selectedMission}</span><b>{talk.date || talk.year}</b></div>
               <h2>{talk.name}</h2>
               <h3>“{talk.title}”</h3>
               <p>{L(talk.desc, lang)}</p>
               {talk.url && (
                 <a className="mission-link mono" href={talk.url} target="_blank" rel="noopener noreferrer">
-                  {talk.broadcast ? S.channel : S.event} <Icon id="ext" size={11} />
+                  {talk.poster ? (lang==="es"?"Ver charla":"Watch talk") : talk.broadcast ? S.channel : S.event} <Icon id="ext" size={11} />
                 </a>
               )}
             </div>

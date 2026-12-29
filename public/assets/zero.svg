@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>0vas · Órbita</title>
+<defs><linearGradient id="a" x2=".9" y2=".58"><stop stop-color="#008c94"/><stop offset=".54" stop-color="#36eed2"/><stop offset="1" stop-color="#35a6ef"/></linearGradient></defs>
+<circle cx="30" cy="30" r="21.5" fill="none" stroke="url(#a)" stroke-width="13"/>
+<circle cx="52" cy="53" r="8" fill="#8769ff"/></svg>

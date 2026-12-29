@@ -25,21 +25,21 @@ export const ROLES = {
     "DEVSECOPS ARCHITECT",
     "INTERNATIONAL SPEAKER",
     "DEVOPS INSTITUTE AMBASSADOR",
-    "AI & ROBOTICS RESEARCHER",
+    "AI ENGINEER",
   ],
   es: [
     "INGENIERÍA DE PLATAFORMAS",
     "ARQUITECTO DEVSECOPS",
     "SPEAKER INTERNACIONAL",
     "EMBAJADOR DEL DEVOPS INSTITUTE",
-    "INVESTIGADOR EN IA Y ROBÓTICA",
+    "INGENIERO EN IA",
   ],
 };
 
 export const READOUTS = [
   { value: 5, suffix: "+", label: { en: "YEARS EXPERIENCE", es: "AÑOS DE EXPERIENCIA" } },
   { value: 62, suffix: "", label: { en: "CERTIFICATIONS", es: "CERTIFICACIONES" } },
-  { value: 11, suffix: "", label: { en: "CONFERENCE TALKS", es: "CHARLAS" } },
+  { value: 12, suffix: "", label: { en: "CONFERENCE TALKS", es: "CHARLAS" } },
   { value: 8000, suffix: "+", label: { en: "DEVELOPERS REACHED", es: "DESARROLLADORES ALCANZADOS" } },
   { value: 1, prefix: "$", suffix: "M+", label: { en: "DOCUMENTED SAVINGS", es: "AHORROS DOCUMENTADOS" } },
 ];
@@ -50,8 +50,8 @@ export const PROFILE = {
     es: "MODELO 0VAS — OPERATIVO REGISTRADO · LIMA, PERÚ · CIP 386940",
   },
   lede: {
-    en: "Systems Engineer — top of class, GPA 4.0 — scaling DevSecOps through platform engineering, site reliability and forward-deployed work beside the teams who run it. DevOps Institute Ambassador, in English and Spanish, with talks across Latin America, Europe, the US and Asia.",
-    es: "Ingeniero de Sistemas — primer puesto, GPA 4.0 — escala DevSecOps mediante ingeniería de plataformas, site reliability y trabajo forward deployed junto a los equipos que lo operan. Embajador del DevOps Institute, en inglés y español, con charlas en Latinoamérica, Europa, EE. UU. y Asia.",
+    en: "At Cobre, I work with engineering teams to detect and resolve production issues. I combine platform engineering, site reliability and applied AI in a forward-deployed role. I work in English and Spanish.",
+    es: "En Cobre ayudo a los equipos a detectar y resolver problemas en producción. Combino ingeniería de plataformas, site reliability e IA aplicada en mi rol de Forward Deployed Engineer. Trabajo en inglés y español.",
   },
 };
 
@@ -80,8 +80,8 @@ export const BIO = [
   {
     index: "04",
     body: {
-      en: "Official DevOps Institute Ambassador and speaker across Latin America, the US, Europe and Asia. I research AI for humanoid robotics and taught software at UNI for more than four years. Video games came first — they are the origin of this interface.",
-      es: "Embajador Oficial del DevOps Institute y speaker en Latinoamérica, EE. UU., Europa y Asia. Investigo IA para robótica humanoide y enseñé software más de cuatro años en la UNI. Los videojuegos vinieron antes — de ahí nace esta interfaz.",
+      en: "I co-founded Platform Engineering Perú and collaborated on research at UNI’s AI and Robotics Lab. I’ve given more than 10 talks as an international speaker. I’m an Official DevOps Institute Ambassador.",
+      es: "Soy uno de los fundadores de Platform Engineering Perú. Fui colaborador de investigación en el Laboratorio de IA y Robótica de la UNI. Soy speaker internacional con más de 10 ponencias y Embajador Oficial del DevOps Institute.",
     },
   },
 ];
@@ -252,11 +252,9 @@ export const CAREER_DETAILS = {
   ailab: {
     logo: "ailab",
     title: { en: "Research Collaborator", es: "Colaborador de Investigación" },
-    org: { en: "AI & ROBOTICS LAB — LIMA", es: "LABORATORIO DE IA Y ROBÓTICA — LIMA" },
-    date: { en: "AUG 2024 — PRESENT", es: "AGO 2024 — PRESENTE" },
-    status: { en: "ACTIVE", es: "ACTIVO" },
+    org: { en: "AI & ROBOTICS LAB — UNI", es: "LABORATORIO DE IA Y ROBÓTICA — UNI" },
+    date: { en: "STARTED AUG 2024", es: "INICIO · AGO 2024" },
     notes: [
-      { en: "Lead a three-student team exploring AI applications for humanoid robotics.", es: "Lidera un equipo de tres estudiantes explorando aplicaciones de IA para robótica humanoide." },
       { en: "Built a conversational interaction system using LangChain, LLM APIs, RAG pipelines and custom models — training costs reduced ~100% with open-source tooling and free-tier cloud.", es: "Construyó un sistema de interacción conversacional con LangChain, APIs de LLM, pipelines RAG y modelos propios — costos de entrenamiento reducidos ~100% con herramientas open source y nube gratuita." },
     ],
     keys: [
@@ -277,17 +275,18 @@ export const CAREER_DETAILS = {
   },
   platformpe: {
     logo: "platformengineering",
-    title: { en: "Founder", es: "Fundador" },
+    logoSrc: "/assets/orgs/platformengineering.png",
+    title: { en: "Co-founder", es: "Cofundador" },
     org: "PLATFORM ENGINEERING PERÚ",
     date: { en: "SEP 2026 — PRESENT", es: "SEP 2026 — PRESENTE" },
     status: { en: "ACTIVE", es: "ACTIVO" },
     site: "https://platformengineering.pe/en/",
     notes: [
-      { en: "Founded Platform Engineering Perú and builds its public site.", es: "Fundó Platform Engineering Perú y construye su sitio público." },
+      { en: "Co-founded Platform Engineering Perú and built its website.", es: "Es uno de los fundadores de Platform Engineering Perú y desarrolló su sitio web." },
       { en: "Repository: platform-engineering-peru/platform-engineering-web.", es: "Repositorio: platform-engineering-peru/platform-engineering-web." },
     ],
     keys: [
-      { en: "Founder", es: "Fundador" },
+      { en: "Co-founder", es: "Cofundador" },
       { en: "Community site", es: "Sitio de la comunidad" },
     ],
   },
@@ -348,6 +347,26 @@ export const CAREER_KIND = {
 /* ---------- speaking (real talk titles) ---------- */
 
 export const TALKS = [
+  {
+    slug: "innersource-summit-2026", code: "ISC·26", name: "InnerSource Summit", year: "2026",
+    date: "2026-11-12", broadcast: true, virtual: true,
+    countryCodes: ["US","JP","DE"], flag: "🇺🇸🇯🇵🇩🇪",
+    // Approximate country anchors for the virtual broadcast, not host cities.
+    geo: [
+      {country:"US",scope:"country",lat:39.8,lon:-98.6,label:"USA"},
+      {country:"JP",scope:"country",lat:36.2,lon:138.25,label:"JAPAN"},
+      {country:"DE",scope:"country",lat:51.16,lon:10.45,label:"GERMANY"},
+    ],
+    where: { en: "Virtual · USA, Japan and Germany", es: "Virtual · EE. UU., Japón y Alemania" },
+    title: "GitOps in InnerSource: A Roadmap for Enterprise Infrastructure Governance",
+    desc: {
+      en: "With Juan David Arguello Plata, I discussed how GitOps and InnerSource can help teams govern enterprise infrastructure together.",
+      es: "Junto a Juan David Arguello Plata, presenté cómo combinar GitOps e InnerSource para que distintos equipos participen en el gobierno de la infraestructura empresarial.",
+    },
+    url: "https://www.youtube.com/watch?v=O9iAMZkk0qA",
+    program: "https://innersourcecommons.org/list-events/innersource-summit-2026/",
+    poster: "https://i.ytimg.com/vi/O9iAMZkk0qA/hqdefault.jpg",
+  },
   {
     slug: "f13-code-summit-2026", code: "F13·LIM", name: "F13 Code Summit", year: "2026",
     countryCodes: ["PE"],
@@ -561,11 +580,22 @@ export const PROJECTS = [
     shortName: { en: "PLATFORM PE", es: "PLATFORM PE" }, visual: "platform", tech: ["ASTRO", "COMMUNITY", "WEB"],
     name: "platform-engineering-web",
     desc: {
-      en: "Public site of Platform Engineering Perú, the community Oscar founded. Built with Astro and published at platformengineering.pe.",
-      es: "Sitio público de Platform Engineering Perú, la comunidad que fundó Oscar. Hecho con Astro y publicado en platformengineering.pe.",
+      en: "Public site of Platform Engineering Perú, the community Oscar co-founded. Built with Astro and published at platformengineering.pe.",
+      es: "Sitio público de Platform Engineering Perú, la comunidad que cofundó Oscar. Hecho con Astro y publicado en platformengineering.pe.",
     },
     url: "https://platformengineering.pe/en/",
     repo: "https://github.com/platform-engineering-peru/platform-engineering-web",
+  },
+  {
+    id: "PRJ-09", name: "ShadowClick", visual: "remote",
+    shortName: { en:"ShadowClick", es:"ShadowClick" },
+    tag: { en:"PRESENTATIONS", es:"PRESENTACIONES" },
+    lang:"TYPESCRIPT", langColor:"#9561f4", tech:["TYPESCRIPT","ELECTRON","QR"],
+    desc:{
+      es:"Hasta 15 ponentes pueden pasar las diapositivas desde su navegador. Solo tienen que escanear un código QR.",
+      en:"Up to 15 speakers can advance slides from their browsers by scanning a QR code."
+    },
+    url:"https://shadowclick.0vas.com/", repo:"https://github.com/0vas/shadowclick",
   },
 ];
 
@@ -599,11 +629,11 @@ export const EDUCATION = [
   },
   {
     idx: "A-03", logo: "hanyang",
-    title: { en: "B.Eng. AI Engineering", es: "Ingeniería de IA" },
-    org: { en: "Hanyang Cyber University, South Korea", es: "Universidad Cibernética Hanyang, Corea del Sur" },
-    meta: { en: "IN PROGRESS · EXPECTED 2027", es: "EN CURSO · PREVISTA 2027" },
+    title: { en: "B.Eng. in Artificial Intelligence", es: "Ingeniería en Inteligencia Artificial (B.Eng.)" },
+    org: { en: "Hanyang Cyber University (HYCU), South Korea", es: "Hanyang Cyber University (HYCU), Corea del Sur" },
+    meta: { en: "DEGREE AWARDED", es: "GRADO OBTENIDO" },
     notes: [
-      { en: "Second degree focused on artificial intelligence, pursued while working full-time.", es: "Segunda carrera enfocada en inteligencia artificial, cursada mientras trabaja a tiempo completo." },
+      { en: "Earned a second engineering degree while working full-time.", es: "Completó su segunda carrera de ingeniería mientras trabajaba a tiempo completo." },
     ],
   },
 ];

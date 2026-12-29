@@ -1,3 +1,4 @@
+import {useReducedMotion} from "../hooks/motionPreference";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -24,11 +25,12 @@ export function Reveal({ children, delay = 0, className, style }) {
 
 /* typing rotation */
 export function useTyped(words, { type = 46, erase = 22, hold = 2200, gap = 420 } = {}) {
+  const reduced=useReducedMotion();
   const [text, setText] = useState(() => words[0] || "");
   useEffect(() => {
     const first = words[0] || "";
     setText(first);
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || words.length < 2) return undefined;
+    if (reduced || words.length < 2) return undefined;
 
     let wi = 0, ci = first.length, del = true, t;
     const step = () => {
@@ -45,7 +47,7 @@ export function useTyped(words, { type = 46, erase = 22, hold = 2200, gap = 420 
     };
     t = setTimeout(step, hold);
     return () => clearTimeout(t);
-  }, [words, type, erase, hold, gap]);
+  }, [reduced, words, type, erase, hold, gap]);
   return text;
 }
 

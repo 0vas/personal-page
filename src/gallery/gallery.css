@@ -1,0 +1,75 @@
+.screen:has(.visual-panel){padding:0!important;overflow:hidden}
+.visual-panel{display:block;width:100%;height:100%;border:0}
+.records{display:grid;grid-template-columns:43% 50%;justify-content:space-between;max-width:1380px;margin:auto;align-items:start;font:400 17px/1.4 var(--f-reading);color:var(--ink)}
+.job-record{position:sticky;top:0;max-height:calc(100svh - 260px);overflow:auto;scrollbar-width:thin;padding:3vh 2% 24px 0;align-self:start}
+.job-record[data-open=false]{padding-top:9vh}
+.job-record h2{font:600 clamp(38px,4.6vw,75px)/1.03 var(--f-display);letter-spacing:-.055em;margin:19px 0 14px;text-wrap:balance}
+.job-record em,.job-record h3{font-style:normal;color:var(--accent)}
+.job-record h3{font:540 clamp(19px,1.6vw,28px)/1.15 var(--f-display);margin-bottom:20px}
+.job-record p,.job-record ul{color:var(--dim);max-width:43ch}
+.job-record p{font-size:clamp(17px,1.55vw,23px)}
+.job-record ul{padding-left:1em;margin:0 0 20px}
+.job-record li{margin-bottom:10px}
+.job-record li::marker{color:var(--accent)}
+.record-top,.record-list,.record-tags{display:flex;align-items:center;gap:8px}
+.record-tags{flex-wrap:wrap}
+.record-tags span{padding:4px 10px;border:1px solid var(--line-soft);font-size:14px;border-radius:8px}
+.job-record small{font:500 11px/1.4 var(--f-mono);letter-spacing:.09em;color:var(--accent);text-transform:uppercase}
+.record-top{justify-content:space-between}
+.record-top button,.record-list{border:1px solid var(--line);border-radius:32px;padding:9px;cursor:pointer;color:var(--ink);background:var(--panel)}
+.record-list{padding:10px 17px;margin:24px 0 16px;font:530 15px var(--f-reading)}
+.record-top button{
+ flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;
+ padding:0;border-radius:50%;line-height:0;color:var(--dim)
+}
+.record-top button svg{display:block}
+.record-top button:hover,.record-list:hover{color:var(--accent)}
+.record-stack{overflow:visible}
+/* Keep the double-width cqw reference inside the page. Only the rail
+   should receive input, leaving the adjacent details panel interactive. */
+.jobs{width:200%;margin-left:-100%;container-type:inline-size;pointer-events:none}
+.jobs .badge-rail{margin-left:50%;pointer-events:auto}
+.jobs .hanger:has(.hit:hover) .obverse{outline:2px solid var(--accent);outline-offset:2px}
+.jobs .hanger:has(.hit[aria-pressed=true]) .reverse{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:780px){
+ .records{display:block}
+ .job-record[data-open=false]{padding:0;position:static}
+ .job-record h2{font-size:31px;margin:10px 0}
+ .job-record[data-open=false] p{font-size:16px}
+ .job-record[data-open=true]{position:fixed;inset:auto 0 0;max-height:49svh;padding:16px 22px 30px;background:var(--panel-solid);border-radius:22px 22px 0 0;box-shadow:0 -16px 40px #00142644;z-index:30}
+ .stage:has(.job-record[data-open=true]){z-index:50}
+ .record-top{position:sticky;top:-16px;background:var(--panel-solid);padding:5px 0}
+ .record-list{margin:12px 0}
+}
+
+.record-top .current-period,.tl-item.active .tl-date-col .tl-date{
+ display:inline-flex;align-items:center;gap:7px;border-radius:20px;
+ background:color-mix(in srgb,var(--accent) 9%,var(--panel-solid));color:var(--ink);border:1px solid var(--line);
+ padding:5px 10px;letter-spacing:.03em;font-weight:600
+}
+.tl-item.active .tl-body{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+
+/* Only the viewport clips the moving badges. Leave room for fixed controls at rest. */
+.screen:has(.records){
+ --dock-gap:86px;
+ position:absolute;inset:0;overflow-anchor:none;
+ padding-block:var(--stage-top) var(--dock-gap);
+ scroll-padding-block:var(--stage-top) var(--dock-gap);
+ scroll-snap-type:none
+}
+@media(max-width:980px){
+ .screen:has(.records){--dock-gap:calc(110px + env(safe-area-inset-bottom))}
+}
+.records .badge-rail{display:grid;row-gap:max(var(--stage-top),calc(50dvh - 23cqw + 48px))}
+.records .badge-rail{padding-bottom:max(0px,calc((var(--page) - 46cqw) / 2))}
+@media(max-width:780px){
+ .records .badge-pair:first-child{margin-bottom:calc(var(--intro-height) / 2)}
+}
+.records .record-stack{width:min(94%,calc((var(--page) - 24px) * 1.14));justify-self:center;padding-top:14px}
+@media(max-width:780px){
+ .records .record-stack{margin-inline:auto;width:min(92%,calc((var(--page) - var(--intro-height) - 14px) * 1.18 + 8px));min-width:min(220px,92%)}
+ .records .record-stack[data-selected=true]{padding-top:calc(var(--intro-height) + 14px);padding-bottom:49svh}
+ .records .job-record[data-open=false]{max-height:none}
+ .records .job-record[data-open=false] .record-list{margin:6px 0}
+ .records .job-record[data-open=false] h2{margin:4px 0}
+}

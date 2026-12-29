@@ -3,6 +3,62 @@
 Design/content criteria, encoded as executable tests in `src/__tests__/`.
 Run `npm test` after every change; every box must stay green before shipping.
 
+## Local gallery preview
+
+- The favicon is the Orbit O with a purple dot at the lower right, a 32px PNG fallback and a 180px Apple touch icon.
+
+- The upper controls show a translation icon and chevron. The menu offers Español and English. Keep only section links in the bottom dock. Keep the upper frame stable and position the expertise deep link before the Profile snapshot.
+- Education offsets its background 17% to the right above 980px. Keep mobile framing unchanged.
+
+- Profile and Projects have no portrait backgrounds. Studio restores the five rotating roles below the name with a static first role for reduced motion.
+
+- The globe keeps the same diameter and center across years and talks at a given viewport size.
+
+- Contact folds a luminous surface through two pulses, opens it into a wave and traces the card before printing the identity and QR. The 7.2 second sequence plays once per session or on replay. Reduced motion shows the finished card immediately.
+- Only the backdrop crossfades. Headings, copy, objects and controls exit before their successors enter. Keep the dock fixed. The upper toolbar toggles reduced motion and follows the OS by default. Open CDs show local GitHub metadata, omitting missing fields and linking published topics.
+- Career uses native vertical scrolling with four pairs, each on its own horizontal cord. The scroll viewport extends edge to edge. Rows settle between the header and dock without transforms or fading. The newer role is on the left. Current roles keep the light printed credential and share only the iridescent texture with Contact. The texture follows the swing and stays still in reduced motion. The status is plain text with a teal dot. Projects keeps closed cases inside the camera and indicates keyboard focus on the position counter.
+
+- Clicking an exposed CD opens its primary project link in a new tab, falling back to GitHub. The lid closes the case. Dragging does not navigate.
+
+- Each CD has a project-specific printed face, transparent hub and a separate reflective pass. Reduced motion keeps the print upright and disables tracking. Original abstract marks are used on discs 01–05.
+- CD logo sources, unchanged: [slAIdes](https://github.com/0vas/slAIdes/blob/HEAD/shelf/logo.svg), [Hyperion](https://0vas.github.io/hyperion/brand/hyperion-titan.png), [Platform Engineering Perú](https://platformengineering.pe/brand/official/mark.png), [ShadowClick](https://github.com/0vas/shadowclick/blob/HEAD/public/mark.svg).
+
+- Community frames the Agile Summit presenter between the text and artwork on desktop and alongside the artwork on narrow screens.
+
+- On desktop the education photo shifts right by 5% of the viewport. Mobile keeps the original crop.
+
+- Education opens on Studies by default. Academic activities displays Nixvoid, Game Devs UNI and ACM — FIIS UNI in Spanish and English, with full descriptions accessible on phones.
+
+- In the academic collection, a foil shield identifies UNI honors. MIT dates and HYCU degree status use separate icons. Featured credentials echo the foil edge. Profile uses a single framed portrait and an interactive four-card folder. Secondary activities use a list.
+
+- Opening the main Speaking view or filtering by year previews the first talk without flying to a venue. All talks remain listed, with the current selection marked. A vertical row of flag buttons beside the globe shows location names on hover or keyboard focus. The annual location picker deduplicates coordinates and excludes global broadcasts.
+
+- In the desktop photo tour, all events sit below the globe. The selected photo fits the remaining space without cropping and the summary opens inside the card.
+
+- Contact uses a subtle pointer-responsive reflection behind the full-opacity particle ribbon, profile portrait and transparent vCard QR with an iridescent fill and a moving white highlight confined to the modules. Activating the QR opens a larger navy code on a light ground with the same payload. Touch releases fade to rest. Reduced motion disables tilt and tracking.
+
+- Studio pairs the original four-card bio deck with six animated skill layers and 35 technology labels. Arrow keys, Home and End switch tabs. ?section=expertise opens this section directly.
+
+- The main speaking view keeps complete photographs in frame with controls above, a modal viewer and touch and keyboard dismissal.
+
+- Speaking anchors the stage photo at the bottom. Career uses the status field to mark current jobs on both sides, the detail panel and timeline.
+
+- The visible globe rotates at 2 degrees per second. Direct manipulation interrupts rotation. Orbit resumes after drag or venue selection and stops for reduced motion.
+- Speaking compares ?layout=duo and ?layout=focus. Both keep year and talk navigation and use unoverlaid images. Focus toggles the globe and photo on mobile.
+- Optional ?compare=1 lets visitors switch backgrounds in place. The bg parameter accepts original, ink, tide or film. V17 layers photographs beneath the section treatments and defaults to tide on Profile and Contact, film on Career and Education and ink elsewhere. Studio and Seasons are the defaults. Seasons shows one year at a time and links physical talks to the globe. Mobile uses two rows of four destinations, a search-first registry and an on-demand category map. Use foil engravings on book covers and original full-color logos in the detail panel. Projects offers Wave, Shelf and Arc. Contact ends with the ribbon. Use ?home=classic&tour=classic&bg=original to inspect legacy variants. These local defaults supersede older descriptions below. The wave stays still with reduced motion enabled.
+- The Studio home features the current Cobre role, a swipeable photo gallery linking to individual talks, and direct navigation via experience, talks and certifications. The classic home remains available.
+- Certifications keeps the nine-category radial atlas, filters the registry by name, category, issuer, level or year, shows a selected credential in the hub and offers a keyboard-accessible shortcut to the five highlights.
+- Education uses engraved marks on covers and the original full-color logos in details.
+- Career badges can swing across the column boundary during drag and release while the detail panel remains interactive.
+- Community uses four glass interpretations of the original logos. Projects prints names on all nine sleeves, enlarges the selected case and keeps metadata beside the collection.
+
+- [x] Floating eight-section dock with active marker, tactile light/dark switch, and five optional accent palettes. Changes honor reduced motion and cancel the previous particle animation.
+
+- [x] Education defaults to three illuminated academic volumes. Select a book to zoom in, use arrows to switch, and Escape to return. The previous library and list remain available via ?concept=books and ?concept=list. Contact shows the QR card, vCard and PDF download buttons. Only Contact offers the CV.
+
+- [x] Career opens with eight vertically arranged badges, with a pinned detail panel on the left (bottom sheet on phones) on activation, and keeps the full timeline available.
+- [x] Community opens the four-item glass gallery. Roles use at least 18px above the heading and 12px in desktop selectors. Projects opens the nine-case 3D collection at ShadowClick in Wave by default, with illustrated sleeves, bilingual summaries and technology credits revealed only on opening a case. Projects, Education and Contact preserve photographic backdrops. It supports Wave, Shelf and Arc layouts, click-to-open cases, drag, wheel and reduced motion. These views supersede the original default layouts below for this local copy.
+
 ## Global
 - **G1** — 8 screens, in order: profile, career, community, speaking, projects, education, certifications, contact.
 - **G2** — Every screen has a label + title in **both** `en` and `es` (title may be empty for `profile`).
@@ -16,18 +72,20 @@ Run `npm test` after every change; every box must stay green before shipping.
   roughly 2–3 seconds and once per session. It uses the design tokens so it
   **matches the active light/dark theme** (no dark-to-light flash). The
   application is already mounted beneath it, the overlay never captures input,
-  fades out via `.leaving`, and reduced-motion skips it entirely. Shared
-  screen/reveal transitions still complete in 320ms or less; reduced-motion
+  fades out via `.leaving`, and reduced-motion skips it entirely. Individual content reveals complete in 335ms or less. Reduced motion
   resolves every reveal immediately and leaves content visible.
 - **G7** — Profile does not preload or request a section background image.
 - **G8** (visual) — Career and Education photography is shifted farther right;
   Speaking places its controls on a high-contrast translucent reading surface.
-- **G9** — Screen navigation replaces routes atomically with a sub-200ms CSS
-  opacity fade; it does not use Framer Motion for screen enter/exit transforms.
+- **G9** — Native transitions stagger independent elements over at most 555 ms. Avoid screen wipes and overlapping text.
+  Keep the current page in place while lazy content resolves and bypass motion when reduced.
   No decorative route line/ornament is drawn across the page on navigation.
 - **G10** — The top chrome contains OPTIONS only; per-screen numeric statistics
   such as “REPOSITORIES 6” are not rendered.
-- **G11** — Dark theme's accent is a light violet, so `--accent-ink` (text/icons
+- **G11a** — Teal (#0d7f7b) on light surfaces and turquoise (#36d9c6) on dark
+  surfaces match the chart accents. Navy (#062a4a) is light-theme ink and a dark background. Both ends of selection gradients must
+  contrast at least 4.5:1 with their foreground.
+- **G11** — Dark theme's accent is turquoise, so `--accent-ink` (text/icons
   that sit on accent fills — segmented toggles, Download CV, active nav, drilled
   BACK) is a **dark** colour in dark mode for legible contrast, not white.
 - **G12** — Dark theme preserves a deliberate readable hierarchy on every
@@ -49,13 +107,10 @@ Run `npm test` after every change; every box must stay green before shipping.
   private vertical offset. Speaking's command row aligns its kicker to the top
   of that shared boundary. Projects fills the same boundary from the top with
   the source sphere and no longer keeps a separate command row. Mobile preserves its shared
-  `clamp(128px, 18vh, 156px)` reserve, so scrolling content is clipped below the
+  `clamp(94px, calc(62px + 9vw), 122px)` reserve, so scrolling content is clipped below the
   heading instead of passing behind it. Profile retains its compact untitled
-  origin, while Contact remains viewport-locked with no vertical scroll.
-- **G15** (visual) — On compact/mobile widths the horizontally scrollable bottom
-  menu always brings the active route fully into view and centres it when space
-  permits. Route changes adjust only the menu's horizontal position, never the
-  screen's vertical scroll, and reduced-motion resolves the alignment instantly.
+  origin, while Contact allows vertical overflow on short screens.
+- **G15** — At compact widths display all eight routes in two rows, with the selected route highlighted. No horizontal swipe required.
 - **G16** (deployment) — The canonical production origin is
   `https://0vas.com`. GitHub Pages keeps `0vas.com` as its configured custom
   domain, completes certificate provisioning for both the apex and `www`, and
@@ -63,7 +118,12 @@ Run `npm test` after every change; every box must stay green before shipping.
   repository deploy guide records the certificate recovery and verification
   commands; production assets must not introduce mixed HTTP content.
 
+- **G17** — Load Certifications and ECharts on demand. Show localized loading text and a Credly link on failure.
+
 ## Profile
+- **PF9** — Profile uses locally served variable Space Grotesk for the name and
+  controls, Source Sans 3 for reading and IBM Plex Mono for technical labels.
+  The name keeps three lines and all four biography cards fit in both languages.
 - **PF1** — Full name shows the three parts OSCAR / LOBATON / SALAS.
 - **PF2** — CIP 386940 appears in the Profile kicker.
 - **PF2b** — The Profile lede describes platform engineering, site reliability
@@ -76,7 +136,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   and sends the current card to the back of the fan. The parts are SRE and
   FDE at Cobre, the previous Credicorp platform role, InnerSource with the
   +22% / −75% results, then the DevOps Institute ambassadorship, speaking,
-  robotics research, UNI teaching and game-development origin. Reduced motion
+  past UNI research and co-founding Platform Engineering Perú. Reduced motion
   swaps the center card instantly. Credicorp is previous employment there and
   in the career record, not a current role.
 - **PF3** (visual) — The static six-row personal fact ledger and the separate
@@ -97,15 +157,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   detail fade so state changes resolve instantly.
 - **PF4** — Profile has neither the top-right certification statistic nor the five
   animated readout counters.
-- **PF5** — Profile has no section background image and mounts its content without
-  staggered Framer Motion entrances. Its ambient motif is `<ProfileTurtle theme>`,
-  which loads a **per-theme owner illustration** — `/assets/turtle-home-light.png`
-  (violet) or `/assets/turtle-home-dark.png` (neon) — a tribal sea turtle flanked by
-  jellyfish, falling back to `/assets/turtle-home.png` then a code-native line-art
-  turtle. It sits large in the right half of the hero, gently drifting as if swimming,
-  and **must not overlap the name text**; it is hidden on narrow/stacked layouts
-  (≤1024px). Title scan and pseudo-element glitches may also move without delaying the
-  composition. Reduced-motion freezes the turtle.
+- **PF5** — Profile uses one iridescent portrait frame and a wave background.
 - **PF6** — The role line cycles through all bilingual `ROLES` with a code-typing
   effect. Its first render is the complete primary role, its geometry is reserved
   to prevent layout shift, and reduced-motion keeps the primary role static.
@@ -117,8 +169,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   horizontal editorial dossier between the role and lede; the lede, CTA and
   social rows then regain the complete column below it. The cinematic crop keeps
   Oscar's full face visible, preserves the framed Detroit identity treatment,
-  never overlaps copy, never creates horizontal overflow and does not restore
-  the mobile turtle ambient. The existing vertical desktop portrait remains
+  avoids overlap and horizontal overflow. The existing vertical desktop portrait remains
   unchanged. Both layouts place one linked `GITHUB // @0VAS` channel signature
   below the image instead of repeating Oscar's name over his portrait; the
   brackets frame only the photograph.
@@ -138,20 +189,22 @@ Run `npm test` after every change; every box must stay green before shipping.
 - **C5** — Career is split into `professional` and `academic`
   (nixvoid, gamedevs, acm). Group names are bilingual. The community roles
   are not in these groups.
-- **CM1** — Community is the screen after Career. Newest first: founder of
+- **CM1** — Community is the screen after Career. Newest first: co-founder of
   Platform Engineering Perú (`platformpe`, SEP 2026 — PRESENT, ACTIVE, site
   https://platformengineering.pe/en/), then DevSecOps Space, the DevOps
-  Institute and the AI & Robotics Lab. The founder entry is expanded by
+  Institute and the AI & Robotics Lab. The co-founder entry uses the official transparent `orgs/platformengineering.png` and is expanded by
   default. None of these four appear in `CAREER_ORDER`.
 
+- **CM2** — UNI lab research is past work. Show the known start without an active badge or an inferred end date.
+
 ## Speaking (no scroll)
-- **S1** — Exactly 11 talks (the owner's authoritative list). The two newest,
+- **S1** — 12 talks. InnerSource Summit 2026 (12 November, virtual) precedes the next two appearances,
   both 2026, are F13 Code Summit in Lima (`f13-code-summit-2026`,
   “Abstracción en Platform Engineering”, https://www.f13.pe/) and the GitHub
   LATAM broadcast (`github-latam-quack-2026`, “Jueves de Quack: InnerSource con
   Credicorp”, https://www.youtube.com/watch?v=aWz3BWj3d00). Header, stat and
-  readout counts say 11.
-- **S2** — It is **July 2026**: no talk is "upcoming" (`up` flag absent on all).
+  readout counts say 12. Compare ?tour=atlas (all years) and ?tour=agenda (one year) or ?tour=classic.
+- **S2** — No talk is "upcoming" (`up` flag absent on all).
 - **S3** — Talks render **newest → oldest** (data order preserved, not reversed).
 - **S4** — Every talk has: slug, code, year, flag, where, title, desc(en/es), (url optional).
 - **S5** — A "DevOps Institute — official ambassador" badge is shown (i18n key `speaking.ambassador`).
@@ -159,12 +212,11 @@ Run `npm test` after every change; every box must stay green before shipping.
   (i18n key `speaking.viewSlides`) that opens `LINKS.slides` (`https://slaides.0vas.com`,
   with the active ?lang=en or ?lang=es) in a new tab. Projects links slAIdes to https://github.com/0vas/slAIdes. It sits beside the ambassador badge and
   matches the DBH parallelogram styling.
-- **S5c** — The Speaking header links to the slAIdes library without featuring an individual talk.
-- **S6** — Every talk has one or more geographic coordinates. Speaking renders
+- **S6** — Venue-based talks have geographic coordinates. Virtual events can have an empty geo array. Speaking renders
   an organic projected globe with locally bundled Natural Earth land geometry
   and true orthographic clipping. It rotates toward the exact selected venue;
   its visible location nodes are directly selectable and the globe can be
-  dragged. InnerSource Summit is Berlin → New York → Tokyo (never San Francisco).
+  dragged. InnerSource Summit 2026 has country anchors for the US, Japan and Germany. The 2025 edition is Berlin → New York → Tokyo (never San Francisco).
   The map/data module is split from the initial bundle and prefetched while the
   browser is idle so geographic fidelity does not slow Profile's first render.
 - **S7** (visual) — The globe, mission panel and event selector form one original
@@ -188,8 +240,8 @@ Run `npm test` after every change; every box must stay green before shipping.
   clear of the lock-on reticle, and a stacked appearance count sits on the
   opposite side of that plate.
 
-## Projects (source sphere)
-- **P1** — Exactly 8 projects. IDs, names and URLs are unique; every
+## Projects (source sphere fallback when WebGL is unavailable)
+- **P1** — Exactly 9 projects. IDs, names and URLs are unique; every
   project has bilingual tag/description and short name, a language, technologies
   and one unique visual mode. Hyperion (`hyperion`) keeps its workflow blueprint
   and opens https://0vas.github.io/hyperion/. Platform Engineering Perú
@@ -197,7 +249,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   Its open link goes to https://platformengineering.pe/en/ and its repository
   link goes to https://github.com/platform-engineering-peru/platform-engineering-web.
   Content is local and never waits for the GitHub API.
-- **P2** — Projects is one Fibonacci ring of the eight repositories inside the
+- **P2** — Projects is one Fibonacci ring of the nine repositories inside the
   route's content well. The headline ("I Build in the Open" / "Construyo en
   abierto") is a sibling of the ring and shares its 0×0 origin: horizontal
   center is `margin-left: calc(var(--hw) / -2)`, vertical center is
@@ -231,18 +283,16 @@ Run `npm test` after every change; every box must stay green before shipping.
   disables them, the headline entrance and the idle yaw. The camera loop still
   follows a drag, and it snaps instead of easing when reduced motion is on.
 
-## Contact (classic direct contact)
+## Contact (digital business card)
 - **CT1** — Contact keeps the primary mailto CTA, downloadable CV and direct
   GitHub, LinkedIn and Credly links from `LINKS`; no fake form is introduced.
   Credly keeps visible link text and uses the owner-supplied official mark with
   the built-in monochrome glyph as a load-safe fallback.
-- **CT2** — The restored composition is the simple title, CTA, social link row
-  and metadata sequence animated by the shared `Reveal`. It contains no uplink,
-  handshake console or routing matrix.
+- **CT2** — A twisted particle ring forms the card and settles into a ribbon beside the QR code on first visit per tab, after the boot sequence. The visitor can replay the reveal. Direct links stay usable throughout. Without WebGL or with reduced motion the card appears immediately.
 - **CT3** — Copy stays structurally complete in English and Spanish. External
   links retain `target="_blank"` + `rel="noopener noreferrer"`, the CV retains
   `download`, and mobile keeps the email/actions readable without horizontal
-  overflow. Reduced-motion inherits the shared resolved Reveal state.
+  overflow. Reduced motion keeps the card still.
 - **CT4** — Contact is a viewport-locked final screen: its route container never
   scrolls vertically. Its title, direct actions, social links and every metadata
   line remain visible through height-aware spacing at 768px-high desktop/mobile
@@ -271,7 +321,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   visibly thinner 62-cell credential corona. Overview keeps those 62 names
   quiet; category focus deploys every complete credential name into a reserved
   outside label lane. Rounded corners remain restrained so narrow cells read as
-  one continuous atlas rather than detached pills. The violet/category palette
+  one continuous atlas rather than detached pills. The teal/category palette
   and adaptive light/dark keylines remain without creating a second chart.
 - **CE8** — The wheel center is an aesthetic interactive star that scrolls to a
   dedicated highlighted-certifications section below the main registry.
@@ -333,7 +383,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   `sunburstRootToNode` action remains the single radial transition mechanism.
 - **CE16** (visual) — The atlas reads as one shallow isometric instrument rather
   than a flat diagram: the ECharts SVG and its aligned DOM labels/marks share one
-  perspective plane over a code-native layered deck, with restrained violet or
+  perspective plane over a code-native layered deck, with restrained teal or
   active-category neon rims and depth shadows. The treatment remains legible in
   light and dark themes, reduces its tilt/glow on mobile, freezes ambient light
   under reduced motion, and never duplicates or substitutes the ECharts series.
@@ -370,7 +420,8 @@ Run `npm test` after every change; every box must stay green before shipping.
   at desktop, stacked or mobile widths.
 
 ## Education
-- **E1** — 3 academic programs (UNI, MIT Professional Education, Hanyang), each with a `logo`.
+- **E3** — HYCU AI engineering degree is awarded in both languages, without a projected date.
+- **E1** — 3 academic programs (UNI, MIT Professional Education, Hanyang), each with a foil cover engraving and an unmodified institutional logo in the detail panel.
 - **E2** — The UNI record highlights the Tesis con Impacto prize: best research
   in the faculty and Top 4 at the university, in both languages, as its own
   gold line above the other notes.
@@ -379,7 +430,7 @@ Run `npm test` after every change; every box must stay green before shipping.
 - **A1** — `public/assets/ASSETS.md` exists and lists the bg/, talks/, certs/,
   orgs/, tech/ and brands/ folders.
 - **A2** — every image-backed screen is named in the `bg/` checklist; Profile's
-  code-native background and legacy unused `bg/home.jpg` are documented explicitly.
+  photographic background and shared `bg/home.jpg` are documented explicitly.
 - **A4** — `AssetIcon` resolves user images by probing candidate URLs **off-DOM**
   (`new Image()`), mounting an `<img>` only once one loads and showing the glyph
   fallback meanwhile when `fallbackId` is supplied — a missing file never
@@ -393,11 +444,7 @@ Run `npm test` after every change; every box must stay green before shipping.
 - **A5** — The asset checklist enumerates every category/issuer logo slug and
   every currently wired certification badge slug, including which files are
   still missing and theme-safe preparation guidance.
-- **A6** — The browser icon is `assets/favicon.png`: the owner-generated **flat geometric
-  violet turtle** (top-down; hexagonal shell scutes with a light/dark-violet split, a
-  rounded head, angular flippers), exported **transparent** and downscaled to 256px so
-  the tab colour shows through and it reads on light and dark chrome. Linked with
-  `type="image/png"` and cache-busted from `index.html`.
+- **A6** — The Orbit O monogram is public/assets/zero.svg.
 - **A7** — The owner-supplied transparent `brands/credly.png` is the single
   official Credly mark reused beside the real outbound Credly links in Profile,
   Contact and Certifications. The visible “Credly” text and monochrome glyph

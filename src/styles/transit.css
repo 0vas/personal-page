@@ -1,0 +1,62 @@
+/* Keep the chrome anchored. Only the photography blends across sections. */
+.chrome-bottom{view-transition-name:dock}
+.chrome-top .ct-right{view-transition-name:tools}
+.chrome-top .ct-left{view-transition-name:frame}
+.chrome-top .ct-title{view-transition-name:masthead}
+.stage{view-transition-name:content}
+:root{--travel:1}
+:root[data-travel=back]{--travel:-1}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation:none}
+::view-transition-group(dock),::view-transition-group(tools){z-index:5}
+::view-transition-group(masthead){z-index:3}
+::view-transition-old(frame),::view-transition-old(dock),::view-transition-old(tools){display:none}
+::view-transition-new(frame),::view-transition-new(dock),::view-transition-new(tools){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:photo-in .36s ease both;mix-blend-mode:normal}
+@keyframes photo-in{from{opacity:0}to{opacity:1}}
+
+/* The first beat withdraws the previous type. The second settles the new layout. */
+::view-transition-old(content),::view-transition-old(masthead){
+ animation:part-copy-out 130ms ease-in both
+}
+::view-transition-new(content),::view-transition-new(masthead){
+ animation:part-copy-in 260ms 154ms cubic-bezier(.19,.84,.29,1) both
+}
+@keyframes part-copy-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes part-copy-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes part-object-out{
+ to{opacity:0;transform:translate(calc(-16px * var(--travel)),-9px) scale(.94) rotate(calc(-1.8deg * var(--travel)))}
+}
+@keyframes part-object-in{
+ 0%{opacity:0;filter:saturate(1.4) hue-rotate(16deg);transform:translate(calc(21px * var(--travel)),25px) scale(.91) rotate(calc(2.4deg * var(--travel)))}
+ 72%{opacity:1;filter:none;transform:translate(0,-2px) scale(1.006)}
+ 100%{opacity:1;transform:none}
+}
+@supports (view-transition-name:match-element) and selector(::view-transition-new(.piece)){
+ /* Each mounted object gets its own snapshot and keeps its native bounds. */
+ .screen [data-part]:is(.hs-intro,.hs-about,.job-record,.season-card,.cd-caption,.concept-copy,.cert-registry-wrap,.archive-detail){
+   view-transition-name:match-element;view-transition-class:copy
+ }
+ .screen [data-part]:is(.hs-gallery,.badge-pair,.tp-world,.cd-view,.niche,.contact-object,.sun-wrap,.study-activities,.expertise){
+   view-transition-name:match-element;view-transition-class:piece
+ }
+ .screen [data-part]:is(.hs-numbers,.season-list,.season-tools,.season-links,.cd-bar,.study-switch,.cert-toolbar){
+   view-transition-name:match-element;view-transition-class:controls
+ }
+ .screen .niche:nth-child(2){view-transition-class:piece middle}
+ .screen .niche:nth-child(3){view-transition-class:piece last}
+ ::view-transition-old(.copy),::view-transition-old(.controls){animation:part-copy-out 115ms ease-in both}
+ ::view-transition-old(.piece){animation:part-object-out 150ms cubic-bezier(.45,0,.8,.4) both}
+ ::view-transition-new(.copy),::view-transition-new(.controls){animation:part-copy-in 260ms 175ms cubic-bezier(.19,.84,.29,1) both}
+ ::view-transition-new(.piece){animation:part-object-in 335ms 150ms cubic-bezier(.22,.65,.33,1) both}
+ ::view-transition-new(.middle){animation-delay:185ms}
+ ::view-transition-new(.last),::view-transition-new(.controls){animation-delay:220ms}
+}
+@supports (view-transition-name:root){
+ .stage .screen-enter,.chrome-top .ct-title-enter{animation:none}
+}
+@media(max-width:380px){
+ .chrome-bottom .cb-menu .cb-item{font-size:9px;padding-inline:0}
+}
+html[data-reduced=true] *,html[data-reduced=true] *::before,html[data-reduced=true] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}
