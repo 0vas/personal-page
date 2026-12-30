@@ -418,7 +418,7 @@ Run `npm test` after every change; every box must stay green before shipping.
   at desktop, stacked or mobile widths.
 
 ## Education
-- **E3** — HYCU AI engineering degree is awarded in both languages, without a projected date.
+- **E3** — HYCU AI engineering is in progress with expected completion in 2027 in both languages.
 - **E1** — 3 academic programs (UNI, MIT Professional Education, Hanyang), each with a foil cover engraving and an unmodified institutional logo in the detail panel.
 - **E2** — The UNI record highlights the Tesis con Impacto prize: best research
   in the faculty and Top 4 at the university, in both languages, as its own

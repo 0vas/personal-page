@@ -966,11 +966,11 @@ describe("Education", () => {
     expect(EDUCATION).toHaveLength(3);
     for (const e of EDUCATION) expect(e.logo).toBeTruthy();
   });
-  it("E3 — HYCU degree is complete in both languages", () => {
+  it("E3 — HYCU is in progress with expected completion in 2027", () => {
     const degree = EDUCATION.find((item) => item.logo === "hanyang");
-    expect(degree.meta.en).toContain("DEGREE AWARDED");
-    expect(degree.meta.es).toContain("GRADO OBTENIDO");
-    expect(JSON.stringify(degree)).not.toMatch(/2027|EN CURSO|IN PROGRESS/);
+    expect(degree.meta.en).toMatch(/IN PROGRESS.*2027/);
+    expect(degree.meta.es).toMatch(/EN CURSO.*2027/);
+    expect(JSON.stringify(degree)).not.toMatch(/DEGREE AWARDED|GRADO OBTENIDO|Earned a second|Completó su segunda/);
   });
   it("E2 — UNI highlights the Tesis con Impacto faculty prize", () => {
     const uni = EDUCATION.find((item) => item.logo === "uni");

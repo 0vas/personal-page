@@ -1,6 +1,6 @@
 import {useSectionActive} from "../hooks/sectionActivity";
 import {useState,useEffect,useRef,useId} from "react";
-import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,ChevronLeft,GraduationCap,CalendarDays,Presentation,Gamepad2,Network,Layers} from "lucide-react";
+import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,ChevronLeft,Clock3,CalendarDays,Presentation,Gamepad2,Network,Layers} from "lucide-react";
 import {EDUCATION,CAREER_GROUPS,CAREER_DETAILS} from "../data/content";
 import "./academic.css";
 
@@ -174,7 +174,7 @@ export default function Academic({lang}){
              <span>{awardDetail}</span>
            </div>
          </div> : <small className="study-status">
-           {record.logo==="mit"?<CalendarDays size={17}/>:<GraduationCap size={20}/>}
+           {record.logo==="mit"?<CalendarDays size={17}/>:<Clock3 size={17}/>}
            {record.meta[lang]}
          </small>}
          <ul className="academic-notes">{record.notes.map(n=><li key={n.es}>{n[lang]}</li>)}</ul>

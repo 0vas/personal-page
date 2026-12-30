@@ -115,7 +115,7 @@ public/assets/             # drop-in images (see ASSETS.md); category marks may 
   around the words. Every plate and the headline stay inside the stage. A short scroll of this
   screen dollies in, and a card opens its blueprint and repository link. A flat
   grid is the same eight, read in rows.
-- **Education** — academic only (UNI, MIT Professional Education, Hanyang), each with a logo. The local default is a three-volume exhibition. The Activities switch uses the academic career group. Test both views with qa/activities.py. Preserve keyboard navigation, reduced motion and the phone layout with the record below the book.
+- **Education** — academic only (UNI, MIT Professional Education, Hanyang), each with a logo. HYCU is in progress with expected completion in 2027. The local default is a three-volume exhibition. The Activities switch uses the academic career group. Test both views with qa/activities.py. Preserve keyboard navigation, reduced motion and the phone layout with the record below the book.
 - **Certifications** — one stable ECharts **radial-reference credential atlas**:
   centre star, broad named category band, deliberate gutter and thin 62-cell
   credential corona, lifted as a shallow isometric/neon instrument. Compact SVG

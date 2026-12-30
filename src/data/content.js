@@ -631,9 +631,9 @@ export const EDUCATION = [
     idx: "A-03", logo: "hanyang",
     title: { en: "B.Eng. in Artificial Intelligence", es: "Ingeniería en Inteligencia Artificial (B.Eng.)" },
     org: { en: "Hanyang Cyber University (HYCU), South Korea", es: "Hanyang Cyber University (HYCU), Corea del Sur" },
-    meta: { en: "DEGREE AWARDED", es: "GRADO OBTENIDO" },
+    meta: { en: "IN PROGRESS · EXPECTED COMPLETION IN 2027", es: "EN CURSO · FINALIZACIÓN PREVISTA EN 2027" },
     notes: [
-      { en: "Earned a second engineering degree while working full-time.", es: "Completó su segunda carrera de ingeniería mientras trabajaba a tiempo completo." },
+      { en: "I’m pursuing my second engineering degree while working full-time.", es: "Curso mi segunda carrera de ingeniería mientras trabajo a tiempo completo." },
     ],
   },
 ];
