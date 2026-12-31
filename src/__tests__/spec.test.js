@@ -1379,3 +1379,12 @@ it("keeps the atlas reflection decorative and static with reduced motion", () =>
   expect(source).toContain("if (!node || reduced) return");
   expect(source).toContain('node.removeEventListener("pointermove", move)');
 });
+
+it("uses matching contact icons in Profile and Contact", () => {
+  for (const file of ["screens/HomeStudio.jsx", "gallery/Concepts.jsx"]) {
+    const source = readFileSync(resolve(ROOT, "src", file), "utf8");
+    for (const mark of ['base="/assets/brands/linkedin"', '<Github size={17}', 'base="/assets/brands/credly"', '<Mail size={17}']) {
+      expect(source).toContain(mark);
+    }
+  }
+});

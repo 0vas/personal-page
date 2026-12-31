@@ -133,7 +133,8 @@
  .card-actions{margin-top:10px}
 }
 
-.connect .concept-links a{display:inline-flex;align-items:center;gap:4px}
+.connect .concept-links a{display:inline-flex;align-items:center;gap:clamp(4px,1.4vw,8px);white-space:nowrap}
+.connect .concept-links img{width:17px;height:17px;object-fit:contain}
 .light-card canvas{mask-image:linear-gradient(to bottom,black 98%,transparent)}
 @media(max-width:370px){.connect .concept-links{gap:8px;font-size:13px}}
 

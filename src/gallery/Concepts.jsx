@@ -1,7 +1,7 @@
 import Academic from "./Academic";
 import {AssetIcon} from "../components/Icons";
 import ContactLight from "./ContactLight";
-import {Copy,Check,ArrowUpRight} from "lucide-react";
+import {Copy,Check,Github,Mail} from "lucide-react";
 import {useRef,useState} from "react";
 import {QRCodeSVG} from "qrcode.react";
 import {EDUCATION,LINKS} from "../data/content";
@@ -47,8 +47,12 @@ function Connect({lang}){
       <small>LIMA, {en?"PERU":"PERÚ"}　 /　 UTC−5　 /　 ES · EN</small>
       <h2>{en?"Let’s talk":"Hablemos"}<span>.</span></h2>
       <p>{en?"Have a platform challenge or a talk in mind?":"¿Tienes un reto de ingeniería de plataformas o quieres invitarme a dar una charla?"}</p>
-      <div className="mailrow"><a href={LINKS.email}>{LINKS.emailText}<ArrowUpRight size={18}/></a><button onClick={copy} aria-live="polite">{notice?<Check size={15}/>:<Copy size={15}/>}{notice||(en?"Copy":"Copiar")}</button></div>
-      <div className="concept-links"><a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={LINKS.credly} target="_blank" rel="noopener noreferrer"><AssetIcon base="/assets/brands/credly" fallbackId="credly" size={16}/> Credly ↗</a></div>
+      <div className="mailrow"><a href={LINKS.email}><Mail size={17} aria-hidden="true"/>{LINKS.emailText}</a><button onClick={copy} aria-live="polite">{notice?<Check size={15}/>:<Copy size={15}/>}{notice||(en?"Copy":"Copiar")}</button></div>
+      <div className="concept-links">
+        <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer"><AssetIcon base="/assets/brands/linkedin" size={18} fallbackId="linkedin"/>LinkedIn</a>
+        <a href={LINKS.github} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true"/>GitHub</a>
+        <a href={LINKS.credly} target="_blank" rel="noopener noreferrer"><AssetIcon base="/assets/brands/credly" size={18} fallbackId="credly"/>Credly</a>
+      </div>
       <a className="credit-line" href={LINKS.music} target="_blank" rel="noopener noreferrer">{en?"Music":"Música"} · FiftySounds</a>
     </div>
     <ContactLight en={en} card={card}>

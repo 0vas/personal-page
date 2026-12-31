@@ -285,7 +285,7 @@ Run `npm test` after every change; every box must stay green before shipping.
 
 ## Contact (digital business card)
 - **CT1** — Contact keeps the primary mailto CTA, downloadable CV and direct
-  GitHub, LinkedIn and Credly links from `LINKS`; no fake form is introduced.
+  GitHub, LinkedIn and Credly links from `LINKS` with the same brand and email icons as Profile; no fake form is introduced.
   Credly keeps visible link text and uses the owner-supplied official mark with
   the built-in monochrome glyph as a load-safe fallback.
 - **CT2** — A twisted particle ring forms the card and settles into a ribbon beside the QR code on first visit per tab, after the boot sequence. The visitor can replay the reveal. Direct links stay usable throughout. Without WebGL or with reduced motion the card appears immediately.
